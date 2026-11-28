@@ -488,34 +488,6 @@ local items = {
         ['calcite'] = true,
         ['promethium-science-pack'] = true,
     },
-    ['tips_and_tricks_item'] = {
-        ['quality'] = true,
-        ['space-age'] = true,
-        ['space-platform'] = true,
-        ['spoilables'] = true
-    },
-    ['achievement'] = {
-        -- SPACE_AGE 0
-        ['logistic-network-embargo'] = 'dont-build-entity-achievement',
-        ['reach-for-the-stars'] = 'create-platform-achievement',
-        ['second-star-to-the-right-and-straight-on-till-morning'] = 'complete-objective-achievement',
-        ['rush-to-space'] = 'dont-research-before-researching-achievement',
-        ['shattered-planet-1'] = 'space-connection-distance-traveled-achievement',
-        -- SPACE_AGE 5
-        ['shattered-planet-2'] = 'space-connection-distance-traveled-achievement',
-        ['shattered-planet-3'] = 'space-connection-distance-traveled-achievement',
-        ['research-with-promethium'] = 'research-with-science-pack-achievement',
-        ['get-off-my-lawn'] = 'group-attack-achievement',
-        ['if-it-bleeds'] = 'kill-achievement',
-        -- SPACE_AGE 10
-        ['we-need-bigger-guns'] = 'kill-achievement',
-        ['size-doesnt-matter'] = 'kill-achievement',
-        ['visit-vulcanus'] = 'change-surface-achievement',
-        ['visit-gleba'] = 'change-surface-achievement',
-        ['visit-fulgora'] = 'change-surface-achievement',
-        -- SPACE_AGE 15
-        ['visit-aquilo'] = 'change-surface-achievement'
-    },
     ['hidden_resource'] = {
         -- SPACE_AGE RESOURCE_GENERATION 0
         'vulcanus-coal',
