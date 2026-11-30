@@ -880,7 +880,7 @@ local items = {
         ['heating-tower'] = {
             prerequisites = {'chemical-science-pack'},
             unit = {count = 400, time = 30, ingredients = {{'automation-science-pack', 1}, {'logistic-science-pack', 1}, {'chemical-science-pack', 1}}},
-            effects = {{type = 'unlock-recipe', recipe = 'heating-tower'}},
+            effects = {{type = 'unlock-recipe', recipe = 'heating-tower'}, {type = 'unlock-recipe', recipe = 'electric-heating-tower'}},
         },
         ['agriculture'] = {
             prerequisites = {'chemical-science-pack'},
