@@ -47,7 +47,6 @@ end
 -- GM-VP C 1 BASE ENTITY
 if data.raw['rocket-silo'] and data.raw['rocket-silo']['rocket-silo'] then
     data.raw['rocket-silo']['rocket-silo'].launch_to_space_platforms = false
-    data.raw['rocket-silo']['rocket-silo'].rocket_parts_required = 100
     data.raw['rocket-silo']['rocket-silo'].to_be_inserted_to_rocket_inventory_size = 1
     data.raw['rocket-silo']['rocket-silo'].logistic_trash_inventory_size = 0
 end
@@ -74,7 +73,7 @@ data:extend({
         energy_required = 5,
         enabled = false,
         categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'low-density-structure', amount = 100}, {type = 'item', name = 'solar-panel', amount = 100}, {type = 'item', name = 'accumulator', amount = 100}, {type = 'item', name = 'radar', amount = 5}, {type = 'item', name = 'processing-unit', amount = 100}, {type = 'item', name = 'rocket-fuel', amount = 50}},
+        ingredients = {{type = 'item', name = 'low-density-structure', amount = 100}, {type = 'item', name = 'rocket-fuel', amount = 50}, {type = 'item', name = 'processing-unit', amount = 100}, {type = 'item', name = 'solar-panel', amount = 100}, {type = 'item', name = 'accumulator', amount = 100}, {type = 'item', name = 'radar', amount = 5}},
         results = {{type = 'item', name = 'satellite', amount = 1}},
         requester_paste_multiplier = 1
     }
@@ -419,28 +418,6 @@ if data.raw.item['ice'] then
     }})
 end
 
--- GM-VP C 1 BASE ENTITY
--- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['lab'] then
-    for _, v in pairs(data.raw['lab']) do
-        for i = #v.inputs, 1, -1 do
-            if data.raw.item[v.inputs[i]] and data.raw.item[v.inputs[i]].hidden then
-                table.remove(v.inputs, i)
-            end
-        end
-    end
-end
-
-for _, v in pairs(data.raw.technology) do
-    if v.unit and v.unit.ingredients then
-        for i = #v.unit.ingredients, 1, -1 do
-            if data.raw.item[v.unit.ingredients[i][1]].hidden then
-                table.remove(v.unit.ingredients, i)
-            end
-        end
-    end
-end
-
 -- GM-VP H 30 SPACE_AGE RESEARCH
 -- GM-VP H 5 QUALITY RESEARCH
 if items['technology'] then
@@ -474,6 +451,28 @@ if items['technology_reform'] then
                         data.raw.technology[t]['unit'][c] = l['unit_' .. c]
                     end
                 end
+            end
+        end
+    end
+end
+
+-- GM-VP C 1 BASE ENTITY
+-- GM-VP C 1 SPACE_AGE ENTITY
+if data.raw['lab'] then
+    for _, v in pairs(data.raw['lab']) do
+        for i = #v.inputs, 1, -1 do
+            if data.raw.item[v.inputs[i]] and data.raw.item[v.inputs[i]].hidden then
+                table.remove(v.inputs, i)
+            end
+        end
+    end
+end
+
+for _, v in pairs(data.raw.technology) do
+    if v.unit and v.unit.ingredients then
+        for i = #v.unit.ingredients, 1, -1 do
+            if data.raw.item[v.unit.ingredients[i][1]].hidden then
+                table.remove(v.unit.ingredients, i)
             end
         end
     end

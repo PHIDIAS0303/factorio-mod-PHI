@@ -4,6 +4,7 @@ Date: 2026-12-13
 
   Changes:
     - [GM] Fixed electric heating tower is not shown in VP.
+    - [GM] Rocket part is now 50 instead of 100 in VP.
 
 ---------------------------------------------------------------------------------------------------
 Version: 3.1.19
