@@ -497,7 +497,7 @@ end
 
 -- MIG A 1 BASE ENTITY,ITEM,RECIPE,RESEARCH_EFFECT
 if data.raw['locomotive'] and data.raw['locomotive']['locomotive'] then
-    local item = table.deepcopy(data.raw['item']['locomotive'])
+    local item = table.deepcopy(data.raw['item-with-entity-data']['locomotive'])
     item.name = 'electric-locomotive'
     item.place_result = item.name
     item.subgroup = 'train-transport'
