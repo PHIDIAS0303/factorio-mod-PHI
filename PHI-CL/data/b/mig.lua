@@ -511,7 +511,7 @@ if data.raw['locomotive'] and data.raw['locomotive']['locomotive'] then
     entity.energy_source = {
         type = 'electric',
         usage_priority = 'secondary-input',
-        buffer_capacity = '2.0GJ',
+        buffer_capacity = '2GJ',
         render_no_network_icon = false
     }
     entity.localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
