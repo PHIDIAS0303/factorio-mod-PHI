@@ -495,6 +495,43 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
     table.insert(data.raw.technology['heating-tower'].effects, {type = 'unlock-recipe', recipe = item.name})
 end
 
+-- MIG A 1 BASE ENTITY,ITEM,RECIPE,RESEARCH_EFFECT
+if data.raw['locomotive'] and data.raw['locomotive']['locomotive'] then
+    local item = table.deepcopy(data.raw['item']['locomotive'])
+    item.name = 'electric-locomotive'
+    item.place_result = item.name
+    item.subgroup = 'train-transport'
+    item.order = 'c[rolling-stock]-aa[locomotive]'
+    item.localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
+    data:extend({item})
+
+    local entity = table.deepcopy(data.raw['locomotive']['locomotive'])
+    entity.name = item.name
+    entity.minable.result = entity.name
+    entity.energy_source = {
+        type = 'electric',
+        usage_priority = 'secondary-input',
+        buffer_capacity = '2.0GJ',
+        render_no_network_icon = false
+    }
+    entity.localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
+    data:extend({entity})
+
+    data:extend({{
+        type = 'recipe',
+        name = item.name,
+        energy_required = 2,
+        enabled = false,
+        categories = {'crafting'},
+        ingredients = {{type = 'item', name = 'locomotive', amount = 1}, {type = 'item', name = 'electronic-circuit', amount = 1}},
+        results = {{type = 'item', name = item.name, amount = 1}},
+        main_product = item.name,
+        localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
+    }})
+
+    table.insert(data.raw.technology['railway'].effects, {type = 'unlock-recipe', recipe = item.name})
+end
+
 -- MIG C 3 BASE ENTITY,ITEM,RECIPE
 -- MIG C 1 SPACE_AGE ENTITY,ITEM,RECIPE
 if data.raw['loader'] then
