@@ -22,6 +22,8 @@ function main.update(player, entity)
 end
 
 function main.calc(entity)
+    if entity.type ~= 'inserter' and (entity.type == 'entity-ghost' and entity.ghost_type ~= 'inserter') then return end
+
     local prototype = entity.type == 'entity-ghost'
     and entity.ghost_prototype
     or entity.prototype
