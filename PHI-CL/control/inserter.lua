@@ -12,15 +12,13 @@ function main.create(player)
 end
 
 function main.update(player, entity)
-    if not entity.valid or not entity.type then
-        return
-    end
+    if not entity.valid or not entity.type then return end
+    if entity.type ~= 'inserter' and (entity.type == 'entity-ghost' and entity.ghost_type ~= 'inserter') then return end
 
-    if entity.type ~= 'inserter' or (entity.type == 'entity-ghost' and entity.ghost_type ~= 'inserter') then
-        return
-    end
-
-    player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format('%.2f', main.calc(entity))
+    player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format(
+        '%.2f',
+        main.calc(entity)
+    )
 end
 
 function main.calc(entity)
