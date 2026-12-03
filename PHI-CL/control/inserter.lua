@@ -87,25 +87,20 @@ function main.calc(entity)
                                 min(
                                     1,
                                     (
-                                        (
-                                            (pickup_position.x - position.x) *
-                                            (drop_position.x - position.x) +
-                                            (pickup_position.y - position.y) *
-                                            (drop_position.y - position.y)
-                                        ) /
-                                        (
-                                            pickup_length *
-                                            drop_length
-                                        )
-                                    )
+                                        (pickup_position.x - position.x) *
+                                        (drop_position.x - position.x) +
+                                        (pickup_position.y - position.y) *
+                                        (drop_position.y - position.y)
+                                    ) /
+                                    pickup_length /
+                                    drop_length
                                 )
                             )
                         )
                         or 0
                     ) /
-                    (
-                        math.pi * 2
-                    ) -
+                    math.pi /
+                    2 -
                     0.001
                 ) /
                 prototype.get_inserter_rotation_speed(
@@ -117,7 +112,8 @@ function main.calc(entity)
             2 *
             ceil(
                 math.abs(
-                    pickup_length - drop_length
+                    pickup_length -
+                    drop_length
                 ) /
                 prototype.get_inserter_extension_speed(
                     quality
@@ -164,20 +160,15 @@ function main.calc(entity)
     end
 
     return min(
-        stack_size,
+        stack_size /
+        ticks_per_cycle,
         drop_belt_speed
-        and drop_belt_speed *
-        ticks_per_cycle *
-        4
+        and drop_belt_speed * 4
         or huge,
         pickup_belt_speed
-        and pickup_belt_speed *
-        ticks_per_cycle *
-        8
+        and pickup_belt_speed * 8
         or huge
-    ) *
-    60 /
-    ticks_per_cycle
+    ) * 60
 end
 
 return main
