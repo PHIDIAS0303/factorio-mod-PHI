@@ -15,7 +15,16 @@ do
     for _, i in pairs(prototypes.item) do
         if not (i.hidden or (i.subgroup and i.subgroup.name and hide[i.subgroup.name])) then
             for _, q in pairs(prototypes.quality) do
-                table.insert(chest_filter[q.name], {index = j, name = i.name, quality = q.name, mode = 'exactly', count = i.stack_size})
+                table.insert(
+                    chest_filter[q.name],
+                    {
+                        index = j,
+                        name = i.name,
+                        quality = q.name,
+                        mode = 'exactly',
+                        count = i.stack_size
+                    }
+                )
             end
 
             j = j + 1
@@ -24,20 +33,21 @@ do
 end
 
 function main.build(event)
-    if event.entity.type ~= 'infinity-container' and event.entity.type ~= 'infinity-cargo-wagon' then
-        return
-    end
+    if not event.entity then return end
+    if not event.entity.valid then return end
 
-    if event.entity.name == 'super-infinity-chest' then
-        event.entity.remove_unfiltered_items = true
-        event.entity.infinity_container_filters = chest_filter[event.entity.quality.name]
-        event.entity.get_inventory(defines.inventory.chest).set_bar()
-    end
+    local entity = event.entity
+    local quality = entity.quality
 
-    if event.entity.name == 'super-infinity-cargo-wagon' then
-        event.entity.remove_unfiltered_items = true
-        event.entity.infinity_container_filters = chest_filter[event.entity.quality.name]
-        event.entity.get_inventory(defines.inventory.cargo_wagon).set_bar()
+    if entity.type == 'infinity-container' and entity.name == 'super-infinity-chest' then
+        entity.remove_unfiltered_items = true
+        entity.infinity_container_filters = chest_filter[quality.name]
+        entity.get_inventory(defines.inventory.chest).set_bar()
+
+    elseif entity.type == 'infinity-cargo-wagon' and entity.name == 'super-infinity-cargo-wagon' then
+        entity.remove_unfiltered_items = true
+        entity.infinity_container_filters = chest_filter[quality.name]
+        entity.get_inventory(defines.inventory.cargo_wagon).set_bar()
     end
 end
 

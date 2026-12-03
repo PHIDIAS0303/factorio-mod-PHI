@@ -1,11 +1,16 @@
 local main = {}
 
 function main.build(event)
-    if event.entity.type == 'infinity-container' and event.entity.name == 'trash-chest' then
-        event.entity.remove_unfiltered_items = true
+    if not event.entity then return end
+    if not event.entity.valid then return end
 
-    elseif event.entity.type == 'infinity-pipe' and event.entity.name == 'trash-pipe' then
-        event.entity.set_infinity_pipe_filter(nil)
+    local entity = event.entity
+
+    if entity.type == 'infinity-container' and entity.name == 'trash-chest' then
+        entity.remove_unfiltered_items = true
+
+    elseif entity.type == 'infinity-pipe' and entity.name == 'trash-pipe' then
+        entity.set_infinity_pipe_filter(nil)
     end
 end
 

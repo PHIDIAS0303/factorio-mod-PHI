@@ -6,28 +6,61 @@ local rail_support_pole = {
 local main = {}
 
 function main.build(event)
-    if event.entity.type ~= 'rail-support' then
-        return
-    end
+    if not event.entity then return end
+    if not event.entity.valid then return end
+
+    local entity = event.entity
+
+    if entity.type ~= 'rail-support' then return end
+
+    local surface = entity.surface
+    local position = entity.position
+    local quality = entity.quality
 
     for _, v in pairs(rail_support_pole) do
         if prototypes.entity[v] then
-            local p = event.entity.surface.create_entity{name = v, position = {event.entity.position.x, event.entity.position.y}, force = 'neutral', quality = event.entity.quality.name}
+            local p = surface.create_entity{
+                name = v,
+                position = {
+                    position.x,
+                    position.y
+                },
+                force = 'neutral',
+                quality = quality.name
+            }
+
             p.destructible = false
         end
     end
 end
 
 function main.destroy(event)
-    if event.entity.type ~= 'rail-support' then
-        return
-    end
+    if not event.entity then return end
+    if not event.entity.valid then return end
+
+    local entity = event.entity
+
+    if entity.type ~= 'rail-support' then return end
+
+    local surface = entity.surface
+    local position = entity.position
+    local quality = entity.quality
 
     for _, v in pairs(rail_support_pole) do
         if prototypes.entity[v] then
-            local p = event.entity.surface.find_entity({name = v, force = 'neutral', quality = event.entity.quality.name}, {event.entity.position.x, event.entity.position.y})
+            local p = surface.find_entity(
+                {
+                    name = v,
+                    force = 'neutral',
+                    quality = quality.name
+                },
+                {
+                    position.x,
+                    position.y
+                }
+            )
 
-            if p then
+            if p and p.valid then
                 p.destroy()
             end
         end

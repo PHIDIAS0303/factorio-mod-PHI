@@ -37,11 +37,17 @@ function main.calc(entity)
 
     local pickup_target = entity.pickup_target
     and entity.pickup_target
-    or surface.find_entities_filtered{position = pickup_position, limit = 1}[1]
+    or surface.find_entities_filtered{
+        position = pickup_position,
+        limit = 1
+    }[1]
 
     local drop_target = entity.drop_target
     and entity.drop_target
-    or surface.find_entities_filtered{position = drop_position, limit = 1}[1]
+    or surface.find_entities_filtered{
+        position = drop_position,
+        limit = 1
+    }[1]
 
     local pickup_length = sqrt(
         (pickup_position.x - position.x) ^ 2 +
@@ -87,7 +93,10 @@ function main.calc(entity)
                                             (pickup_position.y - position.y) *
                                             (drop_position.y - position.y)
                                         ) /
-                                        (pickup_length * drop_length)
+                                        (
+                                            pickup_length *
+                                            drop_length
+                                        )
                                     )
                                 )
                             )
@@ -99,15 +108,20 @@ function main.calc(entity)
                     ) -
                     0.001
                 ) /
-                prototype.get_inserter_rotation_speed(quality)
+                prototype.get_inserter_rotation_speed(
+                    quality
+                )
             )
         ),
         (
-            2 * ceil(
+            2 *
+            ceil(
                 math.abs(
                     pickup_length - drop_length
                 ) /
-                prototype.get_inserter_extension_speed(quality)
+                prototype.get_inserter_extension_speed(
+                    quality
+                )
             )
         ),
         2
