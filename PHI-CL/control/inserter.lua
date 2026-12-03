@@ -7,23 +7,41 @@ local huge = math.huge
 local sqrt = math.sqrt
 
 function main.create(player)
-    local frame = player.gui.relative.add({type = 'frame', name = 'phi_cl_inserter', anchor = {gui = defines.relative_gui_type.inserter_gui, position = defines.relative_gui_position.right, type = 'inserter', ghost_mode = 'both'}})
-    frame.add({type = 'label', name = 'inserter_throughput', caption = 0, style = 'heading_2_label'})
+    local frame = player.gui.relative.add(
+        {
+            type = 'frame',
+            name = 'phi_cl_inserter',
+            anchor = {
+                gui = defines.relative_gui_type.inserter_gui,
+                position = defines.relative_gui_position.right,
+                type = 'inserter',
+                ghost_mode = 'both'
+            }
+        }
+    )
+
+    frame.add(
+        {
+            type = 'label',
+            name = 'inserter_throughput',
+            caption = 0,
+            style = 'heading_2_label'
+        }
+    )
 end
 
 function main.update(player, entity)
     if not entity.valid or not entity.type then return end
-    if entity.type ~= 'inserter' and (entity.type == 'entity-ghost' and entity.ghost_type ~= 'inserter') then return end
 
-    player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format(
-        '%.2f',
-        main.calc(entity)
-    )
+    if entity.type == 'inserter' or (entity.type == 'entity-ghost' and entity.ghost_type == 'inserter') then
+        player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format(
+            '%.2f',
+            main.calc(entity)
+        )
+    end
 end
 
 function main.calc(entity)
-    if entity.type ~= 'inserter' and (entity.type == 'entity-ghost' and entity.ghost_type ~= 'inserter') then return end
-
     local prototype = entity.type == 'entity-ghost'
     and entity.ghost_prototype
     or entity.prototype
@@ -76,26 +94,28 @@ function main.calc(entity)
         ceil(
             (
                 (
-                    pickup_length > 0
-                    and drop_length > 0
-                )
-                and math.acos(
-                    max(
-                        -1,
-                        min(
-                            1,
-                            (
-                                (pickup_position.x - position.x) *
-                                (drop_position.x - position.x) +
-                                (pickup_position.y - position.y) *
-                                (drop_position.y - position.y)
-                            ) /
-                            pickup_length /
-                            drop_length
+                    (
+                        pickup_length > 0
+                        and drop_length > 0
+                    )
+                    and math.acos(
+                        max(
+                            -1,
+                            min(
+                                1,
+                                (
+                                    (pickup_position.x - position.x) *
+                                    (drop_position.x - position.x) +
+                                    (pickup_position.y - position.y) *
+                                    (drop_position.y - position.y)
+                                ) /
+                                pickup_length /
+                                drop_length
+                            )
                         )
                     )
-                )
-                or 0 /
+                    or 0
+                ) /
                 math.pi /
                 2 -
                 0.001
