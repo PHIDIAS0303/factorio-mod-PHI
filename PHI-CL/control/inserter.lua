@@ -70,52 +70,46 @@ function main.calc(entity)
     or entity.inserter_stack_size_override
 
     local ticks_per_cycle = max(
-        (
-            2 *
-            ceil(
+        2 *
+        ceil(
+            (
                 (
-                    (
-                        (
-                            pickup_length > 0
-                            and drop_length > 0
-                        )
-                        and math.acos(
-                            max(
-                                -1,
-                                min(
-                                    1,
-                                    (
-                                        (pickup_position.x - position.x) *
-                                        (drop_position.x - position.x) +
-                                        (pickup_position.y - position.y) *
-                                        (drop_position.y - position.y)
-                                    ) /
-                                    pickup_length /
-                                    drop_length
-                                )
-                            )
-                        )
-                        or 0
-                    ) /
-                    math.pi /
-                    2 -
-                    0.001
-                ) /
-                prototype.get_inserter_rotation_speed(
-                    quality
+                    pickup_length > 0
+                    and drop_length > 0
                 )
+                and math.acos(
+                    max(
+                        -1,
+                        min(
+                            1,
+                            (
+                                (pickup_position.x - position.x) *
+                                (drop_position.x - position.x) +
+                                (pickup_position.y - position.y) *
+                                (drop_position.y - position.y)
+                            ) /
+                            pickup_length /
+                            drop_length
+                        )
+                    )
+                )
+                or 0 /
+                math.pi /
+                2 -
+                0.001
+            ) /
+            prototype.get_inserter_rotation_speed(
+                quality
             )
         ),
-        (
-            2 *
-            ceil(
-                math.abs(
-                    pickup_length -
-                    drop_length
-                ) /
-                prototype.get_inserter_extension_speed(
-                    quality
-                )
+        2 *
+        ceil(
+            math.abs(
+                pickup_length -
+                drop_length
+            ) /
+            prototype.get_inserter_extension_speed(
+                quality
             )
         ),
         2
@@ -150,22 +144,17 @@ function main.calc(entity)
                         belt_stack_size_bonus
                     ) /
                     belt_stack_size_bonus
-                ) *
-                0.25 /
+                ) /
+                4 /
                 belt_speed
             )
         end
     end
 
     return min(
-        stack_size /
-        ticks_per_cycle,
-        drop_belt_speed
-        and drop_belt_speed * 4
-        or huge,
-        pickup_belt_speed
-        and pickup_belt_speed * 8
-        or huge
+        stack_size / ticks_per_cycle,
+        (drop_belt_speed or huge) * 4,
+        (pickup_belt_speed or huge) * 8
     ) * 60
 end
 
