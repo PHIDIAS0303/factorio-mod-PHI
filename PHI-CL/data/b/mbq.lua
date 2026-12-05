@@ -195,7 +195,10 @@ function main_equipment(source, tier)
 
     for _, v in pairs({'max_shield_value', 'movement_bonus', 'inventory_size_bonus'}) do
         item[v] = item[v]
-            and (item[v] * (2 ^ (tier - source.min + 1)))
+            and (
+                item[v] *
+                (2 ^ (tier - source.min + 1))
+            )
             or nil
     end
 
@@ -206,13 +209,22 @@ function main_equipment(source, tier)
 
     if item.attack_parameters then
         item.attack_parameters.cooldown = item.attack_parameters.cooldown
-            and (item.attack_parameters.cooldown * ((24 - tier + source.min) / 25))
+            and (
+                item.attack_parameters.cooldown *
+                ((24 - tier + source.min) / 25)
+            )
             or nil
         item.attack_parameters.damage_modifier = item.attack_parameters.damage_modifier
-            and (item.attack_parameters.damage_modifier * (2 ^ (tier - source.min + 1))
+            and (
+                item.attack_parameters.damage_modifier *
+                (2 ^ (tier - source.min + 1))
+            )
             or nil
         item.attack_parameters.range = item.attack_parameters.range
-            and (item.attack_parameters.range + (tier - source.min + 1))
+            and (
+                item.attack_parameters.range +
+                (tier - source.min + 1)
+            )
             or nil
 
         if item.attack_parameters.ammo_type then
