@@ -44,7 +44,12 @@ end
 -- MI C 1 BASE ENTITY
 if data.raw['land-mine'] then
     for _, v in pairs(data.raw['land-mine']) do
-        v.flags = {'placeable-player', 'placeable-enemy', 'player-creation', 'not-on-map'}
+        v.flags = {
+            'placeable-player',
+            'placeable-enemy',
+            'player-creation',
+            'not-on-map'
+        }
     end
 end
 
@@ -58,7 +63,9 @@ end
 -- MIG C 1 BASE ENTITY
 if data.raw['reactor'] then
     for _, v in pairs(data.raw['reactor']) do
-        v.scale_energy_usage = (v.fast_replaceable_group and v.fast_replaceable_group == 'reactor')
+        v.scale_energy_usage = v.fast_replaceable_group
+            and v.fast_replaceable_group == 'reactor'
+            or false
     end
 end
 
@@ -76,13 +83,20 @@ if data.raw['valve'] then
             name = v.name,
             energy_required = 1,
             enabled = true,
-            categories = {'crafting'},
+            categories = {
+                'crafting'
+            },
             icon = data.raw.item[v.name].icon,
             icon_size = 64,
             order = 'zc',
             allow_productivity = false,
-            ingredients = {{type = 'item', name = 'pipe', amount = 2}, {type = 'item', name = 'electronic-circuit', amount = 3}},
-            results = {{type = 'item', name = v.name, amount = 1}},
+            ingredients = {
+                {type = 'item', name = 'pipe', amount = 2},
+                {type = 'item', name = 'electronic-circuit', amount = 3}
+            },
+            results = {
+                {type = 'item', name = v.name, amount = 1}
+            },
             main_product = v.name,
             localised_name = {'entity-name.' .. v.name},
             localised_description = {'entity-description.' .. v.name}
@@ -96,52 +110,87 @@ if data.raw['offshore-pump'] and data.raw['offshore-pump']['offshore-pump'] then
     item.name = 'super-pump'
     item.place_result = item.name
     item.order = 'b[fluids]-a[super-pump]-o'
-    item.icons = {{icon = '__base__/graphics/icons/offshore-pump.png', tint = mod_tint[2], icon_size = 64, icon_mipmaps = 4}}
+    item.icons = {
+        {
+            icon = '__base__/graphics/icons/offshore-pump.png',
+            tint = mod_tint[2],
+            icon_size = 64,
+            icon_mipmaps = 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.super-entity'}, {'entity-name.pump'}}
+    item.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.pump'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['offshore-pump']['offshore-pump'])
     entity.name = item.name
     entity.minable.result = item.name
     entity.type = 'assembling-machine'
-    entity.crafting_categories = {'super-pump-fluid'}
+    entity.crafting_categories = {
+        'super-pump-fluid'
+    }
     entity.crafting_speed = 1
-    entity.energy_source = {type = 'void'}
-
+    entity.energy_source = {
+        type = 'void'
+    }
     entity.fluid_boxes = {{
         production_type = 'output',
         pipe_covers = table.deepcopy(entity.fluid_box.pipe_covers),
         volume = 100,
         pipe_connections = {{
             flow_direction = 'output',
-            connection_category = (mods['space-age'] and {'default', 'fusion-plasma'}) or {'default'},
+            connection_category = mods['space-age']
+                and {'default', 'fusion-plasma'}
+                or {'default'},
             direction = defines.direction.south,
             position = {0, 0}
         }}
     }}
-
     entity.fluid_box = nil
     entity.fluid_boxes_off_when_no_fluid_recipe = false
-    entity.effect_receiver = {uses_module_effects = false, uses_beacon_effects = false}
-    entity.allowed_effects = {'consumption'}
+    entity.effect_receiver = {
+        uses_module_effects = false,
+        uses_beacon_effects = false
+    }
+    entity.allowed_effects = {
+        'consumption'
+    }
     entity.tile_buildability_rules = nil
     entity.fluid_source_offset = nil
-    entity.localised_name = {'', {'name.super-entity'}, {'entity-name.pump'}}
+    entity.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.pump'}
+    }
     data:extend({entity})
-
     data:extend({{
         type = 'recipe',
         name = item.name,
         energy_required = 2,
         enabled = true,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'electronic-circuit', amount = 2}, {type = 'item', name = 'pipe', amount = 1}, {type = 'item', name = 'iron-gear-wheel', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'electronic-circuit', amount = 2},
+            {type = 'item', name = 'pipe', amount = 1},
+            {type = 'item', name = 'iron-gear-wheel', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.super-entity'}, {'entity-name.pump'}}
+        localised_name = {
+            '',
+            {'name.super-entity'},
+            {'entity-name.pump'}
+        }
     }})
 end
 
@@ -150,7 +199,9 @@ end
 if data.raw['mining-drill'] then
     for _, v in pairs(data.raw['mining-drill']) do
         v.filter_count = 5
-        v.drops_full_belt_stacks = (mods['space-age'] and true) or nil
+        v.drops_full_belt_stacks = mods['space-age']
+            and true
+            or nil
     end
 end
 
@@ -169,7 +220,10 @@ end
 if data.raw.recipe['landfill'] then
     for _, v in pairs(data.raw.recipe['landfill'].ingredients) do
         if v.type == 'item' and v.name == 'stone' then
-            v.amount = math.min(20, v.amount)
+            v.amount = math.min(
+                20,
+                v.amount
+            )
             break
         end
     end
@@ -177,11 +231,17 @@ end
 
 -- MIG C 1 BASE RECIPE
 if data.raw.recipe['selector-combinator'] then
-    data.raw.recipe['selector-combinator'].ingredients = {{type = 'item', name = 'advanced-circuit', amount = 5}, {type = 'item', name = 'decider-combinator', amount = 2}}
+    data.raw.recipe['selector-combinator'].ingredients = {
+        {type = 'item', name = 'advanced-circuit', amount = 5},
+        {type = 'item', name = 'decider-combinator', amount = 2}
+    }
 end
 
 -- MIG A 1 BASE RECIPE_CATEGORY
-data:extend({{type='recipe-category', name='super-pump-fluid'}})
+data:extend({{
+    type='recipe-category',
+    name='super-pump-fluid'
+}})
 
 -- MIG A 8 BASE RECIPE
 -- MIG A 14 SPACE_AGE RECIPE
@@ -190,11 +250,15 @@ for _, v in pairs(data.raw.fluid) do
         data:extend({{
             type = 'recipe',
             name = 'super-pump-' .. v.name,
-            categories = {'super-pump-fluid'},
+            categories = {
+                'super-pump-fluid'
+            },
             energy_required = 1,
             enabled = false,
             ingredients = {},
-            results = {{type = 'fluid', name = v.name, amount = 12000, temperature = v.default_temperature or 15}},
+            results = {
+                {type = 'fluid', name = v.name, amount = 12000, temperature = v.default_temperature or 15}
+            },
             main_product = v.name,
             hide_from_player_crafting = true,
             hidden = false,
@@ -221,21 +285,41 @@ for i = 1, #vir_sig do
             type = 'virtual-signal',
             name = 'signal-' .. char .. j,
             icon = '__PHI-CL__/graphics/signal-' .. j .. '/signal_' .. char .. '.png',
-            icon_size = (j == 'B' and 32) or 64,
-            subgroup = (i < 11 and 'virtual-signal-number-2') or 'virtual-signal-letter-2',
-            order = ((i < 11 and 'b[numbers]-[') or 'c[letters]-[') .. j .. '-' .. char .. ']',
-            localised_name = {'phi-cl.combine', {'virtual-signal-name.signal-' .. char}, (j == 'A' and '(II)') or '(III)'}
+            icon_size = j == 'B'
+                and 32
+                or 64,
+            subgroup = i < 11
+                and 'virtual-signal-number-2'
+                or 'virtual-signal-letter-2',
+            order = (
+                i < 11
+                    and 'b[numbers]-['
+                    or 'c[letters]-['
+            ) .. j .. '-' .. char .. ']',
+            localised_name = {
+                'phi-cl.combine',
+                {'virtual-signal-name.signal-' .. char},
+                j == 'A'
+                    and '(II)'
+                    or '(III)'
+            }
         })
     end
 end
+
+data:extend(s)
 
 -- MIG A 3 BASE ITEM_CATEGORY
 data:extend({{
     type = 'item-group',
     name = 'signals-2',
     order = 'g2',
-    localised_name = {'phi-cl.combine', {'item-group-name.signals'}, '(II)'},
-    localised_description = {'', {'item-group-description.signals'}},
+    localised_name = {
+        'phi-cl.combine',
+        {'item-group-name.signals'},
+        '(II)'
+    },
+    localised_description = {'item-group-description.signals'},
     icon = '__PHI-CL__/graphics/signals.png',
     icon_size = 64,
 }, {
@@ -243,18 +327,24 @@ data:extend({{
     name = 'virtual-signal-number-2',
     group = 'signals-2',
     order = 'b',
-    localised_name = {'phi-cl.combine', {'item-subgroup-name.virtual-signal-number'}, '(II)'},
-    localised_description = {'', {'item-subgroup-description.virtual-signal-number'}}
+    localised_name = {
+        'phi-cl.combine',
+        {'item-subgroup-name.virtual-signal-number'},
+        '(II)'
+    },
+    localised_description = {'item-subgroup-description.virtual-signal-number'}
 }, {
     type = 'item-subgroup',
     name = 'virtual-signal-letter-2',
     group = 'signals-2',
     order = 'c',
-    localised_name = {'phi-cl.combine', {'item-subgroup-name.virtual-signal-letter'}, '(II)'},
-    localised_description = {'', {'item-subgroup-description.virtual-signal-letter'}}
+    localised_name = {
+        'phi-cl.combine',
+        {'item-subgroup-name.virtual-signal-letter'},
+        '(II)'
+    },
+    localised_description = {'item-subgroup-description.virtual-signal-letter'}
 }})
-
-data:extend(s)
 
 -- MIG A 1 ELEVATED_RAILS ENTITY
 if mods['elevated-rails'] and data.raw['electric-pole'] and data.raw['electric-pole']['big-electric-pole'] then
@@ -268,10 +358,26 @@ if mods['elevated-rails'] and data.raw['electric-pole'] and data.raw['electric-p
     entity.water_reflection = nil
     entity.pictures = nil
     entity.active_picture = nil
-    entity.collision_box = {{0, 0}, {0, 0}}
+    entity.collision_box = {
+        {0, 0},
+        {0, 0}
+    }
     entity.selection_box = nil
-    entity.collision_mask = {colliding_with_tiles_only = true, layers = {}, not_colliding_with_itself = true}
-    entity.flags = {'hide-alt-info', 'not-blueprintable', 'not-deconstructable', 'not-flammable', 'not-on-map', 'not-selectable-in-game', 'placeable-off-grid', 'placeable-player'}
+    entity.collision_mask = {
+        colliding_with_tiles_only = true,
+        layers = {},
+        not_colliding_with_itself = true
+    }
+    entity.flags = {
+        'hide-alt-info',
+        'not-blueprintable',
+        'not-deconstructable',
+        'not-flammable',
+        'not-on-map',
+        'not-selectable-in-game',
+        'placeable-off-grid',
+        'placeable-player'
+    }
     entity.next_upgrade = nil
     entity.selection_priority = 49
     entity.order = 'zz'
@@ -289,10 +395,26 @@ if mods['space-age'] and data.raw['lightning-attractor'] and data.raw['lightning
     entity.range_elongation = math.floor(data.raw['rail-support']['rail-support'].support_range * 2)
     entity.water_reflection = nil
     entity.chargable_graphics = nil
-    entity.collision_box = {{0, 0}, {0, 0}}
+    entity.collision_box = {
+        {0, 0},
+        {0, 0}
+    }
     entity.selection_box = nil
-    entity.collision_mask = {colliding_with_tiles_only = true, layers = {}, not_colliding_with_itself = true}
-    entity.flags = {'hide-alt-info', 'not-blueprintable', 'not-deconstructable', 'not-flammable', 'not-on-map', 'not-selectable-in-game', 'placeable-off-grid', 'placeable-player'}
+    entity.collision_mask = {
+        colliding_with_tiles_only = true,
+        layers = {},
+        not_colliding_with_itself = true
+    }
+    entity.flags = {
+        'hide-alt-info',
+        'not-blueprintable',
+        'not-deconstructable',
+        'not-flammable',
+        'not-on-map',
+        'not-selectable-in-game',
+        'placeable-off-grid',
+        'placeable-player'
+    }
     entity.next_upgrade = nil
     entity.selection_priority = 49
     entity.order = 'zz'
@@ -306,11 +428,22 @@ if data.raw['container'] and data.raw['container']['steel-chest'] then
     item.place_result = item.name
     item.subgroup = 'storage'
     item.order = 'b[storage]-h[trash-chest]'
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/steel-chest.png', tint = mod_tint[8], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/steel-chest.png',
+            tint = mod_tint[8],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.trash-entity'}, {'entity-name.steel-chest'}}
+    item.localised_name = {
+        '',
+        {'name.trash-entity'},
+        {'entity-name.steel-chest'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['container']['steel-chest'])
@@ -328,23 +461,42 @@ if data.raw['container'] and data.raw['container']['steel-chest'] then
     entity.next_upgrade = nil
     entity.surface_conditions = nil
     entity.picture.layers[1].tint = mod_tint[8]
-    entity.localised_name = {'', {'name.trash-entity'}, {'entity-name.steel-chest'}}
+    entity.localised_name = {
+        '',
+        {'name.trash-entity'},
+        {'entity-name.steel-chest'}
+    }
     data:extend({entity})
 
     data:extend({{
         type = 'recipe',
         name = item.name,
         energy_required = 2,
-        enabled = (data.raw.technology['steel-processing'] and false) or true,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'steel-chest', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        enabled = data.raw.technology['steel-processing']
+            and false
+            or true,
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'steel-chest', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.trash-entity'}, {'entity-name.steel-chest'}}
+        localised_name = {
+            '',
+            {'name.trash-entity'},
+            {'entity-name.steel-chest'}
+        }
     }})
 
     if data.raw.technology['steel-processing'] then
-        table.insert(data.raw.technology['steel-processing'].effects, {type = 'unlock-recipe', recipe = item.name})
+        table.insert(
+            data.raw.technology['steel-processing'].effects,
+            {type = 'unlock-recipe', recipe = item.name}
+        )
     end
 end
 
@@ -355,11 +507,22 @@ if data.raw['pipe'] and data.raw['pipe']['pipe'] then
     item.place_result = item.name
     item.subgroup = 'energy-pipe-distribution'
     item.order = 'a[pipe]-c[trash-pipe]'
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/pipe.png', tint = mod_tint[8], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/pipe.png',
+            tint = mod_tint[8],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.trash-entity'}, {'entity-name.pipe'}}
+    item.localised_name = {
+        '',
+        {'name.trash-entity'},
+        {'entity-name.pipe'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['pipe']['pipe'])
@@ -378,23 +541,42 @@ if data.raw['pipe'] and data.raw['pipe']['pipe'] then
         end
     end
 
-    entity.localised_name = {'', {'name.trash-entity'}, {'entity-name.pipe'}}
+    entity.localised_name = {
+        '',
+        {'name.trash-entity'},
+        {'entity-name.pipe'}
+    }
     data:extend({entity})
 
     data:extend({{
         type = 'recipe',
         name = item.name,
         energy_required = 2,
-        enabled = (data.raw.technology['automation'] and false) or true,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'iron-plate', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        enabled = data.raw.technology['automation']
+            and false
+            or true,
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'iron-plate', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.trash-entity'}, {'entity-name.pipe'}}
+        localised_name = {
+            '',
+            {'name.trash-entity'},
+            {'entity-name.pipe'}
+        }
     }})
 
     if data.raw.technology['automation'] then
-        table.insert(data.raw.technology['automation'].effects, {type = 'unlock-recipe', recipe = item.name})
+        table.insert(
+            data.raw.technology['automation'].effects,
+            {type = 'unlock-recipe', recipe = item.name}
+        )
     end
 end
 
@@ -405,7 +587,11 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
     item.place_result = item.name
     item.subgroup = 'energy'
     item.order = 'b[steam-power]-a[electric-boiler]'
-    item.localised_name = {'', {'name.electric-entity'}, {'entity-name.boiler'}}
+    item.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.boiler'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['boiler']['boiler'])
@@ -413,7 +599,9 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
     entity.energy_consumption = '7200kW'
     entity.buffer_capacity = '14400kJ'
     entity.target_temperature = 165
-    entity.emissions_per_minute = {pollution = 0}
+    entity.emissions_per_minute = {
+        pollution = 0
+    }
     entity.minable.result = entity.name
     entity.energy_source = {
         type = 'electric',
@@ -428,7 +616,11 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
 
     entity.fire_flicker_enabled = false
     entity.fire_glow_flicker_enabled = false
-    entity.localised_name = {'', {'name.electric-entity'}, {'entity-name.boiler'}}
+    entity.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.boiler'}
+    }
     data:extend({entity})
 
     data:extend({{
@@ -436,11 +628,22 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
         name = item.name,
         energy_required = 2,
         enabled = true,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'boiler', amount = 1}, {type = 'item', name = 'electronic-circuit', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'boiler', amount = 1},
+            {type = 'item', name = 'electronic-circuit', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.electric-entity'}, {'entity-name.boiler'}}
+        localised_name = {
+            '',
+            {'name.electric-entity'},
+            {'entity-name.boiler'}
+        }
     }})
 
     data.raw['boiler']['boiler'].fast_replaceable_group = 'boiler'
@@ -454,7 +657,11 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
     item.place_result = item.name
     item.subgroup = 'environmental-protection'
     item.order = 'c[heating-tower]-e'
-    item.localised_name = {'', {'name.electric-entity'}, {'entity-name.heating-tower'}}
+    item.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.heating-tower'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['reactor']['heating-tower'])
@@ -474,7 +681,11 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
             light_intensity_to_size_coefficient = 1
         }
     }
-    entity.localised_name = {'', {'name.electric-entity'}, {'entity-name.heating-tower'}}
+    entity.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.heating-tower'}
+    }
     data:extend({entity})
 
     data:extend({{
@@ -482,16 +693,26 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
         name = item.name,
         energy_required = 2,
         enabled = false,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'heating-tower', amount = 1}, {type = 'item', name = 'electronic-circuit', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'heating-tower', amount = 1},
+            {type = 'item', name = 'electronic-circuit', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.electric-entity'}, {'entity-name.heating-tower'}}
+        localised_name = {
+            '',
+            {'name.electric-entity'},
+            {'entity-name.heating-tower'}
+        }
     }})
 
     data.raw['reactor']['heating-tower'].fast_replaceable_group = 'heating-tower'
     data.raw['reactor']['electric-heating-tower'].fast_replaceable_group = data.raw['reactor']['heating-tower'].fast_replaceable_group
-
     table.insert(data.raw.technology['heating-tower'].effects, {type = 'unlock-recipe', recipe = item.name})
 end
 
@@ -502,7 +723,11 @@ if data.raw['locomotive'] and data.raw['locomotive']['locomotive'] then
     item.place_result = item.name
     item.subgroup = 'train-transport'
     item.order = 'c[rolling-stock]-aa[locomotive]'
-    item.localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
+    item.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.locomotive'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['locomotive']['locomotive'])
@@ -514,22 +739,40 @@ if data.raw['locomotive'] and data.raw['locomotive']['locomotive'] then
         buffer_capacity = '2GJ',
         render_no_network_icon = false
     }
-    entity.localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
-    data:extend({entity})
+    entity.localised_name = {
+        '',
+        {'name.electric-entity'},
+        {'entity-name.locomotive'}
+    }
 
+    data:extend({entity})
     data:extend({{
         type = 'recipe',
         name = item.name,
         energy_required = 2,
         enabled = false,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'locomotive', amount = 1}, {type = 'item', name = 'electronic-circuit', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'locomotive', amount = 1},
+            {type = 'item', name = 'electronic-circuit', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.electric-entity'}, {'entity-name.locomotive'}}
+        localised_name = {
+            '',
+            {'name.electric-entity'},
+            {'entity-name.locomotive'}
+        }
     }})
 
-    table.insert(data.raw.technology['railway'].effects, {type = 'unlock-recipe', recipe = item.name})
+    table.insert(
+        data.raw.technology['railway'].effects,
+        {type = 'unlock-recipe', recipe = item.name}
+    )
 end
 
 -- MIG C 3 BASE ENTITY,ITEM,RECIPE
@@ -537,13 +780,16 @@ end
 if data.raw['loader'] then
     for _, ln in pairs(data.raw['loader']) do
         local l = ln.name
-
         ln.hidden = false
         ln.hidden_in_factoriopedia = false
         ln.filter_count = 2
         ln.per_lane_filters = true
-        ln.adjustable_belt_stack_size = (data.raw['inserter']['stack-inserter'] and true) or false
-        ln.max_belt_stack_size = (data.raw['inserter']['stack-inserter'] and data.raw['inserter']['stack-inserter'].max_belt_stack_size) or 1
+        ln.adjustable_belt_stack_size = data.raw['inserter']['stack-inserter']
+            and true
+            or false
+        ln.max_belt_stack_size = data.raw['inserter']['stack-inserter']
+            and data.raw['inserter']['stack-inserter'].max_belt_stack_size
+            or 1
 
         for _, c in pairs({'item', 'recipe'}) do
             if data.raw[c][l] then
@@ -559,7 +805,10 @@ end
 for _, v in pairs({{'logistics', 'loader'}, {'logistics-2', 'fast-loader'}, {'logistics-3', 'express-loader'}, {'turbo-transport-belt', 'turbo-loader'}}) do
     if data.raw['loader'] and data.raw['loader'][v[2]] then
         if data.raw.technology[v[1]] then
-            table.insert(data.raw.technology[v[1]].effects, {type = 'unlock-recipe', recipe = v[2]})
+            table.insert(
+                data.raw.technology[v[1]].effects,
+                {type = 'unlock-recipe', recipe = v[2]}
+            )
 
         else
             data.raw.recipe[v[2]].enabled = true
@@ -589,13 +838,21 @@ for _, w in pairs({'roboport', 'roboport-equipment'}) do
 end
 
 if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] then
-    data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy = tostring(tonumber(string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '[%d%.]+')) / 2) .. string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '%a+')
+    data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy = tostring(
+        tonumber(string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '[%d%.]+')) / 2
+    ) .. string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '%a+')
 end
 
 -- MIG C 1 SPAGE_AGE ENTITY
 if data.raw['thruster'] and data.raw['thruster']['thruster'] then
-    table.insert(data.raw['thruster']['thruster'].fuel_fluid_box.pipe_connections, {flow_direction = 'input-output', direction = defines.direction.west, position = {-1.5, 2}})
-    table.insert(data.raw['thruster']['thruster'].oxidizer_fluid_box.pipe_connections, {flow_direction = 'input-output', direction = defines.direction.east, position = {1.5, 2}})
+    table.insert(
+        data.raw['thruster']['thruster'].fuel_fluid_box.pipe_connections,
+        {flow_direction = 'input-output', direction = defines.direction.west, position = {-1.5, 2}}
+    )
+    table.insert(
+        data.raw['thruster']['thruster'].oxidizer_fluid_box.pipe_connections,
+        {flow_direction = 'input-output', direction = defines.direction.east, position = {1.5, 2}}
+    )
 end
 
 -- MIG C 1 SPAGE_AGE ENTITY
@@ -624,14 +881,20 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
         name = 'empty-train-battery',
         energy_required = 20,
         enabled = true,
-        categories = {'crafting'},
+        categories = {
+            'crafting'
+        },
         icon = mod_graphic_location .. 'battery.png',
         icon_size = 64,
         subgroup = 'intermediate-product',
         order = 'zc',
         allow_productivity = false,
-        ingredients = {{type = 'item', name = 'battery', amount = 100}},
-        results = {{type = 'item', name = 'empty-train-battery', amount = 1}},
+        ingredients = {
+            {type = 'item', name = 'battery', amount = 100}
+        },
+        results = {
+            {type = 'item', name = 'empty-train-battery', amount = 1}
+        },
         main_product = 'empty-train-battery',
         localised_name = {'name.empty-train-battery'},
         localised_description = {'description.empty-train-battery'}
@@ -658,8 +921,13 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
         subgroup = 'intermediate-product',
         order = 'zd',
         allow_productivity = false,
-        ingredients = {{type = 'item', name = 'empty-train-battery', amount = 1}},
-        results = {{type = 'item', name = 'charged-train-battery', independent_probability = 0.995, amount = 1}, {type = 'item', name = 'battery', independent_probability = 0.005, amount = 5}},
+        ingredients = {
+            {type = 'item', name = 'empty-train-battery', amount = 1}
+        },
+        results = {
+            {type = 'item', name = 'charged-train-battery',independent_probability = 0.995, amount = 1},
+            {type = 'item', name = 'battery', independent_probability = 0.005, amount = 5}
+        },
         main_product = 'charged-train-battery',
         localised_name = {'name.charged-train-battery'},
         localised_description = {'description.charged-train-battery'}
@@ -668,7 +936,12 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
     if data.raw['locomotive'] then
         for _, v in pairs(data.raw['locomotive']) do
             if v.energy_source then
-                v.energy_source.burnt_inventory_size = (v.energy_source.burnt_inventory_size and math.max(v.energy_source.burnt_inventory_size, 1)) or 1
+                v.energy_source.burnt_inventory_size = v.energy_source.burnt_inventory_size
+                    and math.max(
+                        1,
+                        v.energy_source.burnt_inventory_size
+                    )
+                    or 1
             end
         end
     end
@@ -676,7 +949,17 @@ end
 
 -- MIG C 1 BASE ENTITY
 if data.raw['proxy-container'] and data.raw['proxy-container']['proxy-container'] then
-    data.raw['proxy-container']['proxy-container'].flags = {'not-blueprintable', 'hide-alt-info', 'not-deconstructable', 'not-flammable', 'not-on-map', 'placeable-off-grid', 'placeable-player', 'no-automated-item-insertion', 'no-automated-item-removal'}
+    data.raw['proxy-container']['proxy-container'].flags = {
+        'not-blueprintable',
+        'hide-alt-info',
+        'not-deconstructable',
+        'not-flammable',
+        'not-on-map',
+        'placeable-off-grid',
+        'placeable-player',
+        'no-automated-item-insertion',
+        'no-automated-item-removal'
+    }
     data.raw['proxy-container']['proxy-container'].draw_inventory_content = false
 end
 
@@ -686,11 +969,22 @@ if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['
     item.name = 'proxy-cargo-landing-chest'
     item.place_result = item.name
     item.order = 'c[cargo-landing-pad]-2'
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/cargo-landing-pad.png', tint = mod_tint[5], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/cargo-landing-pad.png',
+            tint = mod_tint[5],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'phi-cl.combine', {'entity-name.cargo-landing-pad'}, ' (II)'}
+    item.localised_name = {
+        'phi-cl.combine',
+        {'entity-name.cargo-landing-pad'},
+        ' (II)'
+    }
     item.localised_description = {'entity-description.cargo-landing-pad'}
     data:extend({item})
 
@@ -699,8 +993,17 @@ if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['
     entity.minable.result = item.name
     entity.type = 'proxy-container'
     entity.picture.layers[1].tint = mod_tint[5]
-    entity.flags = {'placeable-player', 'player-creation', 'no-automated-item-insertion', 'hide-alt-info'}
-    entity.localised_name = {'phi-cl.combine', {'entity-name.cargo-landing-pad'}, ' (II)'}
+    entity.flags = {
+        'placeable-player',
+        'player-creation',
+        'no-automated-item-insertion',
+        'hide-alt-info'
+    }
+    entity.localised_name = {
+        'phi-cl.combine',
+        {'entity-name.cargo-landing-pad'},
+        ' (II)'
+    }
     entity.localised_description = {'entity-description.cargo-landing-pad'}
     data:extend({entity})
 
@@ -708,25 +1011,54 @@ if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['
         type = 'recipe',
         name = item.name,
         energy_required = 2,
-        enabled = (data.raw.technology['rocket-silo'] and false) or true,
-        categories = {'crafting'},
-        ingredients = {{type = 'item', name = 'steel-chest', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        enabled = data.raw.technology['rocket-silo']
+            and false
+            or true,
+        categories = {
+            'crafting'
+        },
+        ingredients = {
+            {type = 'item', name = 'steel-chest', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name
     }})
 
     if data.raw.technology['rocket-silo'] then
-        table.insert(data.raw.technology['rocket-silo'].effects, {type = 'unlock-recipe', recipe = 'proxy-cargo-landing-chest'})
+        table.insert(
+            data.raw.technology['rocket-silo'].effects,
+            {type = 'unlock-recipe', recipe = 'proxy-cargo-landing-chest'}
+        )
     end
 end
 
 -- GM-VP C 1 SPACE_AGE ENTITY
 if data.raw['agricultural-tower'] and data.raw['agricultural-tower']['agricultural-tower'] then
-    data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size = math.max(5, data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size or 0)
-    data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size = math.max(5, data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size or 0)
-    data.raw['agricultural-tower']['agricultural-tower'].module_slots = math.max(2, data.raw['agricultural-tower']['agricultural-tower'].module_slots or 0)
-    data.raw['agricultural-tower']['agricultural-tower'].allowed_effects = {'speed', 'productivity', 'consumption', 'pollution'}
-    data.raw['agricultural-tower']['agricultural-tower'].allowed_module_categories = {'speed', 'productivity', 'efficiency'}
+    data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size = math.max(
+        5,
+        data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size or 0
+    )
+    data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size = math.max(
+        5,
+        data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size or 0
+    )
+    data.raw['agricultural-tower']['agricultural-tower'].module_slots = math.max(
+        2,
+        data.raw['agricultural-tower']['agricultural-tower'].module_slots or 0
+    )
+    data.raw['agricultural-tower']['agricultural-tower'].allowed_effects = {
+        'speed',
+        'productivity',
+        'consumption',
+        'pollution'
+    }
+    data.raw['agricultural-tower']['agricultural-tower'].allowed_module_categories = {
+        'speed',
+        'productivity',
+        'efficiency'
+    }
 end
 
 -- GM-VP C 1 BASE ENTITY
