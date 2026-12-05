@@ -124,15 +124,12 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         data.raw.quality['normal'].next = 'rare'
         data.raw.quality['rare'].next = 'legendary'
 
-        data.raw.quality['uncommon'].next = nil
-        data.raw.quality['uncommon'].next_probability = nil
-        data.raw.quality['uncommon'].hidden = true
-        data.raw.quality['uncommon'].hidden_in_factoriopedia = true
-
-        data.raw.quality['epic'].next = nil
-        data.raw.quality['epic'].next_probability = nil
-        data.raw.quality['epic'].hidden = true
-        data.raw.quality['epic'].hidden_in_factoriopedia = true
+        for _, q in pairs({'uncommon', 'epic'}) do
+            data.raw.quality[q].next = nil
+            data.raw.quality[q].next_probability = nil
+            data.raw.quality[q].hidden = true
+            data.raw.quality[q].hidden_in_factoriopedia = true
+        end
     end
 
     -- SA C 1 QUALITY TECHNOLOGY
