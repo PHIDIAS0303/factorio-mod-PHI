@@ -9,13 +9,8 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
-if not settings.startup['PHI-MB'].value then
-    return
-end
-
-if settings.startup['PHI-MB-EQUIPMENT'].value <= 1 then
-    return
-end
+if not settings.startup['PHI-MB'].value then return end
+if settings.startup['PHI-MB-EQUIPMENT'].value <= 1 then return end
 
 if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
     -- MBQ A 1 ARMOR_GRID
@@ -41,8 +36,8 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
     for _, v in pairs(armor.resistances) do
         v.decrease = v.decrease + 10
         v.percent = v.percent < 90
-            and v.percent + 10
-            or v.percent
+        and v.percent + 10
+        or v.percent
     end
 
     armor.order = armor.order .. '-2'
@@ -108,8 +103,8 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
         for _, v in pairs(armor.resistances) do
             v.decrease = v.decrease + 10
             v.percent = v.percent < 90
-                and v.percent + 10
-                or v.percent
+            and v.percent + 10
+            or v.percent
         end
 
         armor.order = armor.order .. '-2'
@@ -169,37 +164,37 @@ function main_equipment(source, tier)
 
     for _, v in pairs({'power', 'energy_consumption', 'energy_input', 'charging_energy'}) do
         item[v] = item[v]
-            and (
-                tostring(
-                    tonumber(string.match(item[v], '[%d%.]+')) *
-                    (2 ^ (tier - source.min + 1))
-                ) ..
-                string.match(item[v], '%a+')
-            )
-            or nil
+        and (
+            tostring(
+                tonumber(string.match(item[v], '[%d%.]+')) *
+                (2 ^ (tier - source.min + 1))
+            ) ..
+            string.match(item[v], '%a+')
+        )
+        or nil
     end
 
     if item.energy_source then
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             item.energy_source[v] = item.energy_source[v]
-                and (
-                    tostring(
-                        tonumber(string.match(item.energy_source[v], '[%d%.]+')) *
-                        (2 ^ (tier - source.min + 1))
-                    ) ..
-                    string.match(item.energy_source[v], '%a+')
-                )
-                or nil
+            and (
+                tostring(
+                    tonumber(string.match(item.energy_source[v], '[%d%.]+')) *
+                    (2 ^ (tier - source.min + 1))
+                ) ..
+                string.match(item.energy_source[v], '%a+')
+            )
+            or nil
         end
     end
 
     for _, v in pairs({'max_shield_value', 'movement_bonus', 'inventory_size_bonus'}) do
         item[v] = item[v]
-            and (
-                item[v] *
-                (2 ^ (tier - source.min + 1))
-            )
-            or nil
+        and (
+            item[v] *
+            (2 ^ (tier - source.min + 1))
+        )
+        or nil
     end
 
     if item.darkness_to_turn_on and item.color_lookup then
@@ -209,34 +204,34 @@ function main_equipment(source, tier)
 
     if item.attack_parameters then
         item.attack_parameters.cooldown = item.attack_parameters.cooldown
-            and (
-                item.attack_parameters.cooldown *
-                ((24 - tier + source.min) / 25)
-            )
-            or nil
+        and (
+            item.attack_parameters.cooldown *
+            ((24 - tier + source.min) / 25)
+        )
+        or nil
         item.attack_parameters.damage_modifier = item.attack_parameters.damage_modifier
-            and (
-                item.attack_parameters.damage_modifier *
-                (2 ^ (tier - source.min + 1))
-            )
-            or nil
+        and (
+            item.attack_parameters.damage_modifier *
+            (2 ^ (tier - source.min + 1))
+        )
+        or nil
         item.attack_parameters.range = item.attack_parameters.range
-            and (
-                item.attack_parameters.range +
-                (tier - source.min + 1)
-            )
-            or nil
+        and (
+            item.attack_parameters.range +
+            (tier - source.min + 1)
+        )
+        or nil
 
         if item.attack_parameters.ammo_type then
             item.attack_parameters.ammo_type.energy_consumption = item.attack_parameters.ammo_type.energy_consumption
-                and (
-                    tostring(
-                        tonumber(string.match(item.attack_parameters.ammo_type.energy_consumption, '[%d%.]+')) *
-                        (2 ^ (tier - source.min + 1))
-                    ) ..
-                    string.match(item.attack_parameters.ammo_type.energy_consumption, '%a+')
-                )
-                or nil
+            and (
+                tostring(
+                    tonumber(string.match(item.attack_parameters.ammo_type.energy_consumption, '[%d%.]+')) *
+                    (2 ^ (tier - source.min + 1))
+                ) ..
+                string.match(item.attack_parameters.ammo_type.energy_consumption, '%a+')
+            )
+            or nil
 
             if item.attack_parameters.ammo_type.action_delivery then
                 item.attack_parameters.ammo_type.action_delivery.max_length = item.attack_parameters.ammo_type.action_delivery.max_length +
@@ -250,19 +245,19 @@ function main_equipment(source, tier)
     end
 
     item.localised_name = tier > 1
-        and {
-            'phi-cl.combine',
-            {'?',
-                {'equipment-name.' .. source.ref_name},
-                {'name.' .. source.ref_name}
-            },
-            tostring(tier)
-        }
-        or {
-            '?',
+    and {
+        'phi-cl.combine',
+        {'?',
             {'equipment-name.' .. source.ref_name},
             {'name.' .. source.ref_name}
-        }
+        },
+        tostring(tier)
+    }
+    or {
+        '?',
+        {'equipment-name.' .. source.ref_name},
+        {'name.' .. source.ref_name}
+    }
     item.localised_description = {
         '?',
         {'equipment-description.' .. source.ref_name},
@@ -305,23 +300,23 @@ function main_item(source, tier)
     )
     item.order = item.order .. tier
     item.localised_name = tier > 1
-        and {
-            'phi-cl.combine',
-            {
-                '?',
-                {'entity-name.' .. source.ref_name},
-                {'equipment-name.' .. source.ref_name},
-                {'item-name.' .. source.ref_name},
-                {'name.' .. source.ref_name}
-            },
-            tostring(tier)}
-        or {
+    and {
+        'phi-cl.combine',
+        {
             '?',
             {'entity-name.' .. source.ref_name},
             {'equipment-name.' .. source.ref_name},
             {'item-name.' .. source.ref_name},
             {'name.' .. source.ref_name}
-        }
+        },
+        tostring(tier)}
+    or {
+        '?',
+        {'entity-name.' .. source.ref_name},
+        {'equipment-name.' .. source.ref_name},
+        {'item-name.' .. source.ref_name},
+        {'name.' .. source.ref_name}
+    }
     item.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -339,8 +334,8 @@ function main_recipe(source, tier)
     recipe.icons = table.deepcopy(data.raw.item[source.ref_name].icons)
     recipe.energy_required = 2
     recipe.enabled = data.raw.technology[source.tech]
-        and false
-        or true
+    and false
+    or true
     recipe.categories = {
         'crafting'
     }
@@ -348,8 +343,8 @@ function main_recipe(source, tier)
         {
             type = 'item',
             name = tier == source.min
-                and source.ref_name
-                or (source.name .. '-mk' .. (tier - 1) .. '-equipment'),
+            and source.ref_name
+            or (source.name .. '-mk' .. (tier - 1) .. '-equipment'),
             amount = 2
         }
     }
@@ -387,10 +382,14 @@ end
 -- MBQ A 48 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
 -- MBQ A 8 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
 for _, v in pairs(items) do
-    v.mod = v.mod or 'base'
-    v.min = v.min or 2
-    v.max = v.max or settings.startup['PHI-MB-EQUIPMENT'].value
-    v.ref_name = v.ref_name or v.name .. '-equipment'
+    v.mod = v.mod
+    or 'base'
+    v.min = v.min
+    or 2
+    v.max = v.max
+    or settings.startup['PHI-MB-EQUIPMENT'].value
+    v.ref_name = v.ref_name
+    or v.name .. '-equipment'
 
     if (v.mod and mods[v.mod]) and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
         for j=v.min, v.max, 1 do

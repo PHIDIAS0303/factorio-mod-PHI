@@ -25,7 +25,10 @@ end
 
 -- MIG C 1 BASE ENTITY
 if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] then
-    table.insert(data.raw['fluid-turret']['flamethrower-turret'].attack_parameters.fluids, {type = 'sulfuric-acid', damage_modifier = 1.2})
+    table.insert(
+        data.raw['fluid-turret']['flamethrower-turret'].attack_parameters.fluids,
+        {type = 'sulfuric-acid', damage_modifier = 1.2}
+    )
 end
 
 -- MI C 1 BASE ENTITY
@@ -64,8 +67,8 @@ end
 if data.raw['reactor'] then
     for _, v in pairs(data.raw['reactor']) do
         v.scale_energy_usage = v.fast_replaceable_group
-            and v.fast_replaceable_group == 'reactor'
-            or false
+        and v.fast_replaceable_group == 'reactor'
+        or false
     end
 end
 
@@ -200,8 +203,8 @@ if data.raw['mining-drill'] then
     for _, v in pairs(data.raw['mining-drill']) do
         v.filter_count = 5
         v.drops_full_belt_stacks = mods['space-age']
-            and true
-            or nil
+        and true
+        or nil
     end
 end
 
@@ -211,7 +214,10 @@ if data.raw['module'] then
         local n = 'efficiency-module-' .. v
 
         if data.raw['module'][n] and data.raw['module'][n].effect and data.raw['module'][n].effect.consumption then
-            data.raw['module'][n].effect.consumption = math.min(-0.3 * v, data.raw['module'][n].effect.consumption)
+            data.raw['module'][n].effect.consumption = math.min(
+                -0.3 * v,
+                data.raw['module'][n].effect.consumption
+            )
         end
     end
 end
@@ -286,22 +292,22 @@ for i = 1, #vir_sig do
             name = 'signal-' .. char .. j,
             icon = '__PHI-CL__/graphics/signal-' .. j .. '/signal_' .. char .. '.png',
             icon_size = j == 'B'
-                and 32
-                or 64,
+            and 32
+            or 64,
             subgroup = i < 11
-                and 'virtual-signal-number-2'
-                or 'virtual-signal-letter-2',
+            and 'virtual-signal-number-2'
+            or 'virtual-signal-letter-2',
             order = (
                 i < 11
-                    and 'b[numbers]-['
-                    or 'c[letters]-['
+                and 'b[numbers]-['
+                or 'c[letters]-['
             ) .. j .. '-' .. char .. ']',
             localised_name = {
                 'phi-cl.combine',
                 {'virtual-signal-name.signal-' .. char},
                 j == 'A'
-                    and '(II)'
-                    or '(III)'
+                and '(II)'
+                or '(III)'
             }
         })
     end
@@ -553,8 +559,8 @@ if data.raw['pipe'] and data.raw['pipe']['pipe'] then
         name = item.name,
         energy_required = 2,
         enabled = data.raw.technology['automation']
-            and false
-            or true,
+        and false
+        or true,
         categories = {
             'crafting'
         },
@@ -713,7 +719,10 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
 
     data.raw['reactor']['heating-tower'].fast_replaceable_group = 'heating-tower'
     data.raw['reactor']['electric-heating-tower'].fast_replaceable_group = data.raw['reactor']['heating-tower'].fast_replaceable_group
-    table.insert(data.raw.technology['heating-tower'].effects, {type = 'unlock-recipe', recipe = item.name})
+    table.insert(
+        data.raw.technology['heating-tower'].effects,
+        {type = 'unlock-recipe', recipe = item.name}
+    )
 end
 
 -- MIG A 1 BASE ENTITY,ITEM,RECIPE,RESEARCH_EFFECT
@@ -785,11 +794,11 @@ if data.raw['loader'] then
         ln.filter_count = 2
         ln.per_lane_filters = true
         ln.adjustable_belt_stack_size = data.raw['inserter']['stack-inserter']
-            and true
-            or false
+        and true
+        or false
         ln.max_belt_stack_size = data.raw['inserter']['stack-inserter']
-            and data.raw['inserter']['stack-inserter'].max_belt_stack_size
-            or 1
+        and data.raw['inserter']['stack-inserter'].max_belt_stack_size
+        or 1
 
         for _, c in pairs({'item', 'recipe'}) do
             if data.raw[c][l] then
@@ -840,7 +849,8 @@ end
 if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] then
     data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy = tostring(
         tonumber(string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '[%d%.]+')) / 2
-    ) .. string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '%a+')
+    ) ..
+    string.match(data.raw['roboport-equipment']['personal-roboport-equipment'].charging_energy, '%a+')
 end
 
 -- MIG C 1 SPAGE_AGE ENTITY
@@ -937,11 +947,11 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
         for _, v in pairs(data.raw['locomotive']) do
             if v.energy_source then
                 v.energy_source.burnt_inventory_size = v.energy_source.burnt_inventory_size
-                    and math.max(
-                        1,
-                        v.energy_source.burnt_inventory_size
-                    )
-                    or 1
+                and math.max(
+                    1,
+                    v.energy_source.burnt_inventory_size
+                )
+                or 1
             end
         end
     end

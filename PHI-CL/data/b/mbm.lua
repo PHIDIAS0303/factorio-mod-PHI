@@ -10,7 +10,6 @@ local mod_tint = {
 }
 
 if not settings.startup['PHI-MB'].value then return end
-
 if settings.startup['PHI-MB-MACHINE'].value <= 1 then return end
 
 function main_entity(source, tier)
@@ -19,8 +18,8 @@ function main_entity(source, tier)
     item.minable.result = item.name
     item.max_health = item.max_health * (tier - source.min + 2)
     item.next_upgrade = tier < source.max
-        and (source.name .. '-' .. (tier + 1))
-        or nil
+    and (source.name .. '-' .. (tier + 1))
+    or nil
 
     for _, v in pairs({'energy_usage', 'heating_energy', 'energy_per_shot'}) do
         if item[v] then
@@ -28,7 +27,7 @@ function main_entity(source, tier)
                 tonumber(string.match(item[v], '[%d%.]+')) *
                 (2 ^ (tier - source.min + 1))
             ) ..
-                (string.match(item[v], '%a+') or '')
+            (string.match(item[v], '%a+') or '')
         end
     end
 
@@ -39,14 +38,14 @@ function main_entity(source, tier)
                     string.match(item.energy_source[v], '[%d%.]+')) *
                     (2 ^ (tier - source.min + 1)
                 ) ..
-                    string.match(item.energy_source[v], '%a+')
+                string.match(item.energy_source[v], '%a+')
             end
         end
 
         if item.energy_source.emissions_per_minute then
             for k, _ in pairs(item.energy_source.emissions_per_minute) do
                 item.energy_source.emissions_per_minute[k] = item.energy_source.emissions_per_minute[k] *
-                    (2 ^ (tier - source.min + 1))
+                (2 ^ (tier - source.min + 1))
             end
         end
     end
@@ -58,29 +57,29 @@ function main_entity(source, tier)
 
         if item.attack_parameters.range then
             item.attack_parameters.range = item.attack_parameters.range +
-                (2 * (tier - source.min + 1))
+            (2 * (tier - source.min + 1))
         end
 
         if item.attack_parameters.cooldown then
             item.attack_parameters.cooldown = item.attack_parameters.cooldown *
-                ((24 - tier + source.min) / 25)
+            ((24 - tier + source.min) / 25)
         end
     end
 
     if item.call_for_help_radius then
         item.call_for_help_radius = item.call_for_help_radius +
-            (2 * (tier - source.min + 1))
+        (2 * (tier - source.min + 1))
     end
 
-    if (source.type == 'assembling-machine') then
+    if source.type == 'assembling-machine' then
         if item['crafting_speed'] then
             item['crafting_speed'] = tonumber(
                 string.match(item['crafting_speed'], '[%d%.]+')
             ) *
-                (2 ^ (tier - source.min + 1))
+            (2 ^ (tier - source.min + 1))
         end
 
-        if (source.name == 'assembling-machine' or source.name == 'biochamber' or source.name == 'foundry' or source.name == 'cryogenic-plant') then
+        if source.name == 'assembling-machine' or source.name == 'biochamber' or source.name == 'foundry' or source.name == 'cryogenic-plant' then
             if item['graphics_set'] and item['graphics_set']['animation'] and item['graphics_set']['animation'].layers then
                 for _, l in pairs(item['graphics_set']['animation'].layers) do
                     if not l.draw_as_shadow then
@@ -89,7 +88,7 @@ function main_entity(source, tier)
                 end
             end
 
-        elseif (source.name == 'oil-refinery' or source.name == 'chemical-plant' or source.name == 'crusher') then
+        elseif source.name == 'oil-refinery' or source.name == 'chemical-plant' or source.name == 'crusher' then
             if item['graphics_set'] and item['graphics_set']['animation'] then
                 for _, d in pairs({'north', 'east', 'south', 'west'}) do
                     if item['graphics_set']['animation'][d] and item['graphics_set']['animation'][d].layers then
@@ -102,7 +101,7 @@ function main_entity(source, tier)
                 end
             end
 
-        elseif (source.name == 'centrifuge' or source.name == 'electromagnetic-plant') then
+        elseif source.name == 'centrifuge' or source.name == 'electromagnetic-plant' then
             if item['graphics_set'] and item['graphics_set']['idle_animation'] and item['graphics_set']['idle_animation'].layers then
                 for _, l in pairs(item['graphics_set']['idle_animation'].layers) do
                     if not l.draw_as_shadow then
@@ -111,7 +110,7 @@ function main_entity(source, tier)
                 end
             end
 
-            if (source.name == 'electromagnetic-plant') then
+            if source.name == 'electromagnetic-plant' then
                 if item['graphics_set'] and item['graphics_set']['working_visualisations'] then
                     for _, d in pairs(item['graphics_set']['working_visualisations']) do
                         if d.animation and d.animation.layers then
@@ -126,15 +125,15 @@ function main_entity(source, tier)
             end
         end
 
-    elseif (source.type == 'furnace') then
+    elseif source.type == 'furnace' then
         if item['crafting_speed'] then
             item['crafting_speed'] = tonumber(
                 string.match(item['crafting_speed'], '[%d%.]+')
             ) *
-                (2 ^ (tier - source.min + 1))
+            (2 ^ (tier - source.min + 1))
         end
 
-        if (source.name == 'electric-furnace') then
+        if source.name == 'electric-furnace' then
             if item['graphics_set'] and item['graphics_set']['animation'] and item['graphics_set']['animation'].layers then
                 for _, l in pairs(item['graphics_set']['animation'].layers) do
                     if not l.draw_as_shadow then
@@ -143,7 +142,7 @@ function main_entity(source, tier)
                 end
             end
 
-        elseif (source.name == 'recycler') then
+        elseif source.name == 'recycler' then
             if item['graphics_set'] and item['graphics_set']['animation'] then
                 for _, d in pairs({'north', 'east', 'south', 'west'}) do
                     if item['graphics_set']['animation'][d] and item['graphics_set']['animation'][d].layers then
@@ -157,12 +156,12 @@ function main_entity(source, tier)
             end
         end
 
-    elseif (source.type == 'lab') then
+    elseif source.type == 'lab' then
         if item['researching_speed'] then
             item['researching_speed'] = tonumber(
                 string.match(item['researching_speed'], '[%d%.]+')
             ) *
-                (2 ^ (tier - source.min + 1))
+            (2 ^ (tier - source.min + 1))
         end
 
         for _, c in pairs({'on_animation', 'off_animation'}) do
@@ -175,15 +174,15 @@ function main_entity(source, tier)
             end
         end
 
-    elseif (source.type == 'mining-drill') then
+    elseif source.type == 'mining-drill' then
         if item['mining_speed'] then
             item['mining_speed'] = tonumber(
                 string.match(item['mining_speed'], '[%d%.]+')
             ) *
-                (2 ^ (tier - source.min + 1))
+            (2 ^ (tier - source.min + 1))
         end
 
-        if (source.name == 'mining-drill' or source.name == 'big-mining-drill') then
+        if source.name == 'mining-drill' or source.name == 'big-mining-drill' then
             for _, e in pairs({'graphics_set', 'wet_mining_graphics_set'}) do
                 if item[e] and item[e]['animation'] then
                     for _, d in pairs(item[e]['animation']) do
@@ -199,7 +198,7 @@ function main_entity(source, tier)
                 end
             end
 
-        elseif (source.name == 'pumpjack') then
+        elseif source.name == 'pumpjack' then
             if item['graphics_set'] and item['graphics_set']['animation'] then
                 for _, d in pairs({'north', 'east', 'south', 'west'}) do
                     if item['graphics_set']['animation'][d] and item['graphics_set']['animation'][d].layers then
@@ -225,12 +224,12 @@ function main_entity(source, tier)
     elseif source.type == 'radar' then
         if item.max_distance_of_sector_revealed then
             item.max_distance_of_sector_revealed = item.max_distance_of_sector_revealed +
-                (2 * (tier - source.min + 1))
+            (2 * (tier - source.min + 1))
         end
 
         if item.max_distance_of_nearby_sector_revealed then
             item.max_distance_of_nearby_sector_revealed = item.max_distance_of_nearby_sector_revealed +
-                (2 * (tier - source.min + 1))
+            (2 * (tier - source.min + 1))
         end
 
         if item['pictures'] and item['pictures'].layers then
@@ -269,12 +268,12 @@ function main_entity(source, tier)
                 tonumber(string.match(item['crane_energy_usage'], '[%d%.]+')) *
                 (2 ^ (tier - source.min + 1))
             ) ..
-                (string.match(item['crane_energy_usage'], '%a+') or '')
+            (string.match(item['crane_energy_usage'], '%a+') or '')
         end
 
         if item['radius'] then
             item['radius'] = item['radius'] +
-                (1 * (tier - source.min + 1))
+            (1 * (tier - source.min + 1))
         end
 
         if item['graphics_set'] and item['graphics_set']['animation'] and item['graphics_set']['animation'].layers then
@@ -324,14 +323,16 @@ function main_entity(source, tier)
                         string.match(item.attack_parameters.ammo_type.energy_consumption, '[%d%.]+')) *
                         (2 ^ (tier - source.min + 1)
                     ) ..
-                        string.match(item.attack_parameters.ammo_type.energy_consumption, '%a+')
+                    string.match(item.attack_parameters.ammo_type.energy_consumption, '%a+')
                 end
             end
         end
 
     elseif source.type == 'ammo-turret' then
         if item.attack_parameters then
-            item.attack_parameters.damage_modifier = (item.attack_parameters.damage_modifier and (item.attack_parameters.damage_modifier * 2)) or (2 ^ (tier - source.min + 1))
+            item.attack_parameters.damage_modifier = item.attack_parameters.damage_modifier
+            and (item.attack_parameters.damage_modifier * 2)
+            or (2 ^ (tier - source.min + 1))
         end
 
         if (source.name == 'gun-turret' or source.name == 'rocket-turret') then
@@ -359,7 +360,9 @@ function main_entity(source, tier)
 
     elseif source.type == 'fluid-turret' then
         if item.attack_parameters then
-            item.attack_parameters.damage_modifier = (item.attack_parameters.damage_modifier and (item.attack_parameters.damage_modifier * 2)) or (2 ^ (tier - source.min + 1))
+            item.attack_parameters.damage_modifier = item.attack_parameters.damage_modifier
+            and (item.attack_parameters.damage_modifier * 2)
+            or (2 ^ (tier - source.min + 1))
         end
 
         item.prepare_range = item.prepare_range + (2 * (tier - source.min + 1))
@@ -385,8 +388,8 @@ function main_entity(source, tier)
             {
                 icon = item.icon,
                 icon_size = item.icon_size
-                    and item.icon_size
-                    or nil,
+                and item.icon_size
+                or nil,
                 tint = mod_tint[tier]
             }
         }
@@ -405,20 +408,20 @@ function main_entity(source, tier)
     )
 
     item.localised_name = tier > 1
-        and {
-            'phi-cl.combine',
-            {
-                '?',
-                {'entity-name.' .. source.ref_name},
-                {'name.' .. source.ref_name}
-            },
-            tostring(tier)
-        }
-        or {
+    and {
+        'phi-cl.combine',
+        {
             '?',
             {'entity-name.' .. source.ref_name},
             {'name.' .. source.ref_name}
-        }
+        },
+        tostring(tier)
+    }
+    or {
+        '?',
+        {'entity-name.' .. source.ref_name},
+        {'name.' .. source.ref_name}
+    }
     item.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -432,8 +435,8 @@ function main_item(source, tier)
     local item = table.deepcopy(data.raw.item[source.ref_name])
     item.name = source.name .. (
         tier > 1
-            and ('-' .. tier)
-            or ''
+        and ('-' .. tier)
+        or ''
     )
     item['place_result'] = item.name
 
@@ -465,24 +468,24 @@ function main_item(source, tier)
     )
     item.order = item.order .. tier
     item.localised_name = tier > 1
-        and {
-            'phi-cl.combine',
-            {
-                '?',
-                {'entity-name.' .. source.ref_name},
-                {'equipment-name.' .. source.ref_name},
-                {'item-name.' .. source.ref_name},
-                {'name.' .. source.ref_name}
-            },
-            tostring(tier)
-        }
-        or {
+    and {
+        'phi-cl.combine',
+        {
             '?',
             {'entity-name.' .. source.ref_name},
             {'equipment-name.' .. source.ref_name},
             {'item-name.' .. source.ref_name},
             {'name.' .. source.ref_name}
-        }
+        },
+        tostring(tier)
+    }
+    or {
+        '?',
+        {'entity-name.' .. source.ref_name},
+        {'equipment-name.' .. source.ref_name},
+        {'item-name.' .. source.ref_name},
+        {'name.' .. source.ref_name}
+    }
     item.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -500,8 +503,8 @@ function main_recipe(source, tier)
     recipe.icons = table.deepcopy(data.raw.item[source.ref_name].icons)
     recipe.energy_required = 2
     recipe.enabled = data.raw.technology[source.tech]
-        and false
-        or true
+    and false
+    or true
     recipe.categories = {
         'crafting'
     }
@@ -509,9 +512,9 @@ function main_recipe(source, tier)
         {
             type = 'item',
             name = tier > source.min
-                and (source.name .. '-' .. (tier - 1))
-                or source.ref_name,
-                amount = 2
+            and (source.name .. '-' .. (tier - 1))
+            or source.ref_name,
+            amount = 2
         }
     }
     recipe.results = {
@@ -565,13 +568,18 @@ end
 -- MBE A 24 SPACE_AGE ENTITY,RECIPE,RESEARCH_EFFECT
 -- MBE A 2 RECYCLER ENTITY,RECIPE,RESEARCH_EFFECT
 for _, v in pairs(items) do
-    v.mod = v.mod or 'base'
-    v.min = v.min or 2
-    v.max = v.max or settings.startup['PHI-MB-MACHINE'].value
-    v.ref_name = v.ref_name or v.name
+    v.mod = v.mod
+    or 'base'
+    v.min = v.min
+    or 2
+    v.max = v.max
+    or settings.startup['PHI-MB-MACHINE'].value
+    v.ref_name = v.ref_name
+    or v.name
 
     if (v.mod and mods[v.mod]) and (v.max >= v.min) and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
-        v.category = v.category or 'item'
+        v.category = v.category
+        or 'item'
 
         for j=v.min, v.max, 1 do
             main_entity(v, j)

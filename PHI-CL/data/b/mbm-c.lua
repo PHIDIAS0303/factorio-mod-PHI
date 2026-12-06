@@ -162,8 +162,8 @@ return {
     ['recycler'] = {
         mod = 'recycler',
         type = settings.startup['PHI-GM'].value == 'VP'
-            and 'assembling-machine'
-            or 'furnace',
+        and 'assembling-machine'
+        or 'furnace',
         name = 'recycler',
         tech = 'recycling'
     },
