@@ -9,17 +9,17 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
-if not settings.startup['PHI-MB'].value then
-    return
-end
-
-if settings.startup['PHI-MB-ENERGY'].value <= 1 then
-    return
-end
+if not settings.startup['PHI-MB'].value then return end
+if settings.startup['PHI-MB-ENERGY'].value <= 1 then return end
 
 -- MBE C 1 BASE FLUID
 if data.raw['fluid'] and data.raw['fluid']['steam'] then
-    data.raw['fluid']['steam'].max_temperature = math.max(((settings.startup['PHI-MB-ENERGY'].value > 1) and 2000) or 500, data.raw['fluid']['steam'].max_temperature)
+    data.raw['fluid']['steam'].max_temperature = math.max(
+        settings.startup['PHI-MB-ENERGY'].value > 1
+        and 2000
+        or 500,
+        data.raw['fluid']['steam'].max_temperature
+    )
 end
 
 -- MBE A 7 BASE RESEARCH
@@ -27,14 +27,40 @@ for i = 1, 7 do
     data:extend({{
         type = 'technology',
         name = 'compound-energy-' .. i,
-        enabled = (i <= tonumber(settings.startup['PHI-MB-ENERGY'].value)),
-        prerequisites = ((i > 1) and {'compound-energy-' .. (i - 1)}) or {'solar-energy', 'advanced-circuit', 'electric-energy-accumulators'},
+        enabled = i <= tonumber(settings.startup['PHI-MB-ENERGY'].value),
+        prerequisites = i > 1
+        and {'compound-energy-' .. (i - 1)}
+        or {'solar-energy', 'advanced-circuit', 'electric-energy-accumulators'},
         effects = {},
         upgrade = true,
-        unit = {count = math.floor(125 * (i ^ 2)), ingredients = {{'automation-science-pack', 1}, {'logistic-science-pack', 1}}, time = 30},
-        icons = {{icon = '__base__/graphics/technology/solar-energy.png', icon_size = 256, tint = mod_tint[i]}, {icon = '__base__/graphics/icons/signal/signal_' .. i .. '.png', icon_size = 64, floating = true, scale = 0.5, shift = {48, 48}}},
+        unit = {
+            count = math.floor(125 * (i ^ 2)),
+            ingredients = {
+                {'automation-science-pack', 1},
+                {'logistic-science-pack', 1}
+            },
+            time = 30
+        },
+        icons = {
+            {
+                icon = '__base__/graphics/technology/solar-energy.png',
+                icon_size = 256,
+                tint = mod_tint[i]
+            },
+            {
+                icon = '__base__/graphics/icons/signal/signal_' .. i .. '.png',
+                icon_size = 64,
+                floating = true,
+                scale = 0.5,
+                shift = {48, 48}
+            }
+        },
         order = 'a-h-' .. i,
-        localised_name = {'phi-cl.combine', {'technology-name.compound-energy'}, tostring(i)},
+        localised_name = {
+            'phi-cl.combine',
+            {'technology-name.compound-energy'},
+            tostring(i)
+        },
         localised_description = {'technology-description.compound-energy'}
     }})
 end
@@ -44,24 +70,31 @@ function main_entity(source, tier)
     item.name = source.name .. '-' .. tier
     item.minable.result = item.name
     item.max_health = item.max_health * (tier - source.min + 2)
-    item.next_upgrade = ((tier < source.max) and source.name .. '-' .. (tier + 1)) or nil
+    item.next_upgrade = tier < source.max
+    and (source.name .. '-' .. (tier + 1))
+    or nil
 
     for _, v in pairs({'energy_usage'}) do
         if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and item[v] then
-            item[v] = (tonumber(string.match(item[v], '[%d%.]+')) * (2 ^ (tier - source.min + 1))) .. (string.match(item[v], '%a+') or '')
+            item[v] = (tonumber(string.match(item[v], '[%d%.]+')) *
+            (2 ^ (tier - source.min + 1))) ..
+            (string.match(item[v], '%a+') or '')
         end
     end
 
     if item.energy_source then
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and item.energy_source[v] then
-                item.energy_source[v] = tonumber(string.match(item.energy_source[v], '[%d%.]+')) * (2 ^ (tier - source.min + 1)) .. string.match(item.energy_source[v], '%a+')
+                item.energy_source[v] = tonumber(string.match(item.energy_source[v], '[%d%.]+')) *
+                (2 ^ (tier - source.min + 1)) ..
+                string.match(item.energy_source[v], '%a+')
             end
         end
 
         if item.energy_source.emissions_per_minute then
             for k, _ in pairs(item.energy_source.emissions_per_minute) do
-                item.energy_source.emissions_per_minute[k] = item.energy_source.emissions_per_minute[k] * (2 ^ (tier - source.min + 1))
+                item.energy_source.emissions_per_minute[k] = item.energy_source.emissions_per_minute[k] *
+                (2 ^ (tier - source.min + 1))
             end
         end
     end
@@ -71,11 +104,16 @@ function main_entity(source, tier)
             item.surface_conditions = {}
         end
 
-        table.insert(item.surface_conditions, {property = 'gravity', min = 0.01})
+        table.insert(
+            item.surface_conditions,
+            {property = 'gravity', min = 0.01}
+        )
     end
 
     if (source.type == 'solar-panel') then
-        item.production = tonumber(string.match(item.production, '[%d%.]+')) * (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) .. (string.match(item.production, '%a+') or '')
+        item.production = tonumber(string.match(item.production, '[%d%.]+')) *
+        (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) ..
+        (string.match(item.production, '%a+') or '')
 
         if item['picture'] and item['picture'].layers then
             for _, l in pairs(item['picture'].layers) do

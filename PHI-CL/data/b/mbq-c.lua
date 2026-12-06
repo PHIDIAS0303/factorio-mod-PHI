@@ -4,18 +4,18 @@ return {
         type = 'battery-equipment',
         name = 'battery',
         ref_name = mods['space-age']
-            and 'battery-mk3-equipment')
-            or 'battery-mk2-equipment',
+        and 'battery-mk3-equipment')
+        or 'battery-mk2-equipment',
         tech = mods['space-age']
-            and 'battery-mk3-equipment'
-            or 'battery-mk2-equipment',
+        and 'battery-mk3-equipment'
+        or 'battery-mk2-equipment',
         min = mods['space-age']
-            and 4
-            or 3,
+        and 4
+        or 3,
         max = settings.startup['PHI-MB-EQUIPMENT'].value + (
             mods['space-age']
-                and 2
-                or 1
+            and 2
+            or 1
         )
     },
     -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
