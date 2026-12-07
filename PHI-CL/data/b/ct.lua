@@ -8,28 +8,32 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
-if not settings.startup['PHI-CT'].value then
-    return
-end
+if not settings.startup['PHI-CT'].value then return end
 
 -- CT U 3 BASE ITEM
 -- CT A 3 BASE RECIPE
 for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) do
-    data.raw['item'][v].hidden = false
-    data.raw['item'][v].hidden_in_factoriopedia = false
+    if data.raw['item'][v] then
+        data.raw['item'][v].hidden = false
+        data.raw['item'][v].hidden_in_factoriopedia = false
 
-    data:extend({{
-        type = 'recipe',
-        name = data.raw['item'][v].name,
-        energy_required = 2,
-        enabled = true,
-        categories = {'crafting'},
-        hidden = true,
-        hidden_in_factoriopedia = true,
-        ingredients = {},
-        results = {{type = 'item', name = data.raw['item'][v].name, amount = 1}},
-        main_product = data.raw['item'][v].name
-    }})
+        data:extend({{
+            type = 'recipe',
+            name = data.raw['item'][v].name,
+            energy_required = 2,
+            enabled = true,
+            categories = {
+                'crafting'
+            },
+            hidden = true,
+            hidden_in_factoriopedia = true,
+            ingredients = {},
+            results = {
+                {type = 'item', name = data.raw['item'][v].name, amount = 1}
+            },
+            main_product = data.raw['item'][v].name
+        }})
+    end
 end
 
 -- CT C 1 BASE ENTITY,ITEM
@@ -51,11 +55,17 @@ if data.raw['linked-container'] and data.raw['linked-container']['linked-chest']
         name = 'linked-chest',
         energy_required = 2,
         enabled = true,
-        categories = {'crafting'},
+        categories = {
+            'crafting'
+        },
         hidden = true,
         hidden_in_factoriopedia = true,
-        ingredients = {{type = 'item', name = 'steel-chest', amount = 1}},
-        results = {{type = 'item', name = 'linked-chest', amount = 1}},
+        ingredients = {
+            {type = 'item', name = 'steel-chest', amount = 1}
+        },
+        results = {
+            {type = 'item', name = 'linked-chest', amount = 1}
+        },
         main_product = 'linked-chest'
     }})
 end
@@ -66,11 +76,22 @@ if data.raw['radar'] and data.raw['radar']['radar'] then
     item.name = 'super-radar'
     item.place_result = item.name
     item.order = 'd[radar]-b[radar]'
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/radar.png', tint = mod_tint[8], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/radar.png',
+            tint = mod_tint[8],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.super-entity'}, {'entity-name.radar'}}
+    item.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.radar'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['radar']['radar'])
@@ -79,7 +100,11 @@ if data.raw['radar'] and data.raw['radar']['radar'] then
     entity.max_distance_of_sector_revealed = 35
     entity.max_distance_of_nearby_sector_revealed = 35
     entity.pictures.layers[1].tint = mod_tint[8]
-    entity.localised_name = {'', {'name.super-entity'}, {'entity-name.radar'}}
+    entity.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.radar'}
+    }
     data:extend({entity})
 
     data:extend({{
@@ -87,13 +112,25 @@ if data.raw['radar'] and data.raw['radar']['radar'] then
         name = item.name,
         energy_required = 2,
         enabled = true,
-        categories = {'crafting'},
+        categories = {
+            'crafting'
+        },
         hidden = true,
         hidden_in_factoriopedia = true,
-        ingredients = {{type = 'item', name = 'electronic-circuit', amount = 5}, {type = 'item', name = 'iron-gear-wheel', amount = 5}, {type = 'item', name = 'iron-plate', amount = 10}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        ingredients = {
+            {type = 'item', name = 'electronic-circuit', amount = 5},
+            {type = 'item', name = 'iron-gear-wheel', amount = 5},
+            {type = 'item', name = 'iron-plate', amount = 10}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.super-entity'}, {'entity-name.radar'}}
+        localised_name = {
+            '',
+            {'name.super-entity'},
+            {'entity-name.radar'}
+        }
     }})
 end
 
@@ -110,7 +147,9 @@ if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface
         local entity = table.deepcopy(data.raw['electric-energy-interface']['electric-energy-interface'])
         entity.name = item.name
         entity.minable.result = item.name
-        entity.energy_source.usage_priority = (v == 'passive' and 'tertiary') or 'primary-input'
+        entity.energy_source.usage_priority = v == 'passive'
+        and 'tertiary'
+        or 'primary-input'
         entity.energy_source.emissions_per_minute = {pollution = 0}
         entity.energy_source.input_flow_limit = '1PW'
         entity.energy_source.output_flow_limit = '0W'
@@ -126,11 +165,17 @@ if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface
             name = item.name,
             energy_required = 2,
             enabled = true,
-            categories = {'crafting'},
+            categories = {
+                'crafting'
+            },
             hidden = true,
             hidden_in_factoriopedia = true,
-            ingredients = {{type = 'item', name = 'accumulator', amount = 1}},
-            results = {{type = 'item', name = item.name, amount = 1}},
+            ingredients = {
+                {type = 'item', name = 'accumulator', amount = 1}
+            },
+            results = {
+                {type = 'item', name = item.name, amount = 1}
+            },
             main_product = item.name,
             localised_name = {'name.' .. item.name}
         }})
@@ -151,11 +196,22 @@ if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-c
     local item = table.deepcopy(data.raw['item']['infinity-chest'])
     item.name = 'super-infinity-chest'
     item.place_result = item.name
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/infinity-chest.png', tint = mod_tint[8], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/infinity-chest.png',
+            tint = mod_tint[8],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-chest'}}
+    item.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.infinity-chest'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['infinity-container']['infinity-chest'])
@@ -163,7 +219,11 @@ if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-c
     entity.minable.result = item.name
     entity.gui_mode = 'none'
     entity.picture.layers[1].tint = mod_tint[8]
-    entity.localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-chest'}}
+    entity.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.infinity-chest'}
+    }
     data:extend({entity})
 
     data:extend({{
@@ -171,13 +231,23 @@ if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-c
         name = item.name,
         energy_required = 2,
         enabled = true,
-        categories = {'crafting'},
+        categories = {
+            'crafting'
+        },
         hidden = true,
         hidden_in_factoriopedia = true,
-        ingredients = {{type = 'item', name = 'steel-chest', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        ingredients = {
+            {type = 'item', name = 'steel-chest', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-chest'}}
+        localised_name = {
+            '',
+            {'name.super-entity'},
+            {'entity-name.infinity-chest'}
+        }
     }})
 end
 
@@ -186,11 +256,22 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
     local item = table.deepcopy(data.raw['item']['infinity-cargo-wagon'])
     item.name = 'super-infinity-cargo-wagon'
     item.place_result = item.name
-    item.icons = {{icon = item.icon or '__base__/graphics/icons/cargo-wagon.png', tint = mod_tint[8], icon_size = item.icon_size or 64, icon_mipmaps = item.icon_mipmaps or 4}}
+    item.icons = {
+        {
+            icon = item.icon or '__base__/graphics/icons/cargo-wagon.png',
+            tint = mod_tint[8],
+            icon_size = item.icon_size or 64,
+            icon_mipmaps = item.icon_mipmaps or 4
+        }
+    }
     item.icon = nil
     item.icon_size = nil
     item.icon_mipmaps = nil
-    item.localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-cargo-wagon'}}
+    item.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.infinity-cargo-wagon'}
+    }
     data:extend({item})
 
     local entity = table.deepcopy(data.raw['infinity-cargo-wagon']['infinity-cargo-wagon'])
@@ -211,7 +292,11 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
         end
     end
 
-    entity.localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-cargo-wagon'}}
+    entity.localised_name = {
+        '',
+        {'name.super-entity'},
+        {'entity-name.infinity-cargo-wagon'}
+    }
     data:extend({entity})
 
     data:extend({{
@@ -222,10 +307,18 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
         categories = {'crafting'},
         hidden = true,
         hidden_in_factoriopedia = true,
-        ingredients = {{type = 'item', name = 'cargo-wagon', amount = 1}},
-        results = {{type = 'item', name = item.name, amount = 1}},
+        ingredients = {
+            {type = 'item', name = 'cargo-wagon', amount = 1}
+        },
+        results = {
+            {type = 'item', name = item.name, amount = 1}
+        },
         main_product = item.name,
-        localised_name = {'', {'name.super-entity'}, {'entity-name.infinity-cargo-wagon'}}
+        localised_name = {
+            '',
+            {'name.super-entity'},
+            {'entity-name.infinity-cargo-wagon'}
+        }
     }})
 end
 
@@ -240,6 +333,6 @@ if data.raw['blueprint-book'] and data.raw['blueprint-book']['blueprint-book'] t
         icon_size = data.raw['blueprint-book']['blueprint-book'].icon_size,
         small_icon = data.raw['blueprint-book']['blueprint-book'].icon,
         small_icon_size = data.raw['blueprint-book']['blueprint-book'].icon_size,
-        localised_name = {'', {'gui-permissions-names.ToggleMapEditor'}}
+        localised_name = {'gui-permissions-names.ToggleMapEditor'}
     }})
 end

@@ -1,7 +1,5 @@
 
-if settings.startup['PHI-GM'].value ~= 'SAP' then
-    return
-end
+if settings.startup['PHI-GM'].value ~= 'SAP' then return end
 
 -- GM-SAP C 16 SPACE_AGE ENTITY
 if data.raw['asteroid'] then
@@ -15,7 +13,7 @@ if data.raw['asteroid'] then
         end
 
         for _, r in pairs(asteroid.resistances) do
-            r.percent = (r.percent > 98 and 98) or r.percent
+            r.percent = math.max(r.percent, 98)
         end
     end
 end
@@ -35,8 +33,16 @@ end
 
 -- GM-SAP C 1 SPACE_AGE ENTITY
 if data.raw['space-platform-hub'] and data.raw['space-platform-hub']['space-platform-hub'] then
-    data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier = math.max(2, data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier or 0)
-    data.raw['space-platform-hub']['space-platform-hub'].inventory_size = math.max(119, data.raw['space-platform-hub']['space-platform-hub'].inventory_size or 0)
+    data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier = math.max(
+        2,
+        data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier
+        or 0
+    )
+    data.raw['space-platform-hub']['space-platform-hub'].inventory_size = math.max(
+        119,
+        data.raw['space-platform-hub']['space-platform-hub'].inventory_size
+        or 0
+    )
 end
 
 -- GM-SAP C 1 SPACE_AGE TILE
@@ -46,17 +52,48 @@ end
 
 -- GM-SAP C 1 SPACE_AGE ITEM
 if data.raw.item['space-platform-foundation'] then
-    data.raw.item['space-platform-foundation'].stack_size = math.max(100, data.raw.item['space-platform-foundation'].stack_size or 0)
+    data.raw.item['space-platform-foundation'].stack_size = math.max(
+        100,
+        data.raw.item['space-platform-foundation'].stack_size
+        or 0
+    )
 end
 
 -- GM-SAP A 1 BASE RESEARCH
 data:extend({{
     type = 'technology',
     name = 'cargo-landing-pad',
-    prerequisites = {'space-science-pack'},
-    effects = {{type = 'cargo-landing-pad-count', modifier = 1}},
-    unit = {count_formula = '1000 * L', ingredients = {{'automation-science-pack', 1}, {'logistic-science-pack', 1}, {'military-science-pack', 1}, {'chemical-science-pack', 1}, {'production-science-pack', 1}, {'utility-science-pack', 1}, {'space-science-pack', 1}}, time = 60},
-    icons = {{icon = '__base__/graphics/technology/rocket-silo.png', icon_size = 256}, {icon = '__core__/graphics/icons/technology/constants/constant-recipe-productivity.png', icon_size = 128, scale = 0.5, shift = {50, 50}}},
+    prerequisites = {
+        'space-science-pack'
+    },
+    effects = {
+        {type = 'cargo-landing-pad-count', modifier = 1}
+    },
+    unit = {
+        count_formula = '1000 * L',
+        time = 60,
+        ingredients = {
+            {'automation-science-pack', 1},
+            {'logistic-science-pack', 1},
+            {'military-science-pack', 1},
+            {'chemical-science-pack', 1},
+            {'production-science-pack', 1},
+            {'utility-science-pack', 1},
+            {'space-science-pack', 1}
+        }
+    },
+    icons = {
+        {
+            icon = '__base__/graphics/technology/rocket-silo.png',
+            icon_size = 256
+        },
+        {
+            icon = '__core__/graphics/icons/technology/constants/constant-recipe-productivity.png',
+            icon_size = 128,
+            scale = 0.5,
+            shift = {50, 50}
+        }
+    },
     order = 'a-i-a',
     max_level = 'infinite',
     upgrade = true,
@@ -69,18 +106,20 @@ if data.raw['assembling-machine'] then
         local cct = {}
         local cc = {}
 
-        if data.raw['assembling-machine']['assembling-machine-3'] and data.raw['assembling-machine']['assembling-machine-3'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['assembling-machine-3'].crafting_categories) do
-                cct[v] = true
-                table.insert(cc, v)
-            end
-        end
+        for _, c in pairs({'assembling-machine-3', 'electromagnetic-plant'}) do
+            local m = data.raw['assembling-machine'][c]
 
-        if data.raw['assembling-machine']['electromagnetic-plant'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['electromagnetic-plant'].crafting_categories) do
-                if not cct[v] then
-                    cct[v] = true
-                    table.insert(cc, v)
+            if m and m.crafting_categories then
+                local mc = m.crafting_categories
+
+                for _, v in pairs(mc) do
+                    if not cct[v] then
+                        cct[v] = true
+                        table.insert(
+                            cc,
+                            v
+                        )
+                    end
                 end
             end
         end
@@ -95,7 +134,10 @@ if data.raw['assembling-machine'] then
         if data.raw['furnace'] and data.raw['furnace']['electric-furnace'] and data.raw['furnace']['electric-furnace'].crafting_categories then
             for _, v in pairs(data.raw['furnace']['electric-furnace'].crafting_categories) do
                 cct[v] = true
-                table.insert(cc, v)
+                table.insert(
+                    cc,
+                    v
+                )
             end
         end
 
@@ -103,7 +145,10 @@ if data.raw['assembling-machine'] then
             for _, v in pairs(data.raw['assembling-machine']['foundry'].crafting_categories) do
                 if not cct[v] then
                     cct[v] = true
-                    table.insert(cc, v)
+                    table.insert(
+                        cc,
+                        v
+                    )
                 end
             end
         end
@@ -115,27 +160,20 @@ if data.raw['assembling-machine'] then
         local cct = {}
         local cc = {}
 
-        if data.raw['assembling-machine']['oil-refinery'] and data.raw['assembling-machine']['oil-refinery'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['oil-refinery'].crafting_categories) do
-                cct[v] = true
-                table.insert(cc, v)
-            end
-        end
+        for _, c in pairs({'oil-refinery', 'chemical-plant', 'cryogenic-plant'}) do
+            local m = data.raw['assembling-machine'][c]
 
-        if data.raw['assembling-machine']['chemical-plant'] and data.raw['assembling-machine']['chemical-plant'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['chemical-plant'].crafting_categories) do
-                if not cct[v] then
-                    cct[v] = true
-                    table.insert(cc, v)
-                end
-            end
-        end
+            if m and m.crafting_categories then
+                local mc = m.crafting_categories
 
-        if data.raw['assembling-machine']['cryogenic-plant'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['cryogenic-plant'].crafting_categories) do
-                if not cct[v] then
-                    cct[v] = true
-                    table.insert(cc, v)
+                for _, v in pairs(mc) do
+                    if not cct[v] then
+                        cct[v] = true
+                        table.insert(
+                            cc,
+                            v
+                        )
+                    end
                 end
             end
         end

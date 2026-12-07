@@ -3,8 +3,9 @@ Version: 3.1.23
 Date: 2026-12-13
 
   Changes:
-    - [MBM] Generic Code layout restructure.
-    - [MBQ] Generic Code layout restructure.
+    - [CT] Generic Code layout restructure.
+    - [GM] Generic Code layout restructure.
+    - [MB] Generic Code layout restructure.
     - [MI] Generic Code layout restructure.
     - [SA] Generic Code layout restructure.
 
