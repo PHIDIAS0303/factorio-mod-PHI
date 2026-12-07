@@ -124,7 +124,7 @@ local items = {
             },
             energy_required = 10,
             ingredients = {
-                {type = 'fluid', name = 'water', amount = 10, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'water', amount = 10},
                 {name = 'yumako-mash'},
                 {name = 'jelly'}
             },
@@ -227,10 +227,10 @@ local items = {
             allow_productivity = true,
             ingredients = {
                 {name = 'jelly', amount = 10},
-                {type = 'fluid', name = 'water', amount = 40, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'water', amount = 40}
             },
             results = {
-                {type = 'fluid', name = 'lubricant', amount = 40, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'lubricant', amount = 40}
             }
         },
         -- SPACE_AGE 10
@@ -243,7 +243,7 @@ local items = {
             ingredients = {
                 {name = 'jelly', amount = 10},
                 {name = 'yumako-mash', amount = 10},
-                {type = 'fluid', name = 'water', amount = 40, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'water', amount = 40}
             },
             results = {
                 {name = 'bioflux', amount = 5}
@@ -270,7 +270,7 @@ local items = {
             allow_productivity = true,
             ingredients = {
                 {name = 'coal', amount = 10},
-                {type = 'fluid', name = 'sulfuric-acid', amount = 80, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'sulfuric-acid', amount = 80}
             },
             results = {
                 {name = 'carbon', amount = 10}
@@ -329,8 +329,8 @@ local items = {
             ingredients = {
                 {name = 'tungsten-carbide', amount = 3},
                 {name = 'tungsten-plate', amount = 2},
-                {type = 'fluid', name = 'molten-iron', amount = 100, fluidbox_multiplier = 10},
-                {type = 'fluid', name = 'molten-copper', amount = 100, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 100},
+                {type = 'fluid', name = 'molten-copper', amount = 100}
             },
             results = {
                 {name = 'metallurgic-science-pack', amount = 2}
@@ -394,7 +394,7 @@ local items = {
         ['casting-iron'] = {
             energy_required = 1.6,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 10, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 10}
             },
             results = {
                 {name = 'iron-plate'}
@@ -404,7 +404,7 @@ local items = {
         ['casting-copper'] = {
             energy_required = 1.6,
             ingredients = {
-                {type = 'fluid', name = 'molten-copper', amount = 10, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-copper', amount = 10}
             },
             results = {
                 {name = 'copper-plate'}
@@ -413,7 +413,7 @@ local items = {
         ['casting-steel'] = {
             energy_required = 32,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 100, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 100}
             },
             results = {
                 {name = 'steel-plate', amount = 3}
@@ -422,7 +422,7 @@ local items = {
         ['casting-iron-gear-wheel'] = {
             energy_required = 6.9,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 40, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 40}
             },
             results = {
                 {name = 'iron-gear-wheel', amount = 3}
@@ -430,13 +430,17 @@ local items = {
         },
         ['casting-iron-stick'] = {
             energy_required = 3.7,
-            ingredients = {{type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}},
-            results = {{name = 'iron-stick', amount = 6}}
+            ingredients = {
+                {type = 'fluid', name = 'molten-iron', amount = 20}
+            },
+            results = {
+                {name = 'iron-stick', amount = 6}
+            }
         },
         ['casting-pipe'] = {
             energy_required = 3.45,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 20}
             },
             results = {
                 {name = 'pipe', amount = 3}
@@ -446,7 +450,7 @@ local items = {
         ['casting-pipe-to-ground'] = {
             energy_required = 8.25,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 50, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'molten-iron', amount = 50},
                 {name = 'pipe', amount = 10}
             },
             results = {
@@ -456,7 +460,7 @@ local items = {
         ['concrete-from-molten-iron'] = {
             energy_required = 5,
             ingredients = {
-                {type = 'fluid', name = 'molten-iron', amount = 10, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'molten-iron', amount = 10},
                 {name = 'stone-brick', amount = 5}
             },
             results = {
@@ -466,7 +470,7 @@ local items = {
         ['casting-copper-cable'] = {
             energy_required = 1.85,
             ingredients = {
-                {type = 'fluid', name = 'molten-copper', amount = 20, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-copper', amount = 20}
             },
             results = {
                 {name = 'copper-cable', amount = 6}
@@ -481,7 +485,7 @@ local items = {
             ingredients = {
                 {name = 'coal', amount = 2},
                 {name = 'tungsten-ore', amount = 2},
-                {type = 'fluid', name = 'sulfuric-acid', amount = 5, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'sulfuric-acid', amount = 5}
             },
             results = {
                 {name = 'tungsten-carbide'}
@@ -495,7 +499,7 @@ local items = {
             allow_productivity = true,
             ingredients = {
                 {name = 'tungsten-ore', amount = 8},
-                {type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'molten-iron', amount = 20}
             },
             results = {
                 {name = 'tungsten-plate', amount = 2}
@@ -514,7 +518,7 @@ local items = {
         ['electromagnetic-science-pack'] = {
             energy_required = 10,
             ingredients = {
-                {type = 'fluid', name = 'electrolyte', amount = 20, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'electrolyte', amount = 20},
                 {name = 'solar-panel'},
                 {name = 'accumulator'},
                 {name = 'supercapacitor'}
@@ -526,12 +530,12 @@ local items = {
         ['electrolyte'] = {
             energy_required = 2,
             ingredients = {
-                {type = 'fluid', name = 'heavy-oil', amount = 10, fluidbox_multiplier = 10},
-                {type = 'fluid', name = 'sulfuric-acid', amount = 10, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'heavy-oil', amount = 10},
+                {type = 'fluid', name = 'sulfuric-acid', amount = 10},
                 {name = 'stone'}
             },
             results = {
-                {type = 'fluid', name = 'electrolyte', amount = 20, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'electrolyte', amount = 20}
             }
         },
         ['scrap-recycling'] = {
@@ -558,10 +562,10 @@ local items = {
             ingredients = {
                 {name = 'holmium-ore', amount = 7},
                 {name = 'stone'},
-                {type = 'fluid', name = 'water', amount = 5, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'water', amount = 5}
             },
             results = {
-                {type = 'fluid', name = 'holmium-solution', amount = 10, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'holmium-solution', amount = 10}
             }
         },
         -- SPACE_AGE 40
@@ -572,7 +576,7 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'fluid', name = 'holmium-solution', amount = 10, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'holmium-solution', amount = 10}
             },
             results = {
                 {name = 'holmium-plate', amount = 10}
@@ -589,7 +593,7 @@ local items = {
                 {name = 'superconductor', amount = 2},
                 {name = 'electronic-circuit', amount = 5},
                 {name = 'battery'},
-                {type = 'fluid', name = 'electrolyte', amount = 5, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'electrolyte', amount = 5}
             },
             results = {
                 {name = 'supercapacitor'}
@@ -605,7 +609,7 @@ local items = {
                 {name = 'copper-plate'},
                 {name = 'holmium-plate'},
                 {name = 'plastic-bar'},
-                {type = 'fluid', name = 'light-oil', amount = 5, fluidbox_multiplier = 10}
+                {type = 'fluid', name = 'light-oil', amount = 5}
             },
             results = {
                 {name = 'superconductor', amount = 2}
@@ -634,11 +638,11 @@ local items = {
             energy_required = 10,
             main_product = 'cryogenic-science-pack',
             ingredients = {
-                {type = 'fluid', name = 'fluoroketone-cold', amount = 10, fluidbox_multiplier = 10, ignored_by_stats = 10},
+                {type = 'fluid', name = 'fluoroketone-cold', amount = 10, ignored_by_stats = 10},
                 {name = 'ice', amount = 5}, {name = 'lithium-plate', amount = 2}},
             results = {
                 {name = 'cryogenic-science-pack', amount = 2},
-                {type = 'fluid', name = 'fluoroketone-hot', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5, ignored_by_productivity = 5}
+                {type = 'fluid', name = 'fluoroketone-hot', amount = 5, ignored_by_stats = 5, ignored_by_productivity = 5}
             }
         },
         ['lithium'] = {
@@ -647,12 +651,12 @@ local items = {
             allow_productivity = true,
             main_product = 'lithium',
             ingredients = {
-                {type = 'fluid', name = 'lithium-brine', amount = 5, fluidbox_multiplier = 10},
-                {type = 'fluid', name = 'water', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5}
+                {type = 'fluid', name = 'lithium-brine', amount = 5},
+                {type = 'fluid', name = 'water', amount = 5, ignored_by_stats = 5}
             },
             results = {
                 {name = 'lithium'},
-                {type = 'fluid', name = 'steam', temperature = 500, amount = 8, fluidbox_multiplier = 10, ignored_by_stats = 8, ignored_by_productivity = 8}
+                {type = 'fluid', name = 'steam', temperature = 500, amount = 8, ignored_by_stats = 8, ignored_by_productivity = 8}
             }
         },
         ['lithium-plate'] = {
@@ -739,7 +743,7 @@ local items = {
                 'cryogenics'
             },
             ingredients = {
-                {type = 'fluid', name = 'fluorine', amount = 100, fluidbox_multiplier = 10},
+                {type = 'fluid', name = 'fluorine', amount = 100},
                 {type = 'fluid', name = 'water', amount = 60},
                 {type = 'fluid', name = 'petroleum-gas', amount = 40}
             },
@@ -757,11 +761,11 @@ local items = {
                 {name = 'processing-unit'},
                 {name = 'tungsten-carbide'},
                 {name = 'superconductor'},
-                {type = 'fluid', name = 'fluoroketone-cold', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5}
+                {type = 'fluid', name = 'fluoroketone-cold', amount = 5, ignored_by_stats = 5}
             },
             results = {
                 {name = 'quantum-processor'},
-                {type = 'fluid', name = 'fluoroketone-hot', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5, ignored_by_productivity = 5}
+                {type = 'fluid', name = 'fluoroketone-hot', amount = 5, ignored_by_stats = 5, ignored_by_productivity = 5}
             }
         },
         ['railgun'] = {
