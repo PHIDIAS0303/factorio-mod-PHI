@@ -4,7 +4,7 @@ return {
         type = 'battery-equipment',
         name = 'battery',
         ref_name = mods['space-age']
-        and 'battery-mk3-equipment')
+        and 'battery-mk3-equipment'
         or 'battery-mk2-equipment',
         tech = mods['space-age']
         and 'battery-mk3-equipment'
