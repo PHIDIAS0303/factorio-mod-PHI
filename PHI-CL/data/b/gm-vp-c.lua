@@ -119,7 +119,9 @@ local items = {
             }
         },
         ['agricultural-science-pack'] = {
-            categories = {'crafting-with-fluid'},
+            categories = {
+                'crafting-with-fluid'
+            },
             energy_required = 10,
             ingredients = {
                 {type = 'fluid', name = 'water', amount = 10, fluidbox_multiplier = 10},
