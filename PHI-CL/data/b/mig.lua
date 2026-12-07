@@ -625,7 +625,7 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
     entity.energy_source = {
         type = 'electric',
         usage_priority = 'secondary-input',
-        buffer_capacity = tostring(tonumber(string.match(entity.energy_source.buffer_capacity, '[%d%.]+')) * 4) .. string.match(entity.energy_source.buffer_capacity, '%a+'),
+        buffer_capacity = tostring(tonumber(string.match(entity.energy_consumption, '[%d%.]+')) * 8) .. 'kJ',
         light_flicker = {
             color = {r = 0.5, g = 1, b = 1, a = 0.5},
             minimum_light_size = 0.1,
@@ -691,7 +691,7 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
     entity.energy_source = {
         type = 'electric',
         usage_priority = 'secondary-input',
-        buffer_capacity = tostring(tonumber(string.match(entity.energy_source.buffer_capacity, '[%d%.]+')) * 4) .. string.match(entity.energy_source.buffer_capacity, '%a+'),
+        buffer_capacity = tostring(tonumber(string.match(entity.consumption, '[%d%.]+')) * 8) .. 'kJ',
         light_flicker = {
             color = {r = 0.5, g = 1, b = 1, a = 0.5},
             minimum_light_size = 0.1,
