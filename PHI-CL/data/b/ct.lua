@@ -260,8 +260,10 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
         {
             icon = item.icon or '__base__/graphics/icons/cargo-wagon.png',
             tint = mod_tint[8],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil

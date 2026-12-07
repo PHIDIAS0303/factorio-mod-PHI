@@ -158,10 +158,10 @@ function main_entity(source, tier)
 
     elseif (source.type == 'boiler') then
         item.energy_consumption = tostring(tonumber(string.match(item.energy_consumption, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.energy_consumption, '%a+')
-        item.target_temperature = 15 + ((item.target_temperature - 15) * (2 * (tier - source.min + 1)))
+        item.target_temperature = 15 + (item.target_temperature - 15) * (2 * (tier - source.min + 1))
 
         if (source.name == 'heat-exchanger') then
-            item.energy_source.min_working_temperature = 15 + ((item.energy_source.min_working_temperature - 15) * (2 * (tier - source.min + 1)))
+            item.energy_source.min_working_temperature = 15 + (item.energy_source.min_working_temperature - 15) * (2 * (tier - source.min + 1))
             item.energy_source.max_temperature = item.energy_source.max_temperature * (2 * (tier - source.min + 1))
             item.energy_source.max_transfer = tostring(tonumber(string.match(item.energy_source.max_transfer, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.energy_source.max_transfer, '%a+')
         end

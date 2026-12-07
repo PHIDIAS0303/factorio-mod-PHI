@@ -528,8 +528,10 @@ if data.raw['pipe'] and data.raw['pipe']['pipe'] then
         {
             icon = item.icon or '__base__/graphics/icons/pipe.png',
             tint = mod_tint[8],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil
@@ -613,8 +615,8 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
 
     local entity = table.deepcopy(data.raw['boiler']['boiler'])
     entity.name = item.name
-    entity.energy_consumption = '7200kW'
-    entity.buffer_capacity = '14400kJ'
+    entity.energy_consumption = tostring(tonumber(string.match(entity.energy_consumption, '[%d%.]+')) * 4) .. string.match(entity.energy_consumption, '%a+')
+
     entity.target_temperature = 165
     entity.emissions_per_minute = {
         pollution = 0
@@ -623,7 +625,7 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
     entity.energy_source = {
         type = 'electric',
         usage_priority = 'secondary-input',
-        buffer_capacity = entity.buffer_capacity,
+        buffer_capacity = tostring(tonumber(string.match(entity.energy_source.buffer_capacity, '[%d%.]+')) * 4) .. string.match(entity.energy_source.buffer_capacity, '%a+'),
         light_flicker = {
             color = {r = 0.5, g = 1, b = 1, a = 0.5},
             minimum_light_size = 0.1,
@@ -682,15 +684,14 @@ if data.raw['reactor'] and data.raw['reactor']['heating-tower'] then
 
     local entity = table.deepcopy(data.raw['reactor']['heating-tower'])
     entity.name = item.name
-    entity.consumption = '160MW'
-    entity.buffer_capacity = '320MJ'
+    entity.consumption = tostring(tonumber(string.match(entity.consumption, '[%d%.]+')) * 4) .. string.match(entity.consumption, '%a+')
     entity.heat_buffer.max_temperature = 500
     entity.scale_energy_usage = true
     entity.minable.result = entity.name
     entity.energy_source = {
         type = 'electric',
         usage_priority = 'secondary-input',
-        buffer_capacity = entity.buffer_capacity,
+        buffer_capacity = tostring(tonumber(string.match(entity.energy_source.buffer_capacity, '[%d%.]+')) * 4) .. string.match(entity.energy_source.buffer_capacity, '%a+'),
         light_flicker = {
             color = {r = 0.5, g = 1, b = 1, a = 0.5},
             minimum_light_size = 0.1,
