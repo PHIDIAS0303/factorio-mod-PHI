@@ -3,64 +3,64 @@ local items = {
         -- BASE 0
         ['stack-inserter'] = {
             ingredients = {
-                {type = 'item', name = 'processing-unit', amount = 3},
-                {type = 'item', name = 'steel-plate', amount = 8},
-                {type = 'item', name = 'bulk-inserter', amount = 1}
+                {name = 'processing-unit', amount = 3},
+                {name = 'steel-plate', amount = 8},
+                {name = 'bulk-inserter'}
             }
         },
         ['productivity-module-3'] = {
             ingredients = {
-                {type = 'item', name = 'advanced-circuit', amount = 5},
-                {type = 'item', name = 'processing-unit', amount = 5},
-                {type = 'item', name = 'productivity-module-2', amount = 4}
+                {name = 'advanced-circuit', amount = 5},
+                {name = 'processing-unit', amount = 5},
+                {name = 'productivity-module-2', amount = 4}
             }
         },
         ['efficiency-module-3'] = {
             ingredients = {
-                {type = 'item', name = 'advanced-circuit', amount = 5},
-                {type = 'item', name = 'processing-unit', amount = 5},
-                {type = 'item', name = 'efficiency-module-2', amount = 4}
+                {name = 'advanced-circuit', amount = 5},
+                {name = 'processing-unit', amount = 5},
+                {name = 'efficiency-module-2', amount = 4}
             }
         },
         ['power-armor-mk2'] = {
             ingredients = {
-                {type = 'item', name = 'efficiency-module-2', amount = 25},
-                {type = 'item', name = 'speed-module-2', amount = 25},
-                {type = 'item', name = 'processing-unit', amount = 60},
-                {type = 'item', name = 'electric-engine-unit', amount = 40},
-                {type = 'item', name = 'low-density-structure', amount = 30}
+                {name = 'efficiency-module-2', amount = 25},
+                {name = 'speed-module-2', amount = 25},
+                {name = 'processing-unit', amount = 60},
+                {name = 'electric-engine-unit', amount = 40},
+                {name = 'low-density-structure', amount = 30}
             }
         },
         ['personal-roboport-mk2-equipment'] = {
             ingredients = {
-                {type = 'item', name = 'personal-roboport-equipment', amount = 5},
-                {type = 'item', name = 'processing-unit', amount = 100},
-                {type = 'item', name = 'low-density-structure', amount = 20}
+                {name = 'personal-roboport-equipment', amount = 5},
+                {name = 'processing-unit', amount = 100},
+                {name = 'low-density-structure', amount = 20}
             }
         },
         -- BASE 5
         ['artillery-turret'] = {
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 60},
-                {type = 'item', name = 'concrete', amount = 60},
-                {type = 'item', name = 'iron-gear-wheel', amount = 40},
-                {type = 'item', name = 'advanced-circuit', amount = 20}
+                {name = 'steel-plate', amount = 60},
+                {name = 'concrete', amount = 60},
+                {name = 'iron-gear-wheel', amount = 40},
+                {name = 'advanced-circuit', amount = 20}
             }
         },
         ['artillery-wagon'] = {
             ingredients = {
-                {type = 'item', name = 'engine-unit', amount = 64},
-                {type = 'item', name = 'iron-gear-wheel', amount = 10},
-                {type = 'item', name = 'steel-plate', amount = 40},
-                {type = 'item', name = 'pipe', amount = 16},
-                {type = 'item', name = 'advanced-circuit', amount = 20}
+                {name = 'engine-unit', amount = 64},
+                {name = 'iron-gear-wheel', amount = 10},
+                {name = 'steel-plate', amount = 40},
+                {name = 'pipe', amount = 16},
+                {name = 'advanced-circuit', amount = 20}
             }
         },
         ['artillery-shell'] = {
             ingredients = {
-                {type = 'item', name = 'explosive-cannon-shell', amount = 4},
-                {type = 'item', name = 'radar', amount = 1},
-                {type = 'item', name = 'explosives', amount = 8}
+                {name = 'explosive-cannon-shell', amount = 4},
+                {name = 'radar'},
+                {name = 'explosives', amount = 8}
             }
         },
         ['express-transport-belt'] = {
@@ -113,9 +113,9 @@ local items = {
         -- SPACE_AGE 0
         ['agricultural-tower'] = {
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 20},
-                {type = 'item', name = 'electronic-circuit', amount = 10},
-                {type = 'item', name = 'landfill', amount = 4}
+                {name = 'steel-plate', amount = 20},
+                {name = 'electronic-circuit', amount = 10},
+                {name = 'landfill', amount = 4}
             }
         },
         ['agricultural-science-pack'] = {
@@ -125,17 +125,17 @@ local items = {
             energy_required = 10,
             ingredients = {
                 {type = 'fluid', name = 'water', amount = 10, fluidbox_multiplier = 10},
-                {type = 'item', name = 'yumako-mash', amount = 1},
-                {type = 'item', name = 'jelly', amount = 1}
+                {name = 'yumako-mash'},
+                {name = 'jelly'}
             },
             results = {
-                {type = 'item', name = 'agricultural-science-pack', amount = 2}
+                {name = 'agricultural-science-pack', amount = 2}
             }
         },
         ['toolbelt-equipment'] = {
             ingredients = {
-                {type = 'item', name = 'advanced-circuit', amount = 3},
-                {type = 'item', name = 'carbon-fiber', amount = 3}
+                {name = 'advanced-circuit', amount = 3},
+                {name = 'carbon-fiber', amount = 3}
             }
         },
         ['yumako-processing'] = {
@@ -145,12 +145,12 @@ local items = {
             },
             main_product = 'yumako-mash',
             ingredients = {
-                {type = 'item', name = 'yumako', amount = 40},
+                {name = 'yumako', amount = 40},
                 {type = 'fluid', name = 'water', amount = 800, fluidbox_multiplier = 10, ignored_by_stats = 800}
             },
             results = {
-                {type = 'item', name = 'yumako-mash', amount = 40},
-                {type = 'item', name = 'yumako-seed', amount = 1},
+                {name = 'yumako-mash', amount = 40},
+                {name = 'yumako-seed'},
                 {type = 'fluid', name = 'steam', temperature = 500, amount = 640, fluidbox_multiplier = 10, ignored_by_stats = 640, ignored_by_productivity = 640}
             }
         },
@@ -161,12 +161,12 @@ local items = {
             },
             main_product = 'jelly',
             ingredients = {
-                {type = 'item', name = 'jellynut', amount = 40},
+                {name = 'jellynut', amount = 40},
                 {type = 'fluid', name = 'water', amount = 800, fluidbox_multiplier = 10, ignored_by_stats = 800}
             },
             results = {
-                {type = 'item', name = 'jelly', amount = 40},
-                {type = 'item', name = 'jellynut-seed', amount = 1},
+                {name = 'jelly', amount = 40},
+                {name = 'jellynut-seed'},
                 {type = 'fluid', name = 'steam', temperature = 500, amount = 640, fluidbox_multiplier = 10, ignored_by_stats = 640, ignored_by_productivity = 640}
             }
         },
@@ -185,10 +185,10 @@ local items = {
             energy_required = 15,
             categories = {'chemistry'},
             ingredients = {
-                {type = 'item', name = 'yumako-mash', amount = 10}
+                {name = 'yumako-mash', amount = 10}
             },
             results = {
-                {type = 'item', name = 'nutrients', amount = 10}
+                {name = 'nutrients', amount = 10}
             }
         },
         ['nutrients-from-fish'] = {
@@ -196,10 +196,10 @@ local items = {
             categories = {'chemistry'},
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'raw-fish', amount = 1}
+                {name = 'raw-fish'}
             },
             results = {
-                {type = 'item', name = 'nutrients', amount = 10}
+                {name = 'nutrients', amount = 10}
             }
         },
         ['fish-breeding'] = {
@@ -210,12 +210,12 @@ local items = {
             allow_productivity = true,
             main_product = 'raw-fish',
             ingredients = {
-                {type = 'item', name = 'raw-fish', amount = 8},
-                {type = 'item', name = 'nutrients', amount = 80},
+                {name = 'raw-fish', amount = 8},
+                {name = 'nutrients', amount = 80},
                 {type = 'fluid', name = 'water', amount = 1000, fluidbox_multiplier = 10, ignored_by_stats = 1000}
             },
             results = {
-                {type = 'item', name = 'raw-fish', amount = 12},
+                {name = 'raw-fish', amount = 12},
                 {type = 'fluid', name = 'water', amount = 1000, fluidbox_multiplier = 10, ignored_by_stats = 1000, ignored_by_productivity = 1000}
             }
         },
@@ -226,7 +226,7 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'jelly', amount = 10},
+                {name = 'jelly', amount = 10},
                 {type = 'fluid', name = 'water', amount = 40, fluidbox_multiplier = 10}
             },
             results = {
@@ -241,12 +241,12 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'jelly', amount = 10},
-                {type = 'item', name = 'yumako-mash', amount = 10},
+                {name = 'jelly', amount = 10},
+                {name = 'yumako-mash', amount = 10},
                 {type = 'fluid', name = 'water', amount = 40, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'bioflux', amount = 5}
+                {name = 'bioflux', amount = 5}
             }
         },
         ['nutrients-from-bioflux'] = {
@@ -256,10 +256,10 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'bioflux', amount = 10}
+                {name = 'bioflux', amount = 10}
             },
             results = {
-                {type = 'item', name = 'nutrients', amount = 20}
+                {name = 'nutrients', amount = 20}
             }
         },
         ['carbon'] = {
@@ -269,11 +269,11 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'coal', amount = 10},
+                {name = 'coal', amount = 10},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 80, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'carbon', amount = 10}
+                {name = 'carbon', amount = 10}
             }
         },
         ['carbon-fiber'] = {
@@ -283,20 +283,20 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'bioflux', amount = 10},
-                {type = 'item', name = 'carbon', amount = 10}
+                {name = 'bioflux', amount = 10},
+                {name = 'carbon', amount = 10}
             },
             results = {
-                {type = 'item', name = 'carbon-fiber', amount = 10}
+                {name = 'carbon-fiber', amount = 10}
             }
         },
         ['rocket-turret'] = {
             ingredients = {
-                {type = 'item', name = 'rocket-launcher', amount = 2},
-                {type = 'item', name = 'steel-plate', amount = 10},
-                {type = 'item', name = 'advanced-circuit', amount = 10},
-                {type = 'item', name = 'carbon-fiber', amount = 6},
-                {type = 'item', name = 'iron-gear-wheel', amount = 15}
+                {name = 'rocket-launcher', amount = 2},
+                {name = 'steel-plate', amount = 10},
+                {name = 'advanced-circuit', amount = 10},
+                {name = 'carbon-fiber', amount = 6},
+                {name = 'iron-gear-wheel', amount = 15}
             }
         },
         -- SPACE_AGE 15
@@ -305,11 +305,11 @@ local items = {
                 'crafting'
             },
             ingredients = {
-                {type = 'item', name = 'electric-mining-drill', amount = 1},
-                {type = 'item', name = 'steel-plate', amount = 6},
-                {type = 'item', name = 'coal', amount = 6},
-                {type = 'item', name = 'electric-engine-unit', amount = 2},
-                {type = 'item', name = 'advanced-circuit', amount = 5}
+                {name = 'electric-mining-drill'},
+                {name = 'steel-plate', amount = 6},
+                {name = 'coal', amount = 6},
+                {name = 'electric-engine-unit', amount = 2},
+                {name = 'advanced-circuit', amount = 5}
             }
         },
         ['foundry'] = {
@@ -317,23 +317,23 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 40},
-                {type = 'item', name = 'refined-concrete', amount = 40},
-                {type = 'item', name = 'processing-unit', amount = 5},
-                {type = 'item', name = 'electric-furnace', amount = 1},
+                {name = 'steel-plate', amount = 40},
+                {name = 'refined-concrete', amount = 40},
+                {name = 'processing-unit', amount = 5},
+                {name = 'electric-furnace'},
                 {type = 'fluid', name = 'lubricant', amount = 20}
             }
         },
         ['metallurgic-science-pack'] = {
             energy_required = 10,
             ingredients = {
-                {type = 'item', name = 'tungsten-carbide', amount = 3},
-                {type = 'item', name = 'tungsten-plate', amount = 2},
+                {name = 'tungsten-carbide', amount = 3},
+                {name = 'tungsten-plate', amount = 2},
                 {type = 'fluid', name = 'molten-iron', amount = 100, fluidbox_multiplier = 10},
                 {type = 'fluid', name = 'molten-copper', amount = 100, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'metallurgic-science-pack', amount = 2}
+                {name = 'metallurgic-science-pack', amount = 2}
             }
         },
         ['turbo-transport-belt'] = {
@@ -341,8 +341,8 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'tungsten-plate', amount = 3},
-                {type = 'item', name = 'express-transport-belt', amount = 1},
+                {name = 'tungsten-plate', amount = 3},
+                {name = 'express-transport-belt'},
                 {type = 'fluid', name = 'lubricant', amount = 10}
             }
         },
@@ -351,8 +351,8 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'tungsten-plate', amount = 20},
-                {type = 'item', name = 'express-underground-belt', amount = 2},
+                {name = 'tungsten-plate', amount = 20},
+                {name = 'express-underground-belt', amount = 2},
                 {type = 'fluid', name = 'lubricant', amount = 20}
             }
         },
@@ -362,9 +362,9 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'tungsten-plate', amount = 8},
-                {type = 'item', name = 'processing-unit', amount = 2},
-                {type = 'item', name = 'express-splitter', amount = 1},
+                {name = 'tungsten-plate', amount = 8},
+                {name = 'processing-unit', amount = 2},
+                {name = 'express-splitter'},
                 {type = 'fluid', name = 'lubricant', amount = 40}
             }
         },
@@ -376,7 +376,7 @@ local items = {
         ['iron-ore-melting'] = {
             energy_required = 1.6,
             ingredients = {
-                {type = 'item', name = 'iron-ore', amount = 1}
+                {name = 'iron-ore'}
             },
             results = {
                 {type = 'fluid', name = 'molten-iron', amount = 10}
@@ -385,7 +385,7 @@ local items = {
         ['copper-ore-melting'] = {
             energy_required = 1.6,
             ingredients = {
-                {type = 'item', name = 'copper-ore', amount = 1}
+                {name = 'copper-ore'}
             },
             results = {
                 {type = 'fluid', name = 'molten-copper', amount = 10}
@@ -397,7 +397,7 @@ local items = {
                 {type = 'fluid', name = 'molten-iron', amount = 10, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'iron-plate', amount = 1}
+                {name = 'iron-plate'}
             }
         },
         -- SPACE_AGE 25
@@ -407,7 +407,7 @@ local items = {
                 {type = 'fluid', name = 'molten-copper', amount = 10, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'copper-plate', amount = 1}
+                {name = 'copper-plate'}
             }
         },
         ['casting-steel'] = {
@@ -416,7 +416,7 @@ local items = {
                 {type = 'fluid', name = 'molten-iron', amount = 100, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'steel-plate', amount = 3}
+                {name = 'steel-plate', amount = 3}
             }
         },
         ['casting-iron-gear-wheel'] = {
@@ -425,13 +425,13 @@ local items = {
                 {type = 'fluid', name = 'molten-iron', amount = 40, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'iron-gear-wheel', amount = 3}
+                {name = 'iron-gear-wheel', amount = 3}
             }
         },
         ['casting-iron-stick'] = {
             energy_required = 3.7,
             ingredients = {{type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}},
-            results = {{type = 'item', name = 'iron-stick', amount = 6}}
+            results = {{name = 'iron-stick', amount = 6}}
         },
         ['casting-pipe'] = {
             energy_required = 3.45,
@@ -439,7 +439,7 @@ local items = {
                 {type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'pipe', amount = 3}
+                {name = 'pipe', amount = 3}
             }
         },
         -- SPACE_AGE 30
@@ -447,20 +447,20 @@ local items = {
             energy_required = 8.25,
             ingredients = {
                 {type = 'fluid', name = 'molten-iron', amount = 50, fluidbox_multiplier = 10},
-                {type = 'item', name = 'pipe', amount = 10}
+                {name = 'pipe', amount = 10}
             },
             results = {
-                {type = 'item', name = 'pipe-to-ground', amount = 3}
+                {name = 'pipe-to-ground', amount = 3}
             }
         },
         ['concrete-from-molten-iron'] = {
             energy_required = 5,
             ingredients = {
                 {type = 'fluid', name = 'molten-iron', amount = 10, fluidbox_multiplier = 10},
-                {type = 'item', name = 'stone-brick', amount = 5}
+                {name = 'stone-brick', amount = 5}
             },
             results = {
-                {type = 'item', name = 'concrete', amount = 10}
+                {name = 'concrete', amount = 10}
             }
         },
         ['casting-copper-cable'] = {
@@ -469,7 +469,7 @@ local items = {
                 {type = 'fluid', name = 'molten-copper', amount = 20, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'copper-cable', amount = 6}
+                {name = 'copper-cable', amount = 6}
             }
         },
         ['tungsten-carbide'] = {
@@ -479,12 +479,12 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'coal', amount = 2},
-                {type = 'item', name = 'tungsten-ore', amount = 2},
+                {name = 'coal', amount = 2},
+                {name = 'tungsten-ore', amount = 2},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 5, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'tungsten-carbide', amount = 1}
+                {name = 'tungsten-carbide'}
             }
         },
         ['tungsten-plate'] = {
@@ -494,20 +494,20 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'tungsten-ore', amount = 8},
+                {name = 'tungsten-ore', amount = 8},
                 {type = 'fluid', name = 'molten-iron', amount = 20, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'tungsten-plate', amount = 2}
+                {name = 'tungsten-plate', amount = 2}
             }
         },
         -- SPACE_AGE 35
         ['electromagnetic-plant'] = {
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 40},
-                {type = 'item', name = 'refined-concrete', amount = 40},
-                {type = 'item', name = 'processing-unit', amount = 5},
-                {type = 'item', name = 'assembling-machine-3', amount = 1},
+                {name = 'steel-plate', amount = 40},
+                {name = 'refined-concrete', amount = 40},
+                {name = 'processing-unit', amount = 5},
+                {name = 'assembling-machine-3'},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 20}
             }
         },
@@ -515,12 +515,12 @@ local items = {
             energy_required = 10,
             ingredients = {
                 {type = 'fluid', name = 'electrolyte', amount = 20, fluidbox_multiplier = 10},
-                {type = 'item', name = 'solar-panel', amount = 1},
-                {type = 'item', name = 'accumulator', amount = 1},
-                {type = 'item', name = 'supercapacitor', amount = 1}
+                {name = 'solar-panel'},
+                {name = 'accumulator'},
+                {name = 'supercapacitor'}
             },
             results = {
-                {type = 'item', name = 'electromagnetic-science-pack', amount = 2}
+                {name = 'electromagnetic-science-pack', amount = 2}
             }
         },
         ['electrolyte'] = {
@@ -528,7 +528,7 @@ local items = {
             ingredients = {
                 {type = 'fluid', name = 'heavy-oil', amount = 10, fluidbox_multiplier = 10},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 10, fluidbox_multiplier = 10},
-                {type = 'item', name = 'stone', amount = 1}
+                {name = 'stone'}
             },
             results = {
                 {type = 'fluid', name = 'electrolyte', amount = 20, fluidbox_multiplier = 10}
@@ -539,14 +539,14 @@ local items = {
             allow_productivity = true,
             allow_decomposition = false,
             ingredients = {
-                {type = 'item', name = 'scrap', amount = 10}
+                {name = 'scrap', amount = 10}
             },
             results = {
-                {type = 'item', name = 'iron-plate', amount = 3},
-                {type = 'item', name = 'copper-plate', amount = 3},
-                {type = 'item', name = 'solid-fuel', amount = 2},
-                {type = 'item', name = 'ice', amount = 1},
-                {type = 'item', name = 'holmium-ore', amount = 1}
+                {name = 'iron-plate', amount = 3},
+                {name = 'copper-plate', amount = 3},
+                {name = 'solid-fuel', amount = 2},
+                {name = 'ice'},
+                {name = 'holmium-ore'}
             }
         },
         ['holmium-solution'] = {
@@ -556,8 +556,8 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'holmium-ore', amount = 7},
-                {type = 'item', name = 'stone', amount = 1},
+                {name = 'holmium-ore', amount = 7},
+                {name = 'stone'},
                 {type = 'fluid', name = 'water', amount = 5, fluidbox_multiplier = 10}
             },
             results = {
@@ -575,7 +575,7 @@ local items = {
                 {type = 'fluid', name = 'holmium-solution', amount = 10, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'holmium-plate', amount = 10}
+                {name = 'holmium-plate', amount = 10}
             }
         },
         ['supercapacitor'] = {
@@ -585,14 +585,14 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'holmium-plate', amount = 2},
-                {type = 'item', name = 'superconductor', amount = 2},
-                {type = 'item', name = 'electronic-circuit', amount = 5},
-                {type = 'item', name = 'battery', amount = 1},
+                {name = 'holmium-plate', amount = 2},
+                {name = 'superconductor', amount = 2},
+                {name = 'electronic-circuit', amount = 5},
+                {name = 'battery'},
                 {type = 'fluid', name = 'electrolyte', amount = 5, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'supercapacitor', amount = 1}
+                {name = 'supercapacitor'}
             }
         },
         ['superconductor'] = {
@@ -602,19 +602,19 @@ local items = {
             },
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'copper-plate', amount = 1},
-                {type = 'item', name = 'holmium-plate', amount = 1},
-                {type = 'item', name = 'plastic-bar', amount = 1},
+                {name = 'copper-plate'},
+                {name = 'holmium-plate'},
+                {name = 'plastic-bar'},
                 {type = 'fluid', name = 'light-oil', amount = 5, fluidbox_multiplier = 10}
             },
             results = {
-                {type = 'item', name = 'superconductor', amount = 2}
+                {name = 'superconductor', amount = 2}
             }
         },
         ['battery-mk3-equipment'] = {
             ingredients = {
-                {type = 'item', name = 'battery-mk2-equipment', amount = 4},
-                {type = 'item', name = 'supercapacitor', amount = 4}
+                {name = 'battery-mk2-equipment', amount = 4},
+                {name = 'supercapacitor', amount = 4}
             }
         },
         ['cryogenic-plant'] = {
@@ -622,10 +622,10 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 40},
-                {type = 'item', name = 'refined-concrete', amount = 40},
-                {type = 'item', name = 'processing-unit', amount = 5},
-                {type = 'item', name = 'chemical-plant', amount = 1},
+                {name = 'steel-plate', amount = 40},
+                {name = 'refined-concrete', amount = 40},
+                {name = 'processing-unit', amount = 5},
+                {name = 'chemical-plant'},
                 {type = 'fluid', name = 'water', amount = 20}
             }
         },
@@ -635,9 +635,9 @@ local items = {
             main_product = 'cryogenic-science-pack',
             ingredients = {
                 {type = 'fluid', name = 'fluoroketone-cold', amount = 10, fluidbox_multiplier = 10, ignored_by_stats = 10},
-                {type = 'item', name = 'ice', amount = 5}, {type = 'item', name = 'lithium-plate', amount = 2}},
+                {name = 'ice', amount = 5}, {name = 'lithium-plate', amount = 2}},
             results = {
-                {type = 'item', name = 'cryogenic-science-pack', amount = 2},
+                {name = 'cryogenic-science-pack', amount = 2},
                 {type = 'fluid', name = 'fluoroketone-hot', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5, ignored_by_productivity = 5}
             }
         },
@@ -651,7 +651,7 @@ local items = {
                 {type = 'fluid', name = 'water', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5}
             },
             results = {
-                {type = 'item', name = 'lithium', amount = 1},
+                {name = 'lithium'},
                 {type = 'fluid', name = 'steam', temperature = 500, amount = 8, fluidbox_multiplier = 10, ignored_by_stats = 8, ignored_by_productivity = 8}
             }
         },
@@ -659,10 +659,10 @@ local items = {
             energy_required = 1,
             allow_productivity = true,
             ingredients = {
-                {type = 'item', name = 'lithium', amount = 1}
+                {name = 'lithium'}
             },
             results = {
-                {type = 'item', name = 'lithium-plate', amount = 1}
+                {name = 'lithium-plate'}
             }
         },
         ['tesla-ammo'] = {
@@ -670,8 +670,8 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'battery', amount = 1},
-                {type = 'item', name = 'plastic-bar', amount = 1},
+                {name = 'battery'},
+                {name = 'plastic-bar'},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 5}
             }
         },
@@ -680,7 +680,7 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 10}, {type = 'item', name = 'advanced-circuit', amount = 5}, {type = 'item', name = 'plastic-bar', amount = 1}, {type = 'fluid', name = 'sulfuric-acid', amount = 25}}
+                {name = 'steel-plate', amount = 10}, {name = 'advanced-circuit', amount = 5}, {name = 'plastic-bar'}, {type = 'fluid', name = 'sulfuric-acid', amount = 25}}
         },
         -- SPACE_AGE 50
         ['tesla-turret'] = {
@@ -688,9 +688,9 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'teslagun', amount = 1},
-                {type = 'item', name = 'steel-plate', amount = 20},
-                {type = 'item', name = 'advanced-circuit', amount = 10},
+                {name = 'teslagun'},
+                {name = 'steel-plate', amount = 20},
+                {name = 'advanced-circuit', amount = 10},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 100}
             }
         },
@@ -699,38 +699,38 @@ local items = {
                 'crafting'
             },
             ingredients = {
-                {type = 'item', name = 'nuclear-reactor', amount = 1},
-                {type = 'item', name = 'tungsten-plate', amount = 80},
-                {type = 'item', name = 'supercapacitor', amount = 40},
-                {type = 'item', name = 'processing-unit', amount = 40}
+                {name = 'nuclear-reactor'},
+                {name = 'tungsten-plate', amount = 80},
+                {name = 'supercapacitor', amount = 40},
+                {name = 'processing-unit', amount = 40}
             }
         },
         ['fusion-generator'] = {
             categories = {'crafting'},
             ingredients = {
-                {type = 'item', name = 'steam-turbine', amount = 1},
-                {type = 'item', name = 'tungsten-plate', amount = 20},
-                {type = 'item', name = 'supercapacitor', amount = 10},
-                {type = 'item', name = 'processing-unit', amount = 10}
+                {name = 'steam-turbine'},
+                {name = 'tungsten-plate', amount = 20},
+                {name = 'supercapacitor', amount = 10},
+                {name = 'processing-unit', amount = 10}
             }
         },
         ['fusion-power-cell'] = {
             categories = {'crafting-with-fluid'},
             ingredients = {
-                {type = 'item', name = 'steel-plate', amount = 20},
+                {name = 'steel-plate', amount = 20},
                 {type = 'fluid', name = 'petroleum-gas', amount = 200}
             },
             results = {
-                {type = 'item', name = 'fusion-power-cell', amount = 4}
+                {name = 'fusion-power-cell', amount = 4}
             }
         },
         ['fusion-reactor-equipment'] = {
             ingredients = {
-                {type = 'item', name = 'fission-reactor-equipment', amount = 1},
-                {type = 'item', name = 'fusion-power-cell', amount = 10},
-                {type = 'item', name = 'tungsten-plate', amount = 30},
-                {type = 'item', name = 'supercapacitor', amount = 10},
-                {type = 'item', name = 'processing-unit', amount = 10}
+                {name = 'fission-reactor-equipment'},
+                {name = 'fusion-power-cell', amount = 10},
+                {name = 'tungsten-plate', amount = 30},
+                {name = 'supercapacitor', amount = 10},
+                {name = 'processing-unit', amount = 10}
             }
         },
         -- SPACE_AGE 55
@@ -752,15 +752,15 @@ local items = {
             allow_productivity = true,
             main_product = 'quantum-processor',
             ingredients = {
-                {type = 'item', name = 'lithium-plate', amount = 1},
-                {type = 'item', name = 'carbon-fiber', amount = 1},
-                {type = 'item', name = 'processing-unit', amount = 1},
-                {type = 'item', name = 'tungsten-carbide', amount = 1},
-                {type = 'item', name = 'superconductor', amount = 1},
+                {name = 'lithium-plate'},
+                {name = 'carbon-fiber'},
+                {name = 'processing-unit'},
+                {name = 'tungsten-carbide'},
+                {name = 'superconductor'},
                 {type = 'fluid', name = 'fluoroketone-cold', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5}
             },
             results = {
-                {type = 'item', name = 'quantum-processor', amount = 1},
+                {name = 'quantum-processor'},
                 {type = 'fluid', name = 'fluoroketone-hot', amount = 5, fluidbox_multiplier = 10, ignored_by_stats = 5, ignored_by_productivity = 5}
             }
         },
@@ -769,9 +769,9 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'tungsten-plate', amount = 4},
-                {type = 'item', name = 'processing-unit', amount = 10},
-                {type = 'item', name = 'supercapacitor', amount = 4},
+                {name = 'tungsten-plate', amount = 4},
+                {name = 'processing-unit', amount = 10},
+                {name = 'supercapacitor', amount = 4},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 10}
             }
         },
@@ -780,45 +780,45 @@ local items = {
                 'crafting-with-fluid'
             },
             ingredients = {
-                {type = 'item', name = 'tungsten-plate', amount = 20},
-                {type = 'item', name = 'quantum-processor', amount = 6},
-                {type = 'item', name = 'battery', amount = 40},
+                {name = 'tungsten-plate', amount = 20},
+                {name = 'quantum-processor', amount = 6},
+                {name = 'battery', amount = 40},
                 {type = 'fluid', name = 'sulfuric-acid', amount = 100}
             }
         },
         ['mech-armor'] = {
             ingredients = {
-                {type = 'item', name = 'power-armor-mk2', amount = 1},
-                {type = 'item', name = 'quantum-processor', amount = 4},
-                {type = 'item', name = 'tungsten-plate', amount = 20},
-                {type = 'item', name = 'supercapacitor', amount = 10}
+                {name = 'power-armor-mk2'},
+                {name = 'quantum-processor', amount = 4},
+                {name = 'tungsten-plate', amount = 20},
+                {name = 'supercapacitor', amount = 10}
             }
         },
         -- SPACE_AGE 60  
         ['biolab'] = {
             ingredients = {
-                {type = 'item', name = 'lab', amount = 1},
-                {type = 'item', name = 'refined-concrete', amount = 60},
-                {type = 'item', name = 'quantum-processor', amount = 6},
-                {type = 'item', name = 'uranium-235', amount = 3}
+                {name = 'lab'},
+                {name = 'refined-concrete', amount = 60},
+                {name = 'quantum-processor', amount = 6},
+                {name = 'uranium-235', amount = 3}
             }
         },
         ['artificial-yumako-soil'] = {
             ingredients = {
-                {type = 'item', name = 'landfill', amount = 5},
-                {type = 'item', name = 'yumako-seed', amount = 1}
+                {name = 'landfill', amount = 5},
+                {name = 'yumako-seed'}
             },
             results = {
-                {type = 'item', name = 'artificial-yumako-soil', amount = 5}
+                {name = 'artificial-yumako-soil', amount = 5}
             }
         },
         ['artificial-jellynut-soil'] = {
             ingredients = {
-                {type = 'item', name = 'landfill', amount = 5},
-                {type = 'item', name = 'jellynut-seed', amount = 1}
+                {name = 'landfill', amount = 5},
+                {name = 'jellynut-seed'}
             },
             results = {
-                {type = 'item', name = 'artificial-jellynut-soil', amount = 5}
+                {name = 'artificial-jellynut-soil', amount = 5}
             }
         },
     },

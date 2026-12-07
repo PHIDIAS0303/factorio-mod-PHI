@@ -87,6 +87,16 @@ if items['recipe_reform'] then
     for r, t in pairs(items['recipe_reform']) do
         if data.raw.recipe[r] then
             for k, v in pairs(t) do
+                if k == 'ingredients' or k == 'results' then
+                    if not v.type then
+                        v.type = 'item'
+                    end
+
+                    if not v.amount then
+                        v.amount = 1
+                    end
+                end
+
                 data.raw.recipe[r][k] = v
             end
         end
