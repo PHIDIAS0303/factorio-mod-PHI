@@ -9,9 +9,8 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
-if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value) and not (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '') then
-    return
-end
+if settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '' then return end
+if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value) then return end
 
 -- MIG C 1 BASE ARMOR_EQUIPMENT
 if data.raw['active-defense-equipment'] and data.raw['active-defense-equipment']['discharge-defense-equipment'] then
@@ -149,8 +148,8 @@ if data.raw['offshore-pump'] and data.raw['offshore-pump']['offshore-pump'] then
         pipe_connections = {{
             flow_direction = 'output',
             connection_category = mods['space-age']
-                and {'default', 'fusion-plasma'}
-                or {'default'},
+            and {'default', 'fusion-plasma'}
+            or {'default'},
             direction = defines.direction.south,
             position = {0, 0}
         }}
@@ -290,18 +289,25 @@ for i = 1, #vir_sig do
         table.insert(s, {
             type = 'virtual-signal',
             name = 'signal-' .. char .. j,
-            icon = '__PHI-CL__/graphics/signal-' .. j .. '/signal_' .. char .. '.png',
+            icon = string.format(
+                '__PHI-CL__/graphics/signal-%s/signal_%s.png',
+                j,
+                char
+            ),
             icon_size = j == 'B'
             and 32
             or 64,
             subgroup = i < 11
             and 'virtual-signal-number-2'
             or 'virtual-signal-letter-2',
-            order = (
+            order = string.format(
+                '%s-[%s-%s]',
                 i < 11
-                and 'b[numbers]-['
-                or 'c[letters]-['
-            ) .. j .. '-' .. char .. ']',
+                and 'b[numbers]'
+                or 'c[letters]',
+                j,
+                char
+            ),
             localised_name = {
                 'phi-cl.combine',
                 {'virtual-signal-name.signal-' .. char},
@@ -316,7 +322,8 @@ end
 data:extend(s)
 
 -- MIG A 3 BASE ITEM_CATEGORY
-data:extend({{
+data:extend({
+{
     type = 'item-group',
     name = 'signals-2',
     order = 'g2',
@@ -328,7 +335,8 @@ data:extend({{
     localised_description = {'item-group-description.signals'},
     icon = '__PHI-CL__/graphics/signals.png',
     icon_size = 64,
-}, {
+},
+{
     type = 'item-subgroup',
     name = 'virtual-signal-number-2',
     group = 'signals-2',
@@ -339,7 +347,8 @@ data:extend({{
         '(II)'
     },
     localised_description = {'item-subgroup-description.virtual-signal-number'}
-}, {
+},
+{
     type = 'item-subgroup',
     name = 'virtual-signal-letter-2',
     group = 'signals-2',
@@ -438,8 +447,10 @@ if data.raw['container'] and data.raw['container']['steel-chest'] then
         {
             icon = item.icon or '__base__/graphics/icons/steel-chest.png',
             tint = mod_tint[8],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil
@@ -479,8 +490,8 @@ if data.raw['container'] and data.raw['container']['steel-chest'] then
         name = item.name,
         energy_required = 2,
         enabled = data.raw.technology['steel-processing']
-            and false
-            or true,
+        and false
+        or true,
         categories = {
             'crafting'
         },
@@ -619,7 +630,6 @@ if data.raw['boiler'] and data.raw['boiler']['boiler'] then
             light_intensity_to_size_coefficient = 1
         }
     }
-
     entity.fire_flicker_enabled = false
     entity.fire_glow_flicker_enabled = false
     entity.localised_name = {
@@ -840,7 +850,11 @@ for _, w in pairs({'roboport', 'roboport-equipment'}) do
             end
 
             v.charging_energy = tostring(tonumber(string.match(v.charging_energy, '[%d%.]+')) * 2) .. string.match(v.charging_energy, '%a+')
-            v.charging_station_count = 8
+            v.charging_station_count = math.max(
+                8,
+                v.charging_station_count
+                or 4
+            )
             v.charging_station_count_affected_by_quality = true
         end
     end
@@ -983,8 +997,10 @@ if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['
         {
             icon = item.icon or '__base__/graphics/icons/cargo-landing-pad.png',
             tint = mod_tint[5],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil
@@ -1048,15 +1064,18 @@ end
 if data.raw['agricultural-tower'] and data.raw['agricultural-tower']['agricultural-tower'] then
     data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size = math.max(
         5,
-        data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size or 0
+        data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size
+        or 0
     )
     data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size = math.max(
         5,
-        data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size or 0
+        data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size
+        or 0
     )
     data.raw['agricultural-tower']['agricultural-tower'].module_slots = math.max(
         2,
-        data.raw['agricultural-tower']['agricultural-tower'].module_slots or 0
+        data.raw['agricultural-tower']['agricultural-tower'].module_slots
+        or 0
     )
     data.raw['agricultural-tower']['agricultural-tower'].allowed_effects = {
         'speed',
