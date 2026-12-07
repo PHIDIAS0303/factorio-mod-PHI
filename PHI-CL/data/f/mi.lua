@@ -1,15 +1,11 @@
 local items = require('mi-c')
 
-if not settings.startup['PHI-MI'].value then
-    return
-end
+if not settings.startup['PHI-MI'].value then return end
 
 function status_number_position(entity)
     local box = entity.selection_box or entity.collision_box
 
-    if not box then
-        return
-    end
+    if not box then return end
 
     if not box.left_top and not box.right_bottom and type(box[1]) == 'table' and type(box[2]) == 'table' then
         box = {
@@ -38,14 +34,12 @@ function status_number_position(entity)
 end
 
 function status_apply(entity_graphic, positions)
+    if not positions then return end
+
     entity_graphic.status_colors = items['status']
 
     if not entity_graphic.working_visualisations then
         entity_graphic.working_visualisations = {}
-    end
-
-    if not positions then
-        return
     end
 
     entity_graphic.working_visualisations[#entity_graphic.working_visualisations + 1] = {
@@ -54,7 +48,9 @@ function status_apply(entity_graphic, positions)
         render_layer = 'light-effect',
         animation = {
             filename = '__base__/graphics/icons/signal/signal_white.png',
-            flags = {'icon'},
+            flags = {
+                'icon'
+            },
             size = 64,
             scale = 0.15,
             line_length = 1,
@@ -70,15 +66,16 @@ function status_apply(entity_graphic, positions)
 end
 
 function status(entity)
-    if entity.bottleneck_ignore or items['status_ignore'][entity.name] then
-        return
-    end
+    if entity.bottleneck_ignore or items['status_ignore'][entity.name] then return end
 
     local pos = status_number_position(entity)
 
     for _, a in pairs({'graphics_set', 'wet_mining_graphics_set', 'graphics_set_flipped'}) do
         if entity[a] then
-            status_apply(entity[a], pos)
+            status_apply(
+                entity[a],
+                pos
+            )
         end
     end
 end

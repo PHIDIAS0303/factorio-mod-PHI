@@ -1,10 +1,11 @@
 local main = {}
 
 function main.build(event)
-    if not event.entity then return end
-    if not event.entity.valid then return end
 
     local entity = event.entity
+
+    if not entity or not entity.valid then return end
+
     local surface = entity.surface
 
     if entity.type == 'proxy-container' and entity.name == 'proxy-cargo-landing-chest' then

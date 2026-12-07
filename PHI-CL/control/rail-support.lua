@@ -6,11 +6,10 @@ local rail_support_pole = {
 local main = {}
 
 function main.build(event)
-    if not event.entity then return end
-    if not event.entity.valid then return end
 
     local entity = event.entity
 
+    if not entity or not entity.valid then return end
     if entity.type ~= 'rail-support' then return end
 
     local surface = entity.surface
@@ -35,11 +34,10 @@ function main.build(event)
 end
 
 function main.destroy(event)
-    if not event.entity then return end
-    if not event.entity.valid then return end
 
     local entity = event.entity
 
+    if not entity or not entity.valid then return end
     if entity.type ~= 'rail-support' then return end
 
     local surface = entity.surface

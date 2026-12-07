@@ -7,14 +7,18 @@ for _, force in pairs(game.forces) do
     local recipes = force.recipes
 
     for _, v in pairs(mbe) do
-        v.mod = v.mod or 'base'
+        v.mod = v.mod
+        or 'base'
 
-        if (v.mod and mods[v.mod]) and (v.max >= (v.min or 2)) then
-            v.tech = v.tech or 'compound-energy'
+        if v.mod and mods[v.mod] and v.max >= (v.min or 2) then
+            v.tech = v.tech
+            or 'compound-energy'
 
             if (v.tech == 'compound-energy') then
                 for j=v.min, v.max, 1 do
-                    local vn = (v.ref_name or v.name) .. '-' .. j
+                    local vn = (v.ref_name
+                    or v.name) ..
+                    '-' .. j
 
                     if ((not technologies['compound-energy-' .. j]) or technologies['compound-energy-' .. j].researched) and recipes[vn] then
                         recipes[vn].enabled = true
@@ -22,7 +26,7 @@ for _, force in pairs(game.forces) do
                     end
                 end
 
-            elseif (not technologies[v.tech]) or technologies[v.tech].researched then
+            elseif not technologies[v.tech] or technologies[v.tech].researched then
                 for j=v.min, v.max, 1 do
                     local vn = (v.ref_name or v.name) .. '-' .. j
 
@@ -36,12 +40,15 @@ for _, force in pairs(game.forces) do
     end
 
     for _, v in pairs(mbm) do
-        v.mod = v.mod or 'base'
+        v.mod = v.mod
+        or 'base'
 
-        if (v.mod and mods[v.mod]) and (v.max >= (v.min or 2)) then
-            if (not technologies[v.tech]) or technologies[v.tech].researched then
+        if v.mod and mods[v.mod] and v.max >= (v.min or 2) then
+            if not technologies[v.tech] or technologies[v.tech].researched then
                 for j=v.min, v.max, 1 do
-                    local vn = (v.ref_name or v.name) .. '-' .. j
+                    local vn = (v.ref_name
+                    or v.name) ..
+                    '-' .. j
 
                     if recipes[vn] then
                         recipes[vn].enabled = true
@@ -53,14 +60,17 @@ for _, force in pairs(game.forces) do
     end
 
     for _, v in pairs(mbq) do
-        v.mod = v.mod or 'base'
+        v.mod = v.mod
+        or 'base'
 
-        if (v.mod and mods[v.mod]) and (v.max >= (v.min or 2)) then
+        if v.mod and mods[v.mod] and v.max >= (v.min or 2) then
             v.category = 'equipment'
 
-            if (not technologies[v.tech]) or technologies[v.tech].researched then
+            if not technologies[v.tech] or technologies[v.tech].researched then
                 for j=v.min, v.max, 1 do
-                    local vn = (v.ref_name or v.name) .. '-' .. j .. '-equipment'
+                    local vn = (v.ref_name
+                    or v.name) ..
+                    '-' .. j .. '-equipment'
 
                     if recipes[vn] then
                         recipes[vn].enabled = true

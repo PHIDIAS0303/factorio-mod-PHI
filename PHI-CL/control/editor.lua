@@ -1,9 +1,7 @@
 local main = {}
 
 function main.toggle(event)
-    if event.prototype_name ~= 'phi-cl-toggle-editor' then
-        return
-    end
+    if event.prototype_name ~= 'phi-cl-toggle-editor' then return end
 
     game.players[event.player_index].toggle_map_editor()
 end
