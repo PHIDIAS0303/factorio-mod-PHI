@@ -385,7 +385,7 @@ for _, v in pairs(items) do
     v.ref_name = v.ref_name
     or v.name .. '-equipment'
 
-    if (v.mod and mods[v.mod]) and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
+    if v.mod and mods[v.mod] and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
         for j=v.min, v.max, 1 do
             main_equipment(v, j)
             main_item(v, j)

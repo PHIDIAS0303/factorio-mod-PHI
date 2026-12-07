@@ -577,7 +577,7 @@ for _, v in pairs(items) do
     v.ref_name = v.ref_name
     or v.name
 
-    if (v.mod and mods[v.mod]) and (v.max >= v.min) and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
+    if v.mod and mods[v.mod] and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
         v.category = v.category
         or 'item'
 
@@ -592,7 +592,9 @@ for _, v in pairs(items) do
     end
 end
 
-if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling-machine-1'] and settings.startup['PHI-MB-MACHINE'].value > 1 then
+if settings.startup['PHI-MB-MACHINE'].value == 0 then return end
+
+if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling-machine-1'] then
     for i = 4, settings.startup['PHI-MB-MACHINE'].value + 2 do
         if data.raw['assembling-machine']['assembling-machine-' .. i] then
             data.raw['assembling-machine']['assembling-machine-' .. i].localised_name = {
@@ -614,7 +616,7 @@ if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling
     end
 end
 
-if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] and settings.startup['PHI-MB-MACHINE'].value > 1 then
+if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] then
     for i = 1, 7 do
         if data.raw.technology['physical-projectile-damage-' .. i] and data.raw.technology['physical-projectile-damage-' .. i].effects then
             for _, j in pairs(data.raw.technology['physical-projectile-damage-' .. i].effects) do
@@ -633,7 +635,7 @@ if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] and setting
     end
 end
 
-if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] and settings.startup['PHI-MB-MACHINE'].value > 1 then
+if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] then
     for i = 1, 7 do
         if data.raw.technology['refined-flammables-' .. i] and data.raw.technology['refined-flammables-' .. i].effects then
             for _, j in pairs(data.raw.technology['refined-flammables-' .. i].effects) do
