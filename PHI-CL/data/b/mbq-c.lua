@@ -1,5 +1,6 @@
 return {
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- BASE 0
+    -- A 2
     ['battery-equipment'] = {
         type = 'battery-equipment',
         name = 'battery',
@@ -18,13 +19,13 @@ return {
             or 1
         )
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2 
     ['discharge-defense-equipment'] = {
         type = 'active-defense-equipment',
         name = 'discharge-defense',
         tech = 'discharge-defense-equipment'
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['energy-shield-equipment'] = {
         type = 'energy-shield-equipment',
         name = 'energy-shield',
@@ -33,33 +34,37 @@ return {
         min = 3,
         max = settings.startup['PHI-MB-EQUIPMENT'].value + 1
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['exoskeleton-equipment'] = {
         type = 'movement-bonus-equipment',
         name = 'exoskeleton',
         tech = 'exoskeleton-equipment'
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['fission-reactor-equipment'] = {
         type = 'generator-equipment',
         name = 'fission-reactor',
         ref_name = 'fission-reactor-equipment',
         tech = 'fission-reactor-equipment'
     },
-    -- MBQ A 1 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- BASE 5
+    -- A 1
     ['night-vision-equipment'] = {
         type = 'night-vision-equipment',
         name = 'night-vision',
         tech = 'night-vision-equipment',
-        max = math.min(settings.startup['PHI-MB-EQUIPMENT'].value, 2)
+        max = math.min(
+            2,
+            settings.startup['PHI-MB-EQUIPMENT'].value
+        )
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['personal-laser-defense-equipment'] = {
         type = 'active-defense-equipment',
         name = 'personal-laser-defense',
         tech = 'personal-laser-defense-equipment'
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['personal-roboport-equipment'] = {
         type = 'roboport-equipment',
         name = 'personal-roboport',
@@ -68,21 +73,22 @@ return {
         min = 3,
         max = settings.startup['PHI-MB-EQUIPMENT'].value + 1
     },
-    -- MBQ A 2 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['solar-panel-equipment'] = {
         type = 'solar-panel-equipment',
         name = 'solar-panel',
         tech = 'solar-panel-equipment',
         base = 30,
     },
-    -- MBQ A 2 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- SPACE_AGE 0
+    -- A 2
     ['fusion-reactor-equipment'] = {
         mod = 'space-age',
         type = 'generator-equipment',
         name = 'fusion-reactor',
         tech = 'fusion-reactor-equipment'
     },
-    -- MBQ A 2 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+    -- A 2
     ['toolbelt-equipment'] = {
         mod = 'space-age',
         type = 'inventory-bonus-equipment',

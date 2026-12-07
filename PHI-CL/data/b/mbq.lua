@@ -12,15 +12,15 @@ local mod_tint = {
 if not settings.startup['PHI-MB'].value then return end
 if settings.startup['PHI-MB-EQUIPMENT'].value <= 1 then return end
 
+-- MBQ A 1 BASE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
+-- MBQ A 1 SPACE_AGE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
 if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
-    -- MBQ A 1 ARMOR_GRID
     local grid = table.deepcopy(data.raw['equipment-grid']['large-equipment-grid'])
     grid.name = 'equipment-grid-14x14'
     grid.width = 14
     grid.height = 14
     data:extend({grid})
 
-    -- MBQ A 1 ARMOR
     local armor = table.deepcopy(data.raw['armor']['power-armor-mk2'])
     armor.name = 'power-armor-mk3'
     armor.icons = {
@@ -50,7 +50,6 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
     }
 
     data:extend({armor})
-    -- MBQ A 1 RECIPE
     data:extend({{
         type = 'recipe',
         name = armor.name,
@@ -73,21 +72,18 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
         }
     }})
 
-    -- MBQ A 1 RESEARCH_EFFECT
     table.insert(
         data.raw.technology['power-armor-mk2'].effects,
         {type = 'unlock-recipe', recipe = armor.name}
     )
 
     if mods['space-age'] then
-        -- MBQ A 1 ARMOR_GRID
         grid = table.deepcopy(data.raw['equipment-grid']['large-equipment-grid'])
         grid.name = 'equipment-grid-15x16'
         grid.width = 15
         grid.height = 16
         data:extend({grid})
 
-        -- MBQ A 1 ARMOR
         armor = table.deepcopy(data.raw['armor']['mech-armor'])
         armor.name = 'mech-armor-mk2'
         armor.icons = {
@@ -113,7 +109,6 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
         armor.localised_name = {'phi-cl.combine-gen', {'item-name.mech-armor'}, '2'}
         data:extend({armor})
 
-        -- MBQ A 1 RECIPE
         data:extend({{
             type = 'recipe',
             name = armor.name,
@@ -136,7 +131,6 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
             }
         }})
 
-        -- MBQ A 1 RESEARCH_EFFECT
         table.insert(
             data.raw.technology['mech-armor'].effects,
             {type = 'unlock-recipe', recipe = armor.name}
@@ -379,8 +373,8 @@ function main_technology(source, tier)
     )
 end
 
--- MBQ A 48 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
--- MBQ A 8 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+-- MBQ A 17 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
+-- MBQ A 4 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
 for _, v in pairs(items) do
     v.mod = v.mod
     or 'base'
@@ -401,7 +395,8 @@ for _, v in pairs(items) do
     end
 end
 
--- MBQ C 11 BASE ARMOR_EQUIPMENT
+-- MBQ C 9 BASE ARMOR_EQUIPMENT
+-- MBQ C 2 SPACE_AGE ARMOR_EQUIPMENT
 if settings.startup['PHI-MB-EQUIPMENT-SIZE'].value then
     for _, e in pairs({'night-vision-equipment', 'energy-shield-equipment', 'battery-equipment', 'solar-panel-equipment', 'generator-equipment','active-defense-equipment', 'movement-bonus-equipment', 'roboport-equipment', 'belt-immunity-equipment', 'inventory-bonus-equipment'}) do
         if data.raw[e] then
