@@ -3,9 +3,7 @@ local mbm = require('mbm-c')
 local item_sounds = require('__base__/prototypes/item_sounds')
 local resource_autoplace = require('resource-autoplace')
 
-if settings.startup['PHI-GM'].value ~= 'VP' then
-    return
-end
+if settings.startup['PHI-GM'].value ~= 'VP' then return end
 
 for c, _ in pairs(defines.prototypes.entity) do
     if data.raw[c] then
