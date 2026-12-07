@@ -29,6 +29,7 @@ end
 
 -- GM-VP C 1 BASE UTILITY_CONSTANTS
 data.raw['utility-constants'].default.default_pipeline_extent = math.max(
+    ---@diagnostic disable-next-line: param-type-mismatch
     settings.startup['PHI-MI-PIPE-EXTENT'].value,
     960
 )
@@ -89,7 +90,7 @@ data:extend({
             {type = 'item', name = 'radar', amount = 5}
         },
         results = {
-            {type = 'item', name = 'satellite', amount = 1
+            {type = 'item', name = 'satellite', amount = 1}
         },
         requester_paste_multiplier = 1
     }
