@@ -115,8 +115,8 @@ function main_entity(source, tier)
         (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) ..
         (string.match(item.production, '%a+') or '')
 
-        if item['picture'] and item['picture'].layers then
-            for _, l in pairs(item['picture'].layers) do
+        if item.picture and item.picture.layers then
+            for _, l in pairs(item.picture.layers) do
                 if not l.draw_as_shadow then
                     l.tint = mod_tint[tier]
                 end
