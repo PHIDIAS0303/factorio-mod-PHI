@@ -1,8 +1,6 @@
 local items = require('gm-c')
 
-if settings.startup['PHI-GM'].value == '' then
-    return
-end
+if settings.startup['PHI-GM'].value == '' then return end
 
 -- GM C 2 SPACE_AGE ENTITY
 if data.raw['cargo-bay'] then
