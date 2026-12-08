@@ -6,6 +6,7 @@ local ceil = math.ceil
 local huge = math.huge
 local sqrt = math.sqrt
 
+--- @param player LuaPlayer
 function main.create(player)
     local frame = player.gui.relative.add(
         {
@@ -30,10 +31,13 @@ function main.create(player)
     )
 end
 
+--- @param player LuaPlayer
+--- @param entity LuaEntity
 function main.update(player, entity)
     if not entity.valid or not entity.type then return end
 
-    if entity.type == 'inserter' or (entity.type == 'entity-ghost' and entity.ghost_type == 'inserter') then
+    if entity.type == 'inserter'
+    or (entity.type == 'entity-ghost' and entity.ghost_type == 'inserter') then
         player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format(
             '%.2f',
             main.calc(entity)
@@ -41,6 +45,7 @@ function main.update(player, entity)
     end
 end
 
+--- @param entity LuaEntity
 function main.calc(entity)
     local prototype = entity.type == 'entity-ghost'
     and entity.ghost_prototype

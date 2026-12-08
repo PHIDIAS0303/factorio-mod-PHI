@@ -1,11 +1,7 @@
 local main = {}
 
-function main.build(event)
-
-    local entity = event.entity
-
-    if not entity or not entity.valid then return end
-
+--- @param entity LuaEntity
+function main.build(entity)
     if entity.type == 'infinity-container' and entity.name == 'trash-chest' then
         entity.remove_unfiltered_items = true
 

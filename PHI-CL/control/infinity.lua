@@ -32,11 +32,8 @@ do
     end
 end
 
-function main.build(event)
-    local entity = event.entity
-
-    if not entity or not entity.valid then return end
-
+--- @param entity LuaEntity
+function main.build(entity)
     local quality = entity.quality
 
     if entity.type == 'infinity-container' and entity.name == 'super-infinity-chest' then

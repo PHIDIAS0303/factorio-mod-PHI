@@ -1,10 +1,7 @@
 local main = {}
 
-function main.build(event)
-    if not event.entity then return end
-    if not event.entity.valid then return end
-
-    local entity = event.entity
+--- @param entity LuaEntity
+function main.build(entity)
     local prototype = entity.prototype
 
     if entity.type ~= 'logistic-container' or not prototype or not prototype.logistic_mode or prototype.logistic_mode ~= 'storage' then return end

@@ -1,11 +1,7 @@
 local main = {}
 
-function main.build(event)
-
-    local entity = event.entity
-
-    if not entity or not entity.valid then return end
-
+--- @param entity LuaEntity
+function main.build(entity)
     local surface = entity.surface
 
     if entity.type == 'proxy-container' and entity.name == 'proxy-cargo-landing-chest' then
