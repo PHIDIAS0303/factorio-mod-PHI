@@ -246,18 +246,13 @@ if data.raw['plant'] then
 end
 
 -- GM-VP C 2 SPACE_AGE ITEM
-if data.raw.item['artificial-yumako-soil'] and data.raw.item['artificial-yumako-soil'].place_as_tile then
-    data.raw.item['artificial-yumako-soil'].place_as_tile.condition = {
-        ['layers'] = {['water_tile'] = true}
-    }
-    data.raw.item['artificial-yumako-soil'].place_as_tile.tile_condition = nil
-end
-
-if data.raw.item['artificial-jellynut-soil'] and data.raw.item['artificial-jellynut-soil'].place_as_tile then
-    data.raw.item['artificial-jellynut-soil'].place_as_tile.condition = {
-        ['layers'] = {['water_tile'] = true}
-    }
-    data.raw.item['artificial-jellynut-soil'].place_as_tile.tile_condition = nil
+for _, v in pairs({'artificial-yumako-soil', 'artificial-jellynut-soil'}) do
+    if data.raw.item[v] and data.raw.item[v].place_as_tile then
+        data.raw.item[v].place_as_tile.condition = {
+            ['layers'] = {['water_tile'] = true}
+        }
+        data.raw.item[v].place_as_tile.tile_condition = nil
+    end
 end
 
 -- GM-VP C 3 SPACE_AGE ENTITY
