@@ -111,8 +111,14 @@ if items['technology_productivity'] then
         local base_effect = {}
 
         for _, v2 in pairs(v.ingredients) do
-            table.insert(base_ingredient, {v2, 1})
-            table.insert(base_prerequisites, v2)
+            table.insert(
+                base_ingredient,
+                {v2, 1}
+            )
+            table.insert(
+                base_prerequisites,
+                v2
+            )
         end
 
         for _, v2 in pairs(v.effects) do
@@ -157,14 +163,6 @@ if items['technology_productivity'] then
 end
 
 data.raw.technology['automation-productivity'].icons[1].icon = '__base__/graphics/technology/automation-2.png'
-
--- GM-VP A 1 SPACE_AGE RESEARCH_EFFECT
-if data.raw.technology['automation'] and data.raw.technology['automation'].effects then
-    table.insert(
-        data.raw.technology['automation'].effects,
-        {type = 'create-ghost-on-entity-death', modifier = true}
-    )
-end
 
 -- GM-VP C 2 BASE ENTITY
 if data.raw['unit-spawner'] then
@@ -527,7 +525,7 @@ if items['technology'] then
     end
 end
 
--- GM-VP C 27 BASE RESEARCH
+-- GM-VP C 28 BASE RESEARCH
 -- GM-VP C 39 SPACE_AGE RESEARCH
 if items['technology_reform'] then
     for t, l in pairs(items['technology_reform']) do

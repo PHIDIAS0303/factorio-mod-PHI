@@ -1593,6 +1593,13 @@ local items = {
                 {type = 'unlock-recipe', recipe = 'cargo-bay'}
             }
         },
+        ['automation'] = {
+            effects = {
+                {type = 'unlock-recipe', recipe = 'assembling-machine-1'},
+                {type = 'unlock-recipe', recipe = 'long-handed-inserter'},
+                {type = 'create-ghost-on-entity-death', modifier = true}
+            }
+        },
         -- SPACE_AGE 0
         ['processing-unit-productivity'] = {
             prerequisites = {
