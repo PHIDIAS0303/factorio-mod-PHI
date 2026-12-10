@@ -14,8 +14,10 @@ local function spoil_freeze_handle(i)
     item.icons = {
         {
             icon = item.icon,
-            icon_size = 64,
-            icon_mipmaps = 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         },
         {
             icon = data.raw['item']['ice'].icon,
@@ -28,34 +30,34 @@ local function spoil_freeze_handle(i)
     item.icon_size = nil
     item.icon_mipmaps = nil
     item.spoil_ticks = i.spoil_ticks
-        and math.floor(i.spoil_ticks * settings.startup['PHI-SA-SPOIL-FREEZE'].value / 10)
-        or nil
+    and math.floor(i.spoil_ticks * settings.startup['PHI-SA-SPOIL-FREEZE'].value / 10)
+    or nil
     item.spoil_result = i.spoil_ticks
-        and i.name
-        or nil
+    and i.name
+    or nil
     item.spoil_to_trigger_result = nil
     item.localised_name = {'item-name.' .. i.name}
 
     data:extend({item})
     data:extend({{
-        type = 'recipe',
-        name = item.name,
-        energy_required = 2,
-        enabled = false,
-        categories = {
-            'cryogenics'
-        },
-        ingredients = {
-            {type = 'item', name = i.name, amount = 1},
-            {type = 'fluid', name = 'fluoroketone-cold', amount = 2, ignored_by_stats = 2}
-        },
-        results = {
-            {type = 'item', name = item.name, amount = 1},
-            {type = 'fluid', name = 'fluoroketone-hot', amount = 2, ignored_by_stats=2, ignored_by_productivity = 2}
-        },
-        allow_productivity = false,
-        main_product = item.name,
-        localised_name = {'item-name.' .. i.name}
+            type = 'recipe',
+            name = item.name,
+            energy_required = 2,
+            enabled = false,
+            categories = {
+                'cryogenics'
+            },
+            ingredients = {
+                {type = 'item', name = i.name, amount = 1},
+                {type = 'fluid', name = 'fluoroketone-cold', amount = 2, ignored_by_stats = 2}
+            },
+            results = {
+                {type = 'item', name = item.name, amount = 1},
+                {type = 'fluid', name = 'fluoroketone-hot', amount = 2, ignored_by_stats=2, ignored_by_productivity = 2}
+            },
+            allow_productivity = false,
+            main_product = item.name,
+            localised_name = {'item-name.' .. i.name}
     }})
     data:extend({{
         type = 'recipe',
@@ -100,22 +102,30 @@ do
     and settings.startup['PHI-SA-SPOIL-FREEZE'].value > 0
 
     for _, v in pairs({'nutrients', 'captive-biter-spawner', 'biter-egg', 'pentapod-egg', 'agricultural-science-pack'}) do
-        if spoil_set then
-            spoil_handle(data.raw['item'][v])
-        end
+        local item = data.raw['item'][v]
 
-        if spoil_freeze_set then
-            spoil_freeze_handle(data.raw['item'][v])
+        if item then
+            if spoil_set then
+                spoil_handle(item)
+            end
+
+            if spoil_freeze_set then
+                spoil_freeze_handle(item)
+            end
         end
     end
 
     for _, v in pairs({'raw-fish', 'yumako-mash', 'yumako', 'jelly', 'jellynut', 'bioflux'}) do
-        if spoil_set then
-            spoil_handle(data.raw['capsule'][v])
-        end
+        local item = data.raw['capsule'][v]
 
-        if spoil_freeze_set then
-            spoil_freeze_handle(data.raw['capsule'][v])
+        if item then
+            if spoil_set then
+                spoil_handle(item)
+            end
+
+            if spoil_freeze_set then
+                spoil_freeze_handle(item)
+            end
         end
     end
 end
@@ -166,7 +176,11 @@ data.raw['utility-constants'].default.rocket_lift_weight = settings.startup['PHI
 if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
     -- SA C 3 QUALITY QUALITY
     -- SA H 2 QUALITY QUALITY
-    if data.raw.quality['normal'] and data.raw.quality['uncommon'] and data.raw.quality['rare'] and data.raw.quality['epic'] and data.raw.quality['legendary'] then
+    if data.raw.quality['normal']
+    and data.raw.quality['uncommon']
+    and data.raw.quality['rare']
+    and data.raw.quality['epic']
+    and data.raw.quality['legendary'] then
         data.raw.quality['normal'].next = 'rare'
         data.raw.quality['rare'].next = 'legendary'
 
