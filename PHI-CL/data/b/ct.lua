@@ -16,10 +16,11 @@ for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) d
     if data.raw['item'][v] then
         data.raw['item'][v].hidden = false
         data.raw['item'][v].hidden_in_factoriopedia = false
+        local name = data.raw['item'][v].name
 
         data:extend({{
             type = 'recipe',
-            name = data.raw['item'][v].name,
+            name = name,
             energy_required = 2,
             enabled = true,
             categories = {
@@ -29,9 +30,9 @@ for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) d
             hidden_in_factoriopedia = true,
             ingredients = {},
             results = {
-                {type = 'item', name = data.raw['item'][v].name, amount = 1}
+                {type = 'item', name = name, amount = 1}
             },
-            main_product = data.raw['item'][v].name
+            main_product = name
         }})
     end
 end
@@ -80,8 +81,10 @@ if data.raw['radar'] and data.raw['radar']['radar'] then
         {
             icon = item.icon or '__base__/graphics/icons/radar.png',
             tint = mod_tint[8],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil
@@ -200,8 +203,10 @@ if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-c
         {
             icon = item.icon or '__base__/graphics/icons/infinity-chest.png',
             tint = mod_tint[8],
-            icon_size = item.icon_size or 64,
-            icon_mipmaps = item.icon_mipmaps or 4
+            icon_size = item.icon_size
+            or 64,
+            icon_mipmaps = item.icon_mipmaps
+            or 4
         }
     }
     item.icon = nil
@@ -326,15 +331,17 @@ end
 
 -- CT A 1 BASE SHORTCUT
 if data.raw['blueprint-book'] and data.raw['blueprint-book']['blueprint-book'] then
+    local book = data.raw['blueprint-book']['blueprint-book']
+
     data:extend({{
         type = 'shortcut',
         name = 'phi-cl-toggle-editor',
         action = 'lua',
         toggleable = true,
-        icon = data.raw['blueprint-book']['blueprint-book'].icon,
-        icon_size = data.raw['blueprint-book']['blueprint-book'].icon_size,
-        small_icon = data.raw['blueprint-book']['blueprint-book'].icon,
-        small_icon_size = data.raw['blueprint-book']['blueprint-book'].icon_size,
+        icon = book.icon,
+        icon_size = book.icon_size,
+        small_icon = book.icon,
+        small_icon_size = book.icon_size,
         localised_name = {'gui-permissions-names.ToggleMapEditor'}
     }})
 end
