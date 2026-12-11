@@ -45,7 +45,7 @@ if data.raw['cargo-bay'] then
     end
 
     if unloading_bay then
-        unloading_bay.inventory_size_bonus = 0
+        unloading_bay.inventory_size_bonus = 5
         unloading_bay.use_unloading_distance_limit = false
     end
 end

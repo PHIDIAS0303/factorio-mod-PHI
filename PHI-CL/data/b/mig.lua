@@ -13,27 +13,30 @@ if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].
 and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
 
 local function merge_allowed_list(field, values)
-    if not field or not values then return end
+    if not values then return field end
+
+    if not field then
+        field = {}
+    end
 
     local merged = {}
 
-    for k, v in pairs(field) do
-        local name = v == true
-        and k
-        or v
+    if type(field) ~= 'table' then
+        field = {field}
+    end
 
-        if name then
-            merged[name] = true
+    for _, v in pairs(field) do
+        merged[v] = true
+    end
+
+    for _, v in pairs(values) do
+        if not merged[v] then
+            merged[v] = true
+            table.insert(field, v)
         end
     end
 
-    for _, value in ipairs(values) do
-        if not merged[value] then
-            merged[value] = true
-        end
-    end
-
-    field = merged
+    return field
 end
 
 -- MIG C 1 BASE ARMOR_EQUIPMENT
@@ -1189,14 +1192,14 @@ if data.raw['agricultural-tower'] then
             or 0
         )
 
-        merge_allowed_list(entity['allowed_effects'], {
+        entity.allowed_effects = merge_allowed_list(entity.allowed_effects, {
             'speed',
             'productivity',
             'consumption',
             'pollution'
         })
 
-        merge_allowed_list(entity['allowed_module_categories'], {
+        entity.allowed_module_categories = merge_allowed_list(entity.allowed_module_categories, {
             'speed',
             'productivity',
             'efficiency'

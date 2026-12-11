@@ -24,15 +24,31 @@ function main_entity(source, tier)
     and (source.name .. '-' .. (tier + 1))
     or nil
 
-    for _, v in pairs({'energy_usage', 'heating_energy', 'energy_per_shot'}) do
+    for _, v in pairs({'energy_usage', 'heating_energy', 'energy_per_shot', 'crane_energy_usage'}) do
         local value = entity[v]
 
         if value then
-            entity[v] = (
-                tonumber(string.match(value, '[%d%.]+')) *
+            value = tostring(
+                tonumber(
+                    string.match(
+                        value,
+                        '[%d%.]+'
+                    )
+                ) *
                 multiplier
             ) ..
             (string.match(value, '%a+') or '')
+        end
+    end
+
+    for _, v in pairs({'crafting_speed', 'researching_speed', 'mining_speed'}) do
+        local value = entity[v]
+
+        if value then
+            value = tonumber(
+                string.match(value, '[%d%.]+')
+            ) *
+            multiplier
         end
     end
 
@@ -43,9 +59,15 @@ function main_entity(source, tier)
             local value = energy_source[v]
 
             if value then
-                energy_source[v] = tonumber(
-                    string.match(value, '[%d%.]+')) *
-                    multiplier ..
+                energy_source[v] = tostring(
+                    tonumber(
+                        string.match(
+                            value,
+                            '[%d%.]+'
+                        )
+                    ) *
+                    multiplier
+                ) ..
                 string.match(value, '%a+')
             end
         end
@@ -76,313 +98,212 @@ function main_entity(source, tier)
         end
     end
 
-    if entity.call_for_help_radius then
-        entity.call_for_help_radius = entity.call_for_help_radius + (2 * level)
+    for _, v in pairs({'call_for_help_radius', 'max_distance_of_sector_revealed', 'max_distance_of_nearby_sector_revealed', 'prepare_range'}) do
+        local value = entity[v]
+
+        if value then
+            value = value + (2 * level)
+        end
     end
 
-    if source.type == 'assembling-machine' then
-        if entity['crafting_speed'] then
-            entity['crafting_speed'] = tonumber(
-                string.match(entity['crafting_speed'], '[%d%.]+')
-            ) *
-            (2 ^ (tier - source.min + 1))
-        end
+    for _, v in pairs({'min_performance', 'max_performance'}) do
+        local value = entity[v]
 
-        if source.name == 'assembling-machine' or source.name == 'biochamber' or source.name == 'foundry' or source.name == 'cryogenic-plant' then
-            if entity['graphics_set'] and entity['graphics_set']['animation'] and entity['graphics_set']['animation'].layers then
-                for _, l in pairs(entity['graphics_set']['animation'].layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
+        if value and value.fluid_usage then
+            value.fluid_usage = value.fluid_usage * multiplier
+        end
+    end
+
+    local radius = entity['radius']
+
+    if radius then
+        radius = radius + level
+    end
+
+    local attack_parameters = entity.attack_parameters
+
+    if attack_parameters then
+        local damage_modifier = attack_parameters.damage_modifier
+
+        damage_modifier = damage_modifier
+        and (damage_modifier * 2)
+        or multiplier
+
+        if source.type == 'electric-turret' then
+            local ammo_type = attack_parameters.ammo_type
+
+            if ammo_type then
+                if ammo_type.action and ammo_type.action.action_delivery then
+                    local max_length = ammo_type.action.action_delivery.max_length
+
+                    if max_length then
+                        max_length = max_length + (2 * level)
                     end
                 end
-            end
 
-        elseif source.name == 'oil-refinery' or source.name == 'chemical-plant' or source.name == 'crusher' then
-            if entity['graphics_set'] and entity['graphics_set']['animation'] then
-                for _, d in pairs({'north', 'east', 'south', 'west'}) do
-                    if entity['graphics_set']['animation'][d] and entity['graphics_set']['animation'][d].layers then
-                        for _, l in pairs(entity['graphics_set']['animation'][d].layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
-                        end
-                    end
-                end
-            end
+                local energy_consumption = ammo_type.energy_consumption
 
-        elseif source.name == 'centrifuge' or source.name == 'electromagnetic-plant' then
-            if entity['graphics_set'] and entity['graphics_set']['idle_animation'] and entity['graphics_set']['idle_animation'].layers then
-                for _, l in pairs(entity['graphics_set']['idle_animation'].layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-
-            if source.name == 'electromagnetic-plant' then
-                if entity['graphics_set'] and entity['graphics_set']['working_visualisations'] then
-                    for _, d in pairs(entity['graphics_set']['working_visualisations']) do
-                        if d.animation and d.animation.layers then
-                            for _, l in pairs(d.animation.layers) do
-                                if not l.draw_as_shadow then
-                                    l.tint = mod_tint[tier]
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-    elseif source.type == 'furnace' then
-        if entity['crafting_speed'] then
-            entity['crafting_speed'] = tonumber(
-                string.match(entity['crafting_speed'], '[%d%.]+')
-            ) *
-            (2 ^ (tier - source.min + 1))
-        end
-
-        if source.name == 'electric-furnace' then
-            if entity['graphics_set'] and entity['graphics_set']['animation'] and entity['graphics_set']['animation'].layers then
-                for _, l in pairs(entity['graphics_set']['animation'].layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-
-        elseif source.name == 'recycler' then
-            if entity['graphics_set'] and entity['graphics_set']['animation'] then
-                for _, d in pairs({'north', 'east', 'south', 'west'}) do
-                    if entity['graphics_set']['animation'][d] and entity['graphics_set']['animation'][d].layers then
-                        for _, l in pairs(entity['graphics_set']['animation'][d].layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-    elseif source.type == 'lab' then
-        if entity['researching_speed'] then
-            entity['researching_speed'] = tonumber(
-                string.match(entity['researching_speed'], '[%d%.]+')
-            ) *
-            (2 ^ (tier - source.min + 1))
-        end
-
-        for _, c in pairs({'on_animation', 'off_animation'}) do
-            if entity[c] and entity[c].layers then
-                for _, l in pairs(entity[c].layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-        end
-
-    elseif source.type == 'mining-drill' then
-        if entity['mining_speed'] then
-            entity['mining_speed'] = tonumber(
-                string.match(entity['mining_speed'], '[%d%.]+')
-            ) *
-            (2 ^ (tier - source.min + 1))
-        end
-
-        if source.name == 'mining-drill' or source.name == 'big-mining-drill' then
-            for _, e in pairs({'graphics_set', 'wet_mining_graphics_set'}) do
-                if entity[e] and entity[e]['animation'] then
-                    for _, d in pairs(entity[e]['animation']) do
-                        if d.layers then
-                            for _, l in pairs(d.layers) do
-                                if not l.draw_as_shadow then
-                                    l.apply_runtime_tint = true
-                                    l.tint = mod_tint[tier]
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-
-        elseif source.name == 'pumpjack' then
-            if entity['graphics_set'] and entity['graphics_set']['animation'] then
-                for _, d in pairs({'north', 'east', 'south', 'west'}) do
-                    if entity['graphics_set']['animation'][d] and entity['graphics_set']['animation'][d].layers then
-                        for _, l in pairs(entity['graphics_set']['animation'][d].layers) do
-                            if not l.draw_as_shadow then
-                                l.apply_runtime_tint = true
-                                l.tint = mod_tint[tier]
-                            end
-                        end
-                    end
-                end
-            end
-
-            if entity['base_picture'] and entity['base_picture']['sheets'] then
-                for _, l in pairs(entity['base_picture']['sheets']) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-        end
-
-    elseif source.type == 'radar' then
-        if entity.max_distance_of_sector_revealed then
-            entity.max_distance_of_sector_revealed = entity.max_distance_of_sector_revealed +
-            (2 * (tier - source.min + 1))
-        end
-
-        if entity.max_distance_of_nearby_sector_revealed then
-            entity.max_distance_of_nearby_sector_revealed = entity.max_distance_of_nearby_sector_revealed +
-            (2 * (tier - source.min + 1))
-        end
-
-        if entity['pictures'] and entity['pictures'].layers then
-            for _, l in pairs(entity['pictures'].layers) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
-                end
-            end
-        end
-
-        if entity['integration_patch'] then
-            entity['integration_patch'].tint = mod_tint[tier]
-        end
-
-    elseif source.type == 'thruster' then
-        for _, v in pairs({'min_performance', 'max_performance'}) do
-            if entity[v] and entity[v].fluid_usage then
-                entity[v].fluid_usage = entity[v].fluid_usage *
-                    (2 ^ (tier - source.min + 1))
-            end
-        end
-
-        if entity['graphics_set'] then
-            if entity['graphics_set']['animation'] then
-                entity['graphics_set']['animation'].tint = mod_tint[tier]
-            end
-
-            if entity['graphics_set']['integration_patch'] then
-                entity['graphics_set']['integration_patch'].tint = mod_tint[tier]
-            end
-        end
-
-    elseif source.type == 'agricultural-tower' then
-        if entity['crane_energy_usage'] then
-            entity['crane_energy_usage'] = (
-                tonumber(string.match(entity['crane_energy_usage'], '[%d%.]+')) *
-                (2 ^ (tier - source.min + 1))
-            ) ..
-            (string.match(entity['crane_energy_usage'], '%a+') or '')
-        end
-
-        if entity['radius'] then
-            entity['radius'] = entity['radius'] +
-            (1 * (tier - source.min + 1))
-        end
-
-        if entity['graphics_set'] and entity['graphics_set']['animation'] and entity['graphics_set']['animation'].layers then
-            for _, l in pairs(entity['graphics_set']['animation'].layers) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
-                end
-            end
-        end
-
-    elseif source.type == 'electric-turret' then
-        if (source.name == 'laser-turret') then
-            if entity['graphics_set'] and entity['graphics_set']['base_visualisation'] and entity['graphics_set']['base_visualisation']['animation'] and entity['graphics_set']['base_visualisation']['animation'].layers then
-                for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'].layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-
-        elseif (source.name == 'tesla-turret') then
-            if entity['graphics_set'] and entity['graphics_set']['base_visualisation'] then
-                for _, v in pairs(entity['graphics_set']['base_visualisation']) do
-                    if v.animation and v.animation.layers then
-                        for _, l in pairs(v.animation.layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-        entity.glow_light_intensity = 1
-
-        if entity.attack_parameters then
-            entity.attack_parameters.damage_modifier = (entity.attack_parameters.damage_modifier and (entity.attack_parameters.damage_modifier * 2)) or (2 ^ (tier - source.min + 1))
-
-            if entity.attack_parameters.ammo_type then
-                if entity.attack_parameters.ammo_type.action and entity.attack_parameters.ammo_type.action.action_delivery and entity.attack_parameters.ammo_type.action.action_delivery.max_length then
-                    entity.attack_parameters.ammo_type.action.action_delivery.max_length = entity.attack_parameters.ammo_type.action.action_delivery.max_length + (2 * (tier - source.min + 1))
-                end
-
-                if entity.attack_parameters.ammo_type.energy_consumption then
-                    entity.attack_parameters.ammo_type.energy_consumption = tonumber(
-                        string.match(entity.attack_parameters.ammo_type.energy_consumption, '[%d%.]+')) *
-                        (2 ^ (tier - source.min + 1)
+                if energy_consumption then
+                    energy_consumption = tostring(
+                        tonumber(
+                            string.match(energy_consumption, '[%d%.]+')
+                        ) *
+                        multiplier
                     ) ..
-                    string.match(entity.attack_parameters.ammo_type.energy_consumption, '%a+')
+                    string.match(energy_consumption, '%a+')
                 end
             end
         end
+    end
 
-    elseif source.type == 'ammo-turret' then
-        if entity.attack_parameters then
-            entity.attack_parameters.damage_modifier = entity.attack_parameters.damage_modifier
-            and (entity.attack_parameters.damage_modifier * 2)
-            or (2 ^ (tier - source.min + 1))
-        end
+    local graphics_set = entity['graphics_set']
 
-        if (source.name == 'gun-turret' or source.name == 'rocket-turret') then
-            if entity['graphics_set'] and entity['graphics_set']['base_visualisation'] and entity['graphics_set']['base_visualisation']['animation'] and entity['graphics_set']['base_visualisation']['animation'].layers then
-                for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'].layers) do
+    if graphics_set then
+        local animation = graphics_set['animation']
+
+        if animation then
+            if animation.layers then
+                for _, l in pairs(animation.layers) do
                     if not l.draw_as_shadow then
                         l.tint = mod_tint[tier]
                     end
                 end
             end
 
-        elseif (source.name == 'railgun-turret') then
-            if entity['graphics_set'] and entity['graphics_set']['base_visualisation'] and entity['graphics_set']['base_visualisation']['animation'] then
-                for _, d in pairs({'north', 'north_east', 'east', 'south_east', 'south', 'south_west', 'west', 'north_west'}) do
-                    if entity['graphics_set']['base_visualisation']['animation'][d] then
-                        for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'][d].layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-    elseif source.type == 'fluid-turret' then
-        if entity.attack_parameters then
-            entity.attack_parameters.damage_modifier = entity.attack_parameters.damage_modifier
-            and (entity.attack_parameters.damage_modifier * 2)
-            or (2 ^ (tier - source.min + 1))
-        end
-
-        entity.prepare_range = entity.prepare_range + (2 * (tier - source.min + 1))
-
-        if entity['graphics_set'] and entity['graphics_set']['base_visualisation'] and entity['graphics_set']['base_visualisation']['animation'] then
-            for _, d in pairs({'north', 'north_east', 'east', 'south_east', 'south', 'south_west', 'west', 'north_west'}) do
-                if entity['graphics_set']['base_visualisation']['animation'][d] then
-                    for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'][d].layers) do
+            for _, d in pairs({'north', 'east', 'south', 'west'}) do
+                if animation[d] and animation[d].layers then
+                    for _, l in pairs(animation[d].layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
+                    end
+                end
+            end
+
+            if source.type == 'thruster' then
+                animation.tint = mod_tint[tier]
+            end
+        end
+
+        local idle_animation = graphics_set['idle_animation']
+
+        if idle_animation and idle_animation.layers then
+            for _, l in pairs(idle_animation.layers) do
+                if not l.draw_as_shadow then
+                    l.tint = mod_tint[tier]
+                end
+            end
+        end
+
+        local working_visualisations = graphics_set['working_visualisations']
+
+        if working_visualisations then
+            for _, d in pairs(working_visualisations) do
+                if d.animation and d.animation.layers then
+                    for _, l in pairs(d.animation.layers) do
+                        if not l.draw_as_shadow then
+                            l.tint = mod_tint[tier]
+                        end
+                    end
+                end
+            end
+        end
+
+        local base_visualisation = graphics_set['base_visualisation']
+
+        if base_visualisation then
+            local base_visualisation_animation = graphics_set['animation']
+
+            if base_visualisation_animation then
+                if base_visualisation_animation.layers then
+                    for _, l in pairs(base_visualisation_animation.layers) do
+                        if not l.draw_as_shadow then
+                            l.tint = mod_tint[tier]
+                        end
+                    end
+                end
+
+                for _, d in pairs({'north', 'north_east', 'east', 'south_east', 'south', 'south_west', 'west', 'north_west'}) do
+                    if base_visualisation_animation[d] then
+                        for _, l in pairs(base_visualisation_animation[d].layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
+                        end
+                    end
+                end
+            end
+
+            for _, v in pairs(entity['graphics_set']['base_visualisation']) do
+                if v.animation then
+                    local animation_layers = v.animation.layers
+
+                    if animation_layers then
+                        for _, l in pairs(animation_layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        local integration_patch = graphics_set['integration_patch']
+
+        if integration_patch then
+            integration_patch.tint = mod_tint[tier]
+        end
+    end
+
+    local wet_mining_graphics_set = entity['wet_mining_graphics_set']
+
+    if wet_mining_graphics_set then
+        local animation = wet_mining_graphics_set['animation']
+
+        if animation then
+            local layers = animation['layers']
+
+            if layers then
+                for _, l in pairs(layers) do
+                    if not l.draw_as_shadow then
+                        l.tint = mod_tint[tier]
+                    end
+                end
+            end
+        end
+    end
+
+    local base_picture = entity['base_picture']
+
+    if base_picture then
+        local sheets = base_picture['sheets']
+
+        if sheets then
+            for _, l in pairs(sheets) do
+                if not l.draw_as_shadow then
+                    l.tint = mod_tint[tier]
+                end
+            end
+        end
+    end
+
+    local integration_patch = entity['integration_patch']
+
+    if integration_patch then
+        integration_patch.tint = mod_tint[tier]
+    end
+
+    for _, c in pairs({'pictures', 'on_animation', 'off_animation'}) do
+        local animation = entity[c]
+
+        if animation then
+            local layers = animation['layers']
+
+            if layers then
+                for _, l in pairs(layers) do
+                    if not l.draw_as_shadow then
+                        l.tint = mod_tint[tier]
                     end
                 end
             end
