@@ -362,17 +362,8 @@ data:extend({
     'deepwater',
     'deepwater-green',
     'dirt-1',
-    'dirt-2',
-    'dirt-3',
-    'dirt-4',
-    'dirt-5',
-    'dirt-6',
-    'dirt-7',
     'dry-dirt',
-    'grass-1',
-    'grass-2',
-    'grass-3',
-    'grass-4'
+    'grass-1'
   },
   localised_name = {
     'phi-cl.setting-class-color',
