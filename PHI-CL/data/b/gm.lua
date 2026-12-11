@@ -93,7 +93,7 @@ data:extend({{
     },
     icons = {
         {
-            icon = '__base__/graphics/technology/cargo-unloading-bay.png',
+            icon = '__space-age__/graphics/technology/cargo-unloading-bay.png',
             icon_size = 256
         },
         {
