@@ -693,7 +693,7 @@ if items['item'] then
 end
 
 -- GM-VP C 17 BASE RECIPE
--- GM-VP C 63 SPACE_AGE RECIPE
+-- GM-VP C 64 SPACE_AGE RECIPE
 if items['recipe_reform'] then
     for r, t in pairs(items['recipe_reform']) do
         local recipe = data.raw.recipe[r]

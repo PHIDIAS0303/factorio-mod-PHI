@@ -325,7 +325,7 @@ data:extend({
   },
   localised_description = {
     '',
-    {'phi-cl.setting-change-color', '[GM] [72] A20 C45 H7\n[SAP] [34] A4 C30\n[VP] [565] A15 C184 H366'}
+    {'phi-cl.setting-change-color', '[GM] [72] A20 C45 H7\n[SAP] [34] A4 C30\n[VP] [566] A15 C185 H366'}
   },
   order = 'D00'
 },
