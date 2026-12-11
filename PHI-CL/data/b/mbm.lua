@@ -162,8 +162,10 @@ function main_entity(source, tier)
         local animation = graphics_set['animation']
 
         if animation then
-            if animation.layers then
-                for _, l in pairs(animation.layers) do
+            local layers = animation.layers
+
+            if layers then
+                for _, l in pairs(layers) do
                     if not l.draw_as_shadow then
                         l.tint = mod_tint[tier]
                     end
@@ -171,10 +173,14 @@ function main_entity(source, tier)
             end
 
             for _, d in pairs({'north', 'east', 'south', 'west'}) do
-                if animation[d] and animation[d].layers then
-                    for _, l in pairs(animation[d].layers) do
-                        if not l.draw_as_shadow then
-                            l.tint = mod_tint[tier]
+                if animation[d] then
+                    local a_layers = animation[d].layers
+
+                    if a_layers then
+                        for _, l in pairs(a_layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
                         end
                     end
                 end
@@ -187,10 +193,14 @@ function main_entity(source, tier)
 
         local idle_animation = graphics_set['idle_animation']
 
-        if idle_animation and idle_animation.layers then
-            for _, l in pairs(idle_animation.layers) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
+        if idle_animation then
+            local layers = idle_animation.layers
+
+            if layers then
+                for _, l in pairs(layers) do
+                    if not l.draw_as_shadow then
+                        l.tint = mod_tint[tier]
+                    end
                 end
             end
         end
@@ -199,10 +209,14 @@ function main_entity(source, tier)
 
         if working_visualisations then
             for _, d in pairs(working_visualisations) do
-                if d.animation and d.animation.layers then
-                    for _, l in pairs(d.animation.layers) do
-                        if not l.draw_as_shadow then
-                            l.tint = mod_tint[tier]
+                if d.animation then
+                    local layers = d.animation.layers
+
+                    if layers then
+                        for _, l in pairs(layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
                         end
                     end
                 end
@@ -212,11 +226,13 @@ function main_entity(source, tier)
         local base_visualisation = graphics_set['base_visualisation']
 
         if base_visualisation then
-            local base_visualisation_animation = graphics_set['animation']
+            local base_visualisation_animation = base_visualisation['animation']
 
             if base_visualisation_animation then
-                if base_visualisation_animation.layers then
-                    for _, l in pairs(base_visualisation_animation.layers) do
+                local layers = base_visualisation_animation.layers
+
+                if layers then
+                    for _, l in pairs(layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
@@ -225,9 +241,13 @@ function main_entity(source, tier)
 
                 for _, d in pairs({'north', 'north_east', 'east', 'south_east', 'south', 'south_west', 'west', 'north_west'}) do
                     if base_visualisation_animation[d] then
-                        for _, l in pairs(base_visualisation_animation[d].layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
+                        local a_layers = base_visualisation_animation[d].layers
+
+                        if a_layers then
+                            for _, l in pairs(a_layers) do
+                                if not l.draw_as_shadow then
+                                    l.tint = mod_tint[tier]
+                                end
                             end
                         end
                     end
@@ -235,13 +255,17 @@ function main_entity(source, tier)
             end
 
             for _, v in pairs(entity['graphics_set']['base_visualisation']) do
-                if v.animation then
-                    local animation_layers = v.animation.layers
+                if type(v) == 'table' then
+                    local v_animation = v.animation
 
-                    if animation_layers then
-                        for _, l in pairs(animation_layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
+                    if v_animation then
+                        local animation_layers = v_animation.layers
+
+                        if animation_layers then
+                            for _, l in pairs(animation_layers) do
+                                if not l.draw_as_shadow then
+                                    l.tint = mod_tint[tier]
+                                end
                             end
                         end
                     end
