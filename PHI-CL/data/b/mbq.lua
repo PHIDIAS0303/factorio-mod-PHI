@@ -10,7 +10,10 @@ local mod_tint = {
 }
 
 if not settings.startup['PHI-MB'].value then return end
-if settings.startup['PHI-MB-EQUIPMENT'].value <= 1 then return end
+
+local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
+
+if equipment_tier <= 1 then return end
 
 -- MBQ A 1 BASE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
 -- MBQ A 1 SPACE_AGE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
@@ -407,7 +410,7 @@ for _, v in pairs(items) do
     v.min = v.min
     or 2
     v.max = v.max
-    or settings.startup['PHI-MB-EQUIPMENT'].value
+    or equipment_tier
     v.ref_name = v.ref_name
     or v.name .. '-equipment'
 
@@ -440,9 +443,7 @@ if settings.startup['PHI-MB-EQUIPMENT-SIZE'].value then
     end
 end
 
-if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
-
+if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equipment'] then
     for i = 4, equipment_tier + 2 do
         local name = 'battery-mk' .. i .. '-equipment'
         local equipment = data.raw['battery-equipment'][name]
@@ -467,9 +468,7 @@ if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equi
     end
 end
 
-if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['energy-shield-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
-
+if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['energy-shield-equipment'] then
     for i = 3, equipment_tier + 1 do
         local name = 'energy-shield-mk' .. i .. '-equipment'
         local equipment = data.raw['energy-shield-equipment'][name]
@@ -491,9 +490,7 @@ if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['
     end
 end
 
-if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
-
+if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] then
     for i = 3, equipment_tier + 1 do
         local name = 'personal-roboport-mk' .. i .. '-equipment'
         local equipment = data.raw['roboport-equipment'][name]
