@@ -1,4 +1,4 @@
-local items = require('gm-c')
+local config = require('gm-c')
 
 if settings.startup['PHI-GM'].value == '' then return end
 
@@ -56,8 +56,8 @@ end
 
 -- GM C 5 BASE RECIPE
 -- GM C 1 SPACE_AGE RECIPE
-if items['recipe_reform'] then
-    for r, t in pairs(items['recipe_reform']) do
+if config['recipe_reform'] then
+    for r, t in pairs(config['recipe_reform']) do
         local recipe = data.raw.recipe[r]
 
         if recipe then
@@ -88,8 +88,8 @@ end
 -- GM C 1 BASE RESEARCH
 -- GM C 1 ELEVATED_RAIL RESEARCH
 -- GM C 2 SPACE_AGE RESEARCH
-if items['technology_reform'] then
-    for t, l in pairs(items['technology_reform']) do
+if config['technology_reform'] then
+    for t, l in pairs(config['technology_reform']) do
         local technology = data.raw.technology[t]
 
         if technology then
@@ -113,8 +113,8 @@ if items['technology_reform'] then
 end
 
 -- GM H 7 SPACE_AGE RESEARCH
-if items['technology'] then
-    for t, _ in pairs(items['technology']) do
+if config['technology'] then
+    for t, _ in pairs(config['technology']) do
         local technology = data.raw.technology[t]
 
         if technology then

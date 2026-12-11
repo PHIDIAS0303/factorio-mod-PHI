@@ -1,4 +1,4 @@
-local items = require('mbm-c')
+local config = require('mbm-c')
 local mod_tint = {
     [2] = {r=140, g=142, b=200},
     [3] = {r=242, g=161, b=26},
@@ -583,7 +583,7 @@ end
 -- MBE A 24 BASE ENTITY,RECIPE,RESEARCH_EFFECT
 -- MBE A 24 SPACE_AGE ENTITY,RECIPE,RESEARCH_EFFECT
 -- MBE A 2 RECYCLER ENTITY,RECIPE,RESEARCH_EFFECT
-for _, v in pairs(items) do
+for _, v in pairs(config) do
     v.mod = v.mod
     or 'base'
     v.min = v.min

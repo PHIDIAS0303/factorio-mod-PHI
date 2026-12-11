@@ -1,4 +1,4 @@
-local items = require('mbq-c')
+local config = require('mbq-c')
 local mod_tint = {
     [2] = {r=140, g=142, b=200},
     [3] = {r=242, g=161, b=26},
@@ -17,144 +17,79 @@ if equipment_tier <= 1 then return end
 
 -- MBQ A 1 BASE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
 -- MBQ A 1 SPACE_AGE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
-if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
-    if mods['space-age'] then
-        local grid = table.deepcopy(data.raw['equipment-grid']['large-equipment-grid'])
-        grid.name = 'equipment-grid-10x12'
-        grid.width = 10
-        grid.height = 12
-        data:extend({grid})
+if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value and config.armor then
+    for k, v in pairs(config.armor) do
+        if v.enabled then
+            local v_tier = tonumber(string.match(k, '[%d%.]+'))
+            local v_grid = v.grid
+            local grid = table.deepcopy(data.raw['equipment-grid']['large-equipment-grid'])
+            grid.width = v_grid.width
+            grid.height = v_grid.height
+            grid.name = 'equipment-grid-' .. v_grid.width .. 'x' .. v_grid.height
+            data:extend({grid})
 
-        local armor = table.deepcopy(data.raw['armor']['power-armor-mk2'])
-        armor.name = 'power-armor-mk3'
-        armor.order = armor.order .. '-2'
-        armor.equipment_grid = grid.name
-        armor.inventory_size_bonus = armor.inventory_size_bonus + 10
-        armor.icons = {
-            {
-                icon = armor.icon,
-                tint = mod_tint[2],
-                icon_size = armor.icon_size
-            },
-            {
-                icon = '__base__/graphics/icons/signal/signal_3.png',
-                icon_size = 64,
-                floating = true,
-                scale = 0.25,
-                shift = {-12, 12}
+            local armor = table.deepcopy(data.raw['armor'][v.technology])
+            armor.name = k
+            armor.order = armor.order .. '-' .. v_tier
+            armor.equipment_grid = grid.name
+            armor.inventory_size_bonus = armor.inventory_size_bonus + 10
+            armor.icons = {
+                {
+                    icon = armor.icon,
+                    tint = mod_tint[v_tier],
+                    icon_size = armor.icon_size
+                },
+                {
+                    icon = '__base__/graphics/icons/signal/signal_' .. v_tier .. '.png',
+                    icon_size = 64,
+                    floating = true,
+                    scale = 0.25,
+                    shift = {-12, 12}
+                }
             }
-        }
-        armor.icon = nil
-        armor.icon_size = nil
-        armor.localised_name = {
-            'phi-cl.combine-gen',
-            {'item-name.power-armor-mk2'},
-            '3'
-        }
-
-        for _, v in pairs(armor.resistances) do
-            v.decrease = v.decrease + 10
-            v.percent = v.percent < 90
-            and v.percent + 10
-            or v.percent
-        end
-
-        data:extend({armor})
-        data:extend({{
-            type = 'recipe',
-            name = armor.name,
-            energy_required = 2,
-            enabled = false,
-            categories = {
-                'crafting'
-            },
-            ingredients = {
-                {type = 'item', name = 'power-armor-mk2', amount = 2}
-            },
-            results = {
-                {type = 'item', name = armor.name, amount = 1}
-            },
-            main_product = armor.name,
-            localised_name = {
+            armor.icon = nil
+            armor.icon_size = nil
+            armor.localised_name = {
                 'phi-cl.combine-gen',
-                {'item-name.power-armor-mk2'},
-                '3'
+                {'item-name.' .. v.technology},
+                v_tier
             }
-        }})
 
-        table.insert(
-            data.raw.technology['power-armor-mk2'].effects,
-            {type = 'unlock-recipe', recipe = armor.name}
-        )
+            for _, r in pairs(armor.resistances) do
+                r.decrease = r.decrease + 10
+                r.percent = r.percent < 90
+                and r.percent + 10
+                or r.percent
+            end
 
-    else
-        local grid = table.deepcopy(data.raw['equipment-grid']['large-equipment-grid'])
-        grid.name = 'equipment-grid-12x12'
-        grid.width = 12
-        grid.height = 12
-        data:extend({grid})
+            data:extend({armor})
+            data:extend({{
+                type = 'recipe',
+                name = armor.name,
+                energy_required = 2,
+                enabled = false,
+                categories = {
+                    'crafting'
+                },
+                ingredients = {
+                    {type = 'item', name = v.technology, amount = 2}
+                },
+                results = {
+                    {type = 'item', name = armor.name, amount = 1}
+                },
+                main_product = armor.name,
+                localised_name = {
+                    'phi-cl.combine-gen',
+                    {'item-name.' .. v.technology},
+                    v_tier
+                }
+            }})
 
-        local armor = table.deepcopy(data.raw['armor']['mech-armor'])
-        armor.name = 'mech-armor-mk2'
-        armor.order = armor.order .. '-2'
-        armor.equipment_grid = grid.name
-        armor.inventory_size_bonus = armor.inventory_size_bonus + 10
-        armor.icons = {
-            {
-                icon = armor.icon,
-                tint = mod_tint[2],
-                icon_size = armor.icon_size
-            },
-            {
-                icon = '__base__/graphics/icons/signal/signal_2.png',
-                icon_size = 64,
-                floating = true,
-                scale = 0.25,
-                shift = {-12, 12}
-            }
-        }
-        armor.icon = nil
-        armor.icon_size = nil
-        armor.localised_name = {
-            'phi-cl.combine-gen',
-            {'item-name.mech-armor'},
-            '2'
-        }
-
-        for _, v in pairs(armor.resistances) do
-            v.decrease = v.decrease + 10
-            v.percent = v.percent < 90
-            and v.percent + 10
-            or v.percent
+            table.insert(
+                data.raw.technology[v.technology].effects,
+                {type = 'unlock-recipe', recipe = armor.name}
+            )
         end
-
-        data:extend({armor})
-        data:extend({{
-            type = 'recipe',
-            name = armor.name,
-            energy_required = 2,
-            enabled = false,
-            categories = {
-                'crafting'
-            },
-            ingredients = {
-                {type = 'item', name = 'mech-armor', amount = 2}
-            },
-            results = {
-                {type = 'item', name = armor.name, amount = 1}
-            },
-            main_product = armor.name,
-            localised_name = {
-                'phi-cl.combine-gen',
-                {'item-name.mech-armor'},
-                '2'
-            }
-        }})
-
-        table.insert(
-            data.raw.technology['mech-armor'].effects,
-            {type = 'unlock-recipe', recipe = armor.name}
-        )
     end
 
     for _, an in ipairs(data.raw['character']['character']['animations']) do
@@ -404,7 +339,7 @@ end
 
 -- MBQ A 17 BASE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
 -- MBQ A 4 SPACE_AGE ARMOR_EQUIPMENT,RECIPE,RESEARCH_EFFECT
-for _, v in pairs(items) do
+for _, v in pairs(config.equipment) do
     v.mod = v.mod
     or 'base'
     v.min = v.min

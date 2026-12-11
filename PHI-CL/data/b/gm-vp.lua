@@ -1,4 +1,4 @@
-local items = require('gm-vp-c')
+local config = require('gm-vp-c')
 local mbm = require('mbm-c')
 local item_sounds = require('__base__/prototypes/item_sounds')
 local resource_autoplace = require('resource-autoplace')
@@ -124,8 +124,8 @@ data:extend({
 
 -- GM-VP A 9 BASE RESEARCH
 -- GM-VP A 3 SPACE_AGE RESEARCH
-if items['technology_productivity'] then
-    for k, v in pairs(items['technology_productivity']) do
+if config['technology_productivity'] then
+    for k, v in pairs(config['technology_productivity']) do
         local base_prerequisites = v.prerequisites
         local base_ingredient = {
             {'automation-science-pack', 1},
@@ -442,8 +442,8 @@ end
 -- GM-VP H 2 SPACE_AGE ITEM
 -- GM-VP H 17 SPACE_AGE MAP_GENERATION
 -- GM-VP H 3 SPACE_AGE TILE
-if items['hidden'] then
-    for k, v in pairs(items['hidden']) do
+if config['hidden'] then
+    for k, v in pairs(config['hidden']) do
         if data.raw[v] then
             local datum = data.raw[v][k]
 
@@ -462,8 +462,8 @@ local nauvis_control = nauvis_map_gen and nauvis_map_gen.autoplace_controls
 local nauvis_setting = nauvis_map_gen and nauvis_map_gen.autoplace_settings and nauvis_map_gen.autoplace_settings.entity and nauvis_map_gen.autoplace_settings.entity.settings
 
 -- GM-VP H 12 SPACE_AGE RESOURCE_GENERATION
-if items['hidden_resource'] and data.raw['resource'] then
-    for _, v in pairs(items['hidden_resource']) do
+if config['hidden_resource'] and data.raw['resource'] then
+    for _, v in pairs(config['hidden_resource']) do
         local resource = data.raw['resource'][v]
 
         if resource then
@@ -584,8 +584,8 @@ end
 
 -- GM-VP H 30 SPACE_AGE RESEARCH
 -- GM-VP H 5 QUALITY RESEARCH
-if items['technology'] then
-    for t, _ in pairs(items['technology']) do
+if config['technology'] then
+    for t, _ in pairs(config['technology']) do
         local technology = data.raw.technology[t]
 
         if technology then
@@ -606,8 +606,8 @@ end
 
 -- GM-VP C 28 BASE RESEARCH
 -- GM-VP C 39 SPACE_AGE RESEARCH
-if items['technology_reform'] then
-    for t, l in pairs(items['technology_reform']) do
+if config['technology_reform'] then
+    for t, l in pairs(config['technology_reform']) do
         local technology = data.raw.technology[t]
 
         if technology then
@@ -681,8 +681,8 @@ end
 
 -- GM-VP H 22 SPACE_AGE ITEM
 -- GM-VP H 1 QUALITY ITEM
-if items['item'] then
-    for i, _ in pairs(items['item']) do
+if config['item'] then
+    for i, _ in pairs(config['item']) do
         local item = data.raw.item[i]
 
         if item then
@@ -694,8 +694,8 @@ end
 
 -- GM-VP C 17 BASE RECIPE
 -- GM-VP C 64 SPACE_AGE RECIPE
-if items['recipe_reform'] then
-    for r, t in pairs(items['recipe_reform']) do
+if config['recipe_reform'] then
+    for r, t in pairs(config['recipe_reform']) do
         local recipe = data.raw.recipe[r]
 
         if recipe then
@@ -720,8 +720,8 @@ end
 
 -- GM-VP H 52 SPACE_AGE RECIPE
 -- GM-VP H 1 QUALITY RECIPE
-if items['recipe'] then
-    for r, _ in pairs(items['recipe']) do
+if config['recipe'] then
+    for r, _ in pairs(config['recipe']) do
         local recipe = data.raw.recipe[r]
 
         if recipe then
