@@ -91,18 +91,7 @@ data:extend({{
             {'space-science-pack', 1}
         }
     },
-    icons = {
-        {
-            icon = '__space-age__/graphics/technology/cargo-unloading-bay.png',
-            icon_size = 256
-        },
-        {
-            icon = '__core__/graphics/icons/technology/constants/constant-recipe-productivity.png',
-            icon_size = 128,
-            scale = 0.5,
-            shift = {50, 50}
-        }
-    },
+    icons = util.technology_icon_constant_productivity('__space-age__/graphics/technology/cargo-unloading-bay.png'),
     order = 'a-i-a',
     max_level = 'infinite',
     upgrade = true,

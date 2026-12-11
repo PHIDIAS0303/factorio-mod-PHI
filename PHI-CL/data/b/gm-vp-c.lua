@@ -1591,7 +1591,8 @@ local items = {
                 {type = 'unlock-recipe', recipe = 'rocket-part'},
                 {type = 'unlock-recipe', recipe = 'cargo-landing-pad'},
                 {type = 'unlock-recipe', recipe = 'cargo-bay'},
-                {type = 'unlock-recipe', recipe = 'landing-pad-unloading-bay'}
+                {type = 'unlock-recipe', recipe = 'landing-pad-unloading-bay'},
+                {type = 'max-cargo-bay-unloading-distance', modifier = 32}
             }
         },
         ['automation'] = {

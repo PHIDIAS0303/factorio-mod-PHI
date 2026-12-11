@@ -94,18 +94,7 @@ data:extend({{
             {'space-science-pack', 1}
         }
     },
-    icons = {
-        {
-            icon = '__base__/graphics/technology/rocket-silo.png',
-            icon_size = 256
-        },
-        {
-            icon = '__core__/graphics/icons/technology/constants/constant-recipe-productivity.png',
-            icon_size = 128,
-            scale = 0.5,
-            shift = {50, 50}
-        }
-    },
+    icons = util.technology_icon_constant_productivity('__base__/graphics/technology/rocket-silo.png'),
     order = 'a-i-a',
     max_level = 'infinite',
     upgrade = true,

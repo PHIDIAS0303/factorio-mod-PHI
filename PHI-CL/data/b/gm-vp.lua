@@ -152,18 +152,7 @@ if items['technology_productivity'] then
                 ingredients = base_ingredient,
                 time = 60
             },
-            icons = {
-                {
-                    icon = icon,
-                    icon_size = 256
-                },
-                {
-                    icon = '__core__/graphics/icons/technology/constants/constant-recipe-productivity.png',
-                    icon_size = 128,
-                    scale = 0.5,
-                    shift = {50, 50}
-                }
-            },
+            icons = util.technology_icon_constant_recipe_productivity(icon),
             order = 'a-i-d',
             max_level = 10,
             upgrade = true,
@@ -172,7 +161,7 @@ if items['technology_productivity'] then
     end
 end
 
-data.raw.technology['automation-productivity'].icons[1].icon = '__base__/graphics/technology/automation-2.png'
+data.raw.technology['automation-productivity'].icons = util.technology_icon_constant_recipe_productivity('__base__/graphics/technology/automation-2.png')
 
 -- GM-VP C 2 BASE ENTITY
 if data.raw['unit-spawner'] then
