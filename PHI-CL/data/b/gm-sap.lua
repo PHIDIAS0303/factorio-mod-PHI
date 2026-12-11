@@ -35,6 +35,32 @@ if data.raw['asteroid-chunk'] and data.raw.item then
     end
 end
 
+-- GM-SAP C 1 BASE ENTITY
+if data.raw['rocket-silo'] then
+    local rocket_silo = data.raw['rocket-silo']['rocket-silo']
+
+    if rocket_silo then
+        rocket_silo.to_be_inserted_to_rocket_inventory_size = math.max(
+            40,
+            rocket_silo.to_be_inserted_to_rocket_inventory_size
+            or 0
+        )
+    end
+end
+
+-- GM-SAP C 1 BASE ENTITY
+if data.raw['rocket-silo-rocket'] then
+    local rocket = data.raw['rocket-silo-rocket']['rocket-silo-rocket']
+
+    if rocket then
+        rocket.inventory_size = math.max(
+            40,
+            rocket.inventory_size
+            or 0
+        )
+    end
+end
+
 -- GM-SAP C 1 SPACE_AGE ENTITY
 if data.raw['space-platform-hub'] then
     local hub = data.raw['space-platform-hub']['space-platform-hub']
@@ -99,6 +125,36 @@ data:extend({{
     max_level = 'infinite',
     upgrade = true,
     localised_name = {'entity-name.cargo-landing-pad'}
+}})
+
+-- GM-SAP A 1 SPACE_AGE RESEARCH
+data:extend({{
+    type = 'technology',
+    name = 'landing-pad-unloading-bay',
+    prerequisites = {
+        'space-science-pack'
+    },
+    effects = {
+        {type = 'max-cargo-bay-unloading-distance', modifier = 8}
+    },
+    unit = {
+        count_formula = '1000 * L',
+        time = 60,
+        ingredients = {
+            {'automation-science-pack', 1},
+            {'logistic-science-pack', 1},
+            {'military-science-pack', 1},
+            {'chemical-science-pack', 1},
+            {'production-science-pack', 1},
+            {'utility-science-pack', 1},
+            {'space-science-pack', 1}
+        }
+    },
+    icons = util.technology_icon_constant_productivity('__space-age__/graphics/technology/cargo-unloading-bay.png'),
+    order = 'a-i-a',
+    max_level = 'infinite',
+    upgrade = true,
+    localised_name = {'entity-name.landing-pad-unloading-bay'}
 }})
 
 -- GM C 3 SPACE_AGE ENTITY

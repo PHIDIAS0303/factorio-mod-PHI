@@ -34,6 +34,22 @@ data.raw['utility-constants'].default.default_pipeline_extent = math.max(
     960
 )
 
+-- GM-VP C 2 SPACE_AGE ENTITY
+if data.raw['cargo-bay'] then
+    local bay = data.raw['cargo-bay']
+    local cargo_bay = bay['cargo-bay']
+    local unloading_bay = bay['landing-pad-unloading-bay']
+
+    if cargo_bay then
+        cargo_bay.inventory_size_bonus = 40
+    end
+
+    if unloading_bay then
+        unloading_bay.inventory_size_bonus = 0
+        unloading_bay.use_unloading_distance_limit = false
+    end
+end
+
 -- GM-VP C 1 SPACE_AGE ENTITY
 if data.raw['inserter'] then
     local stack_inserter = data.raw['inserter']['stack-inserter']

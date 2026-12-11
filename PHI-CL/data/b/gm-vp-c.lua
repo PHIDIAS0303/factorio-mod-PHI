@@ -825,6 +825,13 @@ local items = {
                 {name = 'artificial-jellynut-soil', amount = 5}
             }
         },
+        ['landing-pad-unloading-bay'] = {
+            ingredients = {
+                {name = 'steel-plate', amount = 8},
+                {name = 'processing-unit', amount = 4},
+                {name = 'cargo-bay'}
+            },
+        },
     },
     ['recipe'] = {
         -- SPACE_AGE 0
@@ -1591,8 +1598,7 @@ local items = {
                 {type = 'unlock-recipe', recipe = 'rocket-part'},
                 {type = 'unlock-recipe', recipe = 'cargo-landing-pad'},
                 {type = 'unlock-recipe', recipe = 'cargo-bay'},
-                {type = 'unlock-recipe', recipe = 'landing-pad-unloading-bay'},
-                {type = 'max-cargo-bay-unloading-distance', modifier = 32}
+                {type = 'unlock-recipe', recipe = 'landing-pad-unloading-bay'}
             }
         },
         ['automation'] = {
