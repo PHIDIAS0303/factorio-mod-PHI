@@ -4,6 +4,7 @@ Date: 2026-12-27
 
   Changes:
     - [CT] Generic Code layout restructure.
+    - [CT] Removed a few tiles in creative world setting.
     - [GM] Generic Code layout restructure.
     - [GM] Added infinite research for cargo unloading bay.
     - [MB] Generic Code layout restructure.
