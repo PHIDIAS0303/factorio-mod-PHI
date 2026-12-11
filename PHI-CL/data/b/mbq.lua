@@ -169,93 +169,99 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
 end
 
 function main_equipment(source, tier)
-    local item = table.deepcopy(data.raw[source.type][source.ref_name])
-    item.name = source.name .. '-mk' .. tier .. '-equipment'
-    item.take_result = item.name
+    local equipment = table.deepcopy(data.raw[source.type][source.ref_name])
+    local level = tier - source.min + 1
+    local multiplier = 2 ^ level
+
+    equipment.name = source.name .. '-mk' .. tier .. '-equipment'
+    equipment.take_result = equipment.name
 
     for _, v in pairs({'power', 'energy_consumption', 'energy_input', 'charging_energy'}) do
-        item[v] = item[v]
+        local value = equipment[v]
+
+        equipment[v] = value
         and (
             tostring(
-                tonumber(string.match(item[v], '[%d%.]+')) *
-                (2 ^ (tier - source.min + 1))
+                tonumber(string.match(value, '[%d%.]+')) *
+                multiplier
             ) ..
-            string.match(item[v], '%a+')
+            string.match(value, '%a+')
         )
         or nil
     end
 
-    if item.energy_source then
+    if equipment.energy_source then
+        local energy_source = equipment.energy_source
+
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
-            item.energy_source[v] = item.energy_source[v]
+            local value = energy_source[v]
+
+            energy_source[v] = value
             and (
                 tostring(
-                    tonumber(string.match(item.energy_source[v], '[%d%.]+')) *
-                    (2 ^ (tier - source.min + 1))
+                    tonumber(string.match(value, '[%d%.]+')) *
+                    multiplier
                 ) ..
-                string.match(item.energy_source[v], '%a+')
+                string.match(value, '%a+')
             )
             or nil
         end
     end
 
     for _, v in pairs({'max_shield_value', 'movement_bonus', 'inventory_size_bonus'}) do
-        item[v] = item[v]
-        and (
-            item[v] *
-            (2 ^ (tier - source.min + 1))
-        )
+        local value = equipment[v]
+
+        equipment[v] = value
+        and (value * multiplier)
         or nil
     end
 
-    if item.darkness_to_turn_on and item.color_lookup then
-        item.darkness_to_turn_on = 0
-        item.color_lookup = {{0, '__core__/graphics/color_luts/lut-sunset.png'}}
+    if equipment.darkness_to_turn_on and equipment.color_lookup then
+        equipment.darkness_to_turn_on = 0
+        equipment.color_lookup = {{0, '__core__/graphics/color_luts/lut-sunset.png'}}
     end
 
-    if item.attack_parameters then
-        item.attack_parameters.cooldown = item.attack_parameters.cooldown
-        and (
-            item.attack_parameters.cooldown *
-            ((24 - tier + source.min) / 25)
-        )
+    if equipment.attack_parameters then
+        local attack_parameters = equipment.attack_parameters
+
+        attack_parameters.cooldown = attack_parameters.cooldown
+        and (attack_parameters.cooldown * ((25 - level) / 25))
         or nil
-        item.attack_parameters.damage_modifier = item.attack_parameters.damage_modifier
-        and (
-            item.attack_parameters.damage_modifier *
-            (2 ^ (tier - source.min + 1))
-        )
+        attack_parameters.damage_modifier = attack_parameters.damage_modifier
+        and (attack_parameters.damage_modifier * multiplier)
         or nil
-        item.attack_parameters.range = item.attack_parameters.range
-        and (
-            item.attack_parameters.range +
-            (tier - source.min + 1)
-        )
+        attack_parameters.range = attack_parameters.range
+        and (attack_parameters.range + level)
         or nil
 
-        if item.attack_parameters.ammo_type then
-            item.attack_parameters.ammo_type.energy_consumption = item.attack_parameters.ammo_type.energy_consumption
+        local ammo_type = attack_parameters.ammo_type
+
+        if ammo_type then
+            local energy_consumption = ammo_type.energy_consumption
+
+            ammo_type.energy_consumption = energy_consumption
             and (
                 tostring(
-                    tonumber(string.match(item.attack_parameters.ammo_type.energy_consumption, '[%d%.]+')) *
-                    (2 ^ (tier - source.min + 1))
+                    tonumber(string.match(energy_consumption, '[%d%.]+')) *
+                    multiplier
                 ) ..
-                string.match(item.attack_parameters.ammo_type.energy_consumption, '%a+')
+                string.match(energy_consumption, '%a+')
             )
             or nil
 
-            if item.attack_parameters.ammo_type.action_delivery then
-                item.attack_parameters.ammo_type.action_delivery.max_length = item.attack_parameters.ammo_type.action_delivery.max_length +
-                    (tier - source.min + 1)
+            local action_delivery = ammo_type.action_delivery
+
+            if action_delivery then
+                action_delivery.max_length = action_delivery.max_length + level
             end
         end
     end
 
-    if item.sprite then
-        item.sprite.tint = mod_tint[tier]
+    if equipment.sprite then
+        equipment.sprite.tint = mod_tint[tier]
     end
 
-    item.localised_name = tier > 1
+    equipment.localised_name = tier > 1
     and {
         'phi-cl.combine',
         {'?',
@@ -269,13 +275,13 @@ function main_equipment(source, tier)
         {'equipment-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
-    item.localised_description = {
+    equipment.localised_description = {
         '?',
         {'equipment-description.' .. source.ref_name},
         {'description.' .. source.ref_name}
     }
 
-    data:extend({item})
+    data:extend({equipment})
 end
 
 function main_item(source, tier)
@@ -283,16 +289,16 @@ function main_item(source, tier)
     item.name = source.name .. '-mk' .. tier .. '-equipment'
     item['place_as_equipment_result'] = item.name
 
-    if item.icons and item.icons[1] then
-        item.icons[1].tint = mod_tint[tier]
+    local icons = item.icons
+
+    if icons and icons[1] then
+        icons[1].tint = mod_tint[tier]
 
     elseif item.icon then
         item.icons = {
             {
                 icon = item.icon,
-                icon_size = item.icon_size
-                    and item.icon_size
-                    or nil,
+                icon_size = item.icon_size,
                 tint = mod_tint[tier]
             }
         }
@@ -363,14 +369,15 @@ function main_recipe(source, tier)
         {type = 'item', name = recipe.name, amount = 1}
     }
     recipe.main_product = recipe.name
+    local equipment = data.raw[source.type][recipe.name]
     recipe.localised_name = {
         '?',
-        data.raw[source.type][recipe.name].localised_name,
+        equipment.localised_name,
         ''
     }
     recipe.localised_description = {
         '?',
-        data.raw[source.type][recipe.name].localised_description,
+        equipment.localised_description,
         ''
     }
 
@@ -378,14 +385,16 @@ function main_recipe(source, tier)
 end
 
 function main_technology(source, tier)
-    if not data.raw.technology[source.tech] then return end
+    local technology = data.raw.technology[source.tech]
 
-    if not data.raw.technology[source.tech].effects then
-        data.raw.technology[source.tech].effects = {}
+    if not technology then return end
+
+    if not technology.effects then
+        technology.effects = {}
     end
 
     table.insert(
-        data.raw.technology[source.tech].effects,
+        technology.effects,
         {type = 'unlock-recipe', recipe = source.name .. '-mk' .. tier .. '-equipment'}
     )
 end
@@ -402,7 +411,9 @@ for _, v in pairs(items) do
     v.ref_name = v.ref_name
     or v.name .. '-equipment'
 
-    if v.mod and mods[v.mod] and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
+    local equipment = data.raw[v.type] and data.raw[v.type][v.ref_name]
+
+    if v.mod and mods[v.mod] and v.max >= v.min and equipment and not equipment.hidden then
         for j=v.min, v.max, 1 do
             main_equipment(v, j)
             main_item(v, j)
@@ -430,19 +441,24 @@ if settings.startup['PHI-MB-EQUIPMENT-SIZE'].value then
 end
 
 if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    for i = 4, settings.startup['PHI-MB-EQUIPMENT'].value + 2 do
-        if data.raw['battery-equipment']['battery-mk' .. i .. '-equipment'] then
-            data.raw['battery-equipment']['battery-mk' .. i .. '-equipment'].localised_name = {
+    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
+
+    for i = 4, equipment_tier + 2 do
+        local name = 'battery-mk' .. i .. '-equipment'
+        local equipment = data.raw['battery-equipment'][name]
+
+        if equipment then
+            equipment.localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.battery-equipment'},
                 tostring(i)
             }
-            data.raw['item']['battery-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['item'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.battery-equipment'},
                 tostring(i)
             }
-            data.raw['recipe']['battery-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['recipe'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.battery-equipment'},
                 tostring(i)
@@ -452,17 +468,22 @@ if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equi
 end
 
 if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['energy-shield-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    for i = 3, settings.startup['PHI-MB-EQUIPMENT'].value + 1 do
-        if data.raw['energy-shield-equipment']['energy-shield-mk' .. i .. '-equipment'] then
-            data.raw['energy-shield-equipment']['energy-shield-mk' .. i .. '-equipment'].localised_name = {
+    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
+
+    for i = 3, equipment_tier + 1 do
+        local name = 'energy-shield-mk' .. i .. '-equipment'
+        local equipment = data.raw['energy-shield-equipment'][name]
+
+        if equipment then
+            equipment.localised_name = {
                 'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
-            data.raw['item']['energy-shield-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['item'][name].localised_name = {
                 'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
-            data.raw['recipe']['energy-shield-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['recipe'][name].localised_name = {
                 'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
@@ -471,19 +492,24 @@ if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['
 end
 
 if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] and settings.startup['PHI-MB-EQUIPMENT'].value > 1 then
-    for i = 3, settings.startup['PHI-MB-EQUIPMENT'].value + 1 do
-        if data.raw['roboport-equipment']['personal-roboport-mk' .. i .. '-equipment'] then
-            data.raw['roboport-equipment']['personal-roboport-mk' .. i .. '-equipment'].localised_name = {
+    local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
+
+    for i = 3, equipment_tier + 1 do
+        local name = 'personal-roboport-mk' .. i .. '-equipment'
+        local equipment = data.raw['roboport-equipment'][name]
+
+        if equipment then
+            equipment.localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.personal-roboport-equipment'},
                 tostring(i)
             }
-            data.raw['item']['personal-roboport-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['item'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.personal-roboport-equipment'},
                 tostring(i)
             }
-            data.raw['recipe']['personal-roboport-mk' .. i .. '-equipment'].localised_name = {
+            data.raw['recipe'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.personal-roboport-equipment'},
                 tostring(i)

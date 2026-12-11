@@ -35,15 +35,16 @@ end
 --- @param entity LuaEntity
 function main.build(entity)
     local quality = entity.quality
+    local filters = chest_filter[quality.name]
 
     if entity.type == 'infinity-container' and entity.name == 'super-infinity-chest' then
         entity.remove_unfiltered_items = true
-        entity.infinity_container_filters = chest_filter[quality.name]
+        entity.infinity_container_filters = filters
         entity.get_inventory(defines.inventory.chest).set_bar()
 
     elseif entity.type == 'infinity-cargo-wagon' and entity.name == 'super-infinity-cargo-wagon' then
         entity.remove_unfiltered_items = true
-        entity.infinity_container_filters = chest_filter[quality.name]
+        entity.infinity_container_filters = filters
         entity.get_inventory(defines.inventory.cargo_wagon).set_bar()
     end
 end

@@ -7,6 +7,8 @@ local function spoil_handle(i)
     i.spoil_to_trigger_result = nil
 end
 
+local phi_sa_spoil_freeze = settings.startup['PHI-SA-SPOIL-FREEZE'].value
+
 local function spoil_freeze_handle(i)
     local item = table.deepcopy(i)
     item.name = 'frozen-' .. i.name
@@ -30,7 +32,7 @@ local function spoil_freeze_handle(i)
     item.icon_size = nil
     item.icon_mipmaps = nil
     item.spoil_ticks = i.spoil_ticks
-    and math.floor(i.spoil_ticks * settings.startup['PHI-SA-SPOIL-FREEZE'].value / 10)
+    and math.floor(i.spoil_ticks * phi_sa_spoil_freeze / 10)
     or nil
     item.spoil_result = i.spoil_ticks
     and i.name
@@ -78,12 +80,14 @@ local function spoil_freeze_handle(i)
         localised_name = {'item-name.' .. i.name}
     }})
 
+    local cryogenic_plant = data.raw.technology['cryogenic-plant']
+
     table.insert(
-        data.raw.technology['cryogenic-plant'].effects,
+        cryogenic_plant.effects,
         {type = 'unlock-recipe', recipe = item.name}
     )
     table.insert(
-        data.raw.technology['cryogenic-plant'].effects,
+        cryogenic_plant.effects,
         {type = 'unlock-recipe', recipe = 'unfreeze-' .. i.name}
     )
 end
@@ -133,7 +137,13 @@ end
 -- SA A 1 SPACE_AGE RECIPE
 -- SA A 1 SPACE_AGE RESEARCH_EFFECT
 -- SA H 3 SPACE_AGE TIPS_AND_TRICKS
-if (settings.startup['PHI-SA'].value and (not settings.startup['PHI-SA-SPOIL'].value)) or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP') then
+local phi_sa = settings.startup['PHI-SA'].value
+local phi_sa_spoil = settings.startup['PHI-SA-SPOIL'].value
+local phi_gm = settings.startup['PHI-GM'].value
+
+if (phi_sa and not phi_sa_spoil) or (phi_gm and phi_gm == 'VP') then
+    local agriculture = data.raw.technology['agriculture']
+
     data:extend({{
         type = 'recipe',
         name = 'spoilage-from-nutrients',
@@ -141,9 +151,9 @@ if (settings.startup['PHI-SA'].value and (not settings.startup['PHI-SA-SPOIL'].v
         subgroup = 'agriculture-processes',
         order = 'c[nutrients]-z',
         energy_required = 2,
-        enabled = data.raw.technology['agriculture']
-            and false
-            or true,
+        enabled = agriculture
+        and false
+        or true,
         allow_productivity = true,
         ingredients = {
             {type = 'item', name = 'nutrients', amount = 1}
@@ -155,17 +165,19 @@ if (settings.startup['PHI-SA'].value and (not settings.startup['PHI-SA-SPOIL'].v
         localised_name = {'item-name.spoilage'}
     }})
 
-    if data.raw.technology['agriculture'] and data.raw.technology['agriculture'].effects then
+    if agriculture and agriculture.effects then
         table.insert(
-            data.raw.technology['agriculture'].effects,
+            agriculture.effects,
             {type = 'unlock-recipe', recipe = 'spoilage-from-nutrients'}
         )
     end
 
     for _, v in pairs({'spoilables', 'spoilables-result', 'spoilables-research'}) do
-        if data.raw['tips-and-tricks-item'][v] then
-            data.raw['tips-and-tricks-item'][v].hidden = true
-            data.raw['tips-and-tricks-item'][v].hidden_in_factoriopedia = true
+        local tips = data.raw['tips-and-tricks-item'][v]
+
+        if tips then
+            tips.hidden = true
+            tips.hidden_in_factoriopedia = true
         end
     end
 end
@@ -176,36 +188,43 @@ data.raw['utility-constants'].default.rocket_lift_weight = settings.startup['PHI
 if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
     -- SA C 3 QUALITY QUALITY
     -- SA H 2 QUALITY QUALITY
-    if data.raw.quality['normal']
-    and data.raw.quality['uncommon']
-    and data.raw.quality['rare']
-    and data.raw.quality['epic']
-    and data.raw.quality['legendary'] then
-        data.raw.quality['normal'].next = 'rare'
-        data.raw.quality['rare'].next = 'legendary'
+    local quality = data.raw.quality
+
+    if quality['normal']
+    and quality['uncommon']
+    and quality['rare']
+    and quality['epic']
+    and quality['legendary'] then
+        quality['normal'].next = 'rare'
+        quality['rare'].next = 'legendary'
 
         for _, q in pairs({'uncommon', 'epic'}) do
-            data.raw.quality[q].next = nil
-            data.raw.quality[q].next_probability = nil
-            data.raw.quality[q].hidden = true
-            data.raw.quality[q].hidden_in_factoriopedia = true
+            local quality_q = quality[q]
+            quality_q.next = nil
+            quality_q.next_probability = nil
+            quality_q.hidden = true
+            quality_q.hidden_in_factoriopedia = true
         end
     end
 
     -- SA C 1 QUALITY TECHNOLOGY
-    if data.raw.technology['quality-module'] then
-        data.raw.technology['quality-module'].effects = {
+    local quality_module = data.raw.technology['quality-module']
+
+    if quality_module then
+        quality_module.effects = {
             {type = 'unlock-recipe', recipe = 'quality-module'},
             {type = 'unlock-quality', quality = 'rare'}
         }
     end
 
     -- SA H 1 QUALITY TECHNOLOGY
-    if data.raw.technology['epic-quality'] then
-        data.raw.technology['epic-quality'].hidden = true
-        data.raw.technology['epic-quality'].hidden_in_factoriopedia = true
-        data.raw.technology['epic-quality'].effects = nil
-        data.raw.technology['epic-quality'].unit = {
+    local epic_quality = data.raw.technology['epic-quality']
+
+    if epic_quality then
+        epic_quality.hidden = true
+        epic_quality.hidden_in_factoriopedia = true
+        epic_quality.effects = nil
+        epic_quality.unit = {
             count = 1000,
             time = 30,
             ingredients = {
@@ -215,8 +234,10 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
     end
 
     -- SA C 1 QUALITY TECHNOLOGY
-    if data.raw.technology['legendary-quality'] then
-        data.raw.technology['legendary-quality'].prerequisites = {
+    local legendary_quality = data.raw.technology['legendary-quality']
+
+    if legendary_quality then
+        legendary_quality.prerequisites = {
             'agricultural-science-pack',
             'utility-science-pack',
             'quality-module'

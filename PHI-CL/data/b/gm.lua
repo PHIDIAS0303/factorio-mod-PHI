@@ -4,11 +4,15 @@ if settings.startup['PHI-GM'].value == '' then return end
 
 -- GM C 2 SPACE_AGE ENTITY
 if data.raw['cargo-bay'] then
+    local cargo_bay = data.raw['cargo-bay']
+
     for _, v in pairs({'cargo-bay', 'landing-pad-unloading-bay'}) do
-        if data.raw['cargo-bay'][v] then
-            data.raw['cargo-bay'][v].inventory_size_bonus = math.max(
+        local bay = cargo_bay[v]
+
+        if bay then
+            bay.inventory_size_bonus = math.max(
                 40,
-                data.raw['cargo-bay'][v].inventory_size_bonus
+                bay.inventory_size_bonus
                 or 0
             )
         end
@@ -16,30 +20,42 @@ if data.raw['cargo-bay'] then
 end
 
 -- GM C 1 BASE ENTITY
-if data.raw['rocket-silo'] and data.raw['rocket-silo']['rocket-silo'] then
-    data.raw['rocket-silo']['rocket-silo'].to_be_inserted_to_rocket_inventory_size = math.max(
-        60,
-        data.raw['rocket-silo']['rocket-silo'].to_be_inserted_to_rocket_inventory_size
-        or 0
-    )
+if data.raw['rocket-silo'] then
+    local rocket_silo = data.raw['rocket-silo']['rocket-silo']
+
+    if rocket_silo then
+        rocket_silo.to_be_inserted_to_rocket_inventory_size = math.max(
+            60,
+            rocket_silo.to_be_inserted_to_rocket_inventory_size
+            or 0
+        )
+    end
 end
 
 -- GM C 1 BASE ENTITY
-if data.raw['rocket-silo-rocket'] and data.raw['rocket-silo-rocket']['rocket-silo-rocket'] then
-    data.raw['rocket-silo-rocket']['rocket-silo-rocket'].inventory_size = math.max(
-        60,
-        data.raw['rocket-silo-rocket']['rocket-silo-rocket'].inventory_size
-        or 0
-    )
+if data.raw['rocket-silo-rocket'] then
+    local rocket = data.raw['rocket-silo-rocket']['rocket-silo-rocket']
+
+    if rocket then
+        rocket.inventory_size = math.max(
+            60,
+            rocket.inventory_size
+            or 0
+        )
+    end
 end
 
 -- GM C 1 BASE ENTITY
-if data.raw['cargo-wagon'] and data.raw['cargo-wagon']['cargo-wagon'] then
-    data.raw['cargo-wagon']['cargo-wagon'].inventory_size = math.max(
-        80,
-        data.raw['cargo-wagon']['cargo-wagon'].inventory_size
-        or 0
-    )
+if data.raw['cargo-wagon'] then
+    local cargo_wagon = data.raw['cargo-wagon']['cargo-wagon']
+
+    if cargo_wagon then
+        cargo_wagon.inventory_size = math.max(
+            80,
+            cargo_wagon.inventory_size
+            or 0
+        )
+    end
 end
 
 -- GM C 18 BASE ENTITY
@@ -54,21 +70,23 @@ end
 
 -- GM C 2 SPACE_AGE RESOURCE
 for _, v in pairs({'lithium-brine', 'fluorine-vent'}) do
-    if data.raw.resource[v] then
-        data.raw.resource[v].infinite = true
-        data.raw.resource[v].minimum = math.max(
+    local resource = data.raw.resource[v]
+
+    if resource then
+        resource.infinite = true
+        resource.minimum = math.max(
             60000,
-            data.raw.resource[v].minimum
+            resource.minimum
             or 0
         )
-        data.raw.resource[v].normal = math.max(
+        resource.normal = math.max(
             300000,
-            data.raw.resource[v].normal
+            resource.normal
             or 0
         )
-        data.raw.resource[v].infinite_depletion_amount = math.min(
+        resource.infinite_depletion_amount = math.min(
             10,
-            data.raw.resource[v].infinite_depletion_amount
+            resource.infinite_depletion_amount
             or 999
         )
     end
@@ -83,7 +101,9 @@ end
 -- GM C 1 SPACE_AGE RECIPE
 if items['recipe_reform'] then
     for r, t in pairs(items['recipe_reform']) do
-        if data.raw.recipe[r] then
+        local recipe = data.raw.recipe[r]
+
+        if recipe then
             for k, v in pairs(t) do
                 if k == 'ingredients' or k == 'results' then
                     for _, i in pairs(v) do
@@ -97,7 +117,7 @@ if items['recipe_reform'] then
                     end
                 end
 
-                data.raw.recipe[r][k] = v
+                recipe[k] = v
             end
         end
     end
@@ -113,19 +133,21 @@ end
 -- GM C 2 SPACE_AGE RESEARCH
 if items['technology_reform'] then
     for t, l in pairs(items['technology_reform']) do
-        if data.raw.technology[t] then
+        local technology = data.raw.technology[t]
+
+        if technology then
             for _, c in pairs({'prerequisites', 'effects', 'max_level', 'unit'}) do
                 if l[c] then
-                    data.raw.technology[t][c] = l[c]
+                    technology[c] = l[c]
                 end
             end
 
-            if data.raw.technology[t]['unit'] then
-                data.raw.technology[t].research_trigger = nil
+            if technology['unit'] then
+                technology.research_trigger = nil
 
                 for _, c in pairs({'ingredients', 'count', 'count_formula'}) do
                     if l['unit_' .. c] then
-                        data.raw.technology[t]['unit'][c] = l['unit_' .. c]
+                        technology['unit'][c] = l['unit_' .. c]
                     end
                 end
             end
@@ -136,12 +158,14 @@ end
 -- GM H 7 SPACE_AGE RESEARCH
 if items['technology'] then
     for t, _ in pairs(items['technology']) do
-        if data.raw.technology[t] then
-            data.raw.technology[t].hidden = true
-            data.raw.technology[t].hidden_in_factoriopedia = true
-            data.raw.technology[t].effects = nil
-            data.raw.technology[t].research_trigger = nil
-            data.raw.technology[t].unit = {
+        local technology = data.raw.technology[t]
+
+        if technology then
+            technology.hidden = true
+            technology.hidden_in_factoriopedia = true
+            technology.effects = nil
+            technology.research_trigger = nil
+            technology.unit = {
                 count = 1000,
                 time = 30,
                 ingredients = {
@@ -154,19 +178,19 @@ end
 
 -- GM A 9 BASE RESEARCH_EFFECT
 for i=5, 7 do
-    local tn = 'laser-weapons-damage-' .. i
+    local technology = data.raw.technology['laser-weapons-damage-' .. i]
 
-    if data.raw.technology[tn] and data.raw.technology[tn].effects then
+    if technology and technology.effects then
         table.insert(
-            data.raw.technology[tn].effects,
+            technology.effects,
             {type = 'ammo-damage', ammo_category = 'tesla', modifier = 0.7}
         )
         table.insert(
-            data.raw.technology[tn].effects,
+            technology.effects,
             {type = 'ammo-damage', ammo_category = 'electric', modifier = 0.7}
         )
         table.insert(
-            data.raw.technology[tn].effects,
+            technology.effects,
             {type = 'ammo-damage', ammo_category = 'beam', modifier = 0.6}
         )
     end
@@ -174,9 +198,11 @@ end
 
 -- GM A 13 BASE RESEARCH_EFFECT
 for _, v in pairs({{'stronger-explosives-4', 'ammo-damage', 'artillery-shell', 0.1}, {'stronger-explosives-5', 'ammo-damage', 'artillery-shell', 0.1}, {'stronger-explosives-6', 'ammo-damage', 'artillery-shell', 0.2}, {'stronger-explosives-7', 'ammo-damage', 'artillery-shell', 0.2}, {'laser-weapons-damage-3', 'ammo-damage', 'beam', 0.3}, {'laser-weapons-damage-4', 'ammo-damage', 'beam', 0.4}, {'laser-shooting-speed-5', 'gun-speed', 'electric', 0.2}, {'laser-shooting-speed-6', 'gun-speed', 'electric', 0.3}, {'laser-shooting-speed-7', 'gun-speed', 'electric', 0.5}, {'physical-projectile-damage-6', 'ammo-damage', 'railgun', 0.2}, {'physical-projectile-damage-7', 'ammo-damage', 'railgun', 0.4}, {'weapon-shooting-speed-6', 'gun-speed', 'railgun', 0.2}, {'artillery-shell-speed-1', 'gun-speed', 'railgun', 0.2}}) do
-    if data.raw.technology[v[1]] and data.raw.technology[v[1]].effects then
+    local technology = data.raw.technology[v[1]]
+
+    if technology and technology.effects then
         table.insert(
-            data.raw.technology[v[1]].effects,
+            technology.effects,
             {type = v[2], ammo_category = v[3], modifier = v[4]}
         )
     end
@@ -185,11 +211,11 @@ end
 -- GM C 5 BASE RESOURCE
 -- GM C 3 SPACE_AGE RESOURCE
 for _, v in pairs(data.raw['resource']) do
-    local vn = v.name
+    local item = data.raw.item[v.name]
 
-    if data.raw.item[vn] and data.raw.item[vn].stack_size then
-        data.raw.item[vn].stack_size = math.max(
-            data.raw.item[vn].stack_size,
+    if item and item.stack_size then
+        item.stack_size = math.max(
+            item.stack_size,
             100
         )
     end

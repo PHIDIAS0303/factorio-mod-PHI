@@ -2,7 +2,10 @@ local items = require('ct-c')
 
 if not settings.startup['PHI-CT'].value then return end
 
-if items['hide'] and (data.raw['infinity-container']['super-infinity-chest'] or data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon']) then
+local super_infinity_chest = data.raw['infinity-container']['super-infinity-chest']
+local super_infinity_wagon = data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon']
+
+if items['hide'] and (super_infinity_chest or super_infinity_wagon) then
     local sc = 1
 
     for c, _ in pairs(defines.prototypes.item) do
@@ -15,17 +18,19 @@ if items['hide'] and (data.raw['infinity-container']['super-infinity-chest'] or 
         end
     end
 
-    if data.raw['infinity-container']['super-infinity-chest'] then
-        data.raw['infinity-container']['super-infinity-chest'].inventory_size = sc
+    if super_infinity_chest then
+        super_infinity_chest.inventory_size = sc
     end
 
-    if data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon'] then
-        data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon'].inventory_size = sc
+    if super_infinity_wagon then
+        super_infinity_wagon.inventory_size = sc
     end
 end
 
 -- CT A 1 BASE MAP_GEN_PRESET
-if data.raw.tile[settings.startup['PHI-CT-TILE'].value] then
+local phi_cl_tile = settings.startup['PHI-CT-TILE'].value
+
+if data.raw.tile[phi_cl_tile] then
     local autoplace_setting_decorative = {}
     local autoplace_setting_entity = {}
     local autoplace_setting_tile = {}
@@ -38,7 +43,7 @@ if data.raw.tile[settings.startup['PHI-CT-TILE'].value] then
         }
     end
 
-    autoplace_setting_tile[settings.startup['PHI-CT-TILE'].value] = {
+    autoplace_setting_tile[phi_cl_tile] = {
         frequency = 1,
         size = 1,
         richness = 1

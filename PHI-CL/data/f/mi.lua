@@ -14,10 +14,12 @@ function status_number_position(entity)
         }
     end
 
-    local w = box.right_bottom.x - box.left_top.x
-    local h = box.right_bottom.y - box.left_top.y
-    local cx = (box.left_top.x + box.right_bottom.x) / 2
-    local cy = (box.left_top.y + box.right_bottom.y) / 2
+    local lt = box.left_top
+    local rb = box.right_bottom
+    local w = rb.x - lt.x
+    local h = rb.y - lt.y
+    local cx = (lt.x + rb.x) / 2
+    local cy = (lt.y + rb.y) / 2
 
     local positions = {
         [1] = {
@@ -42,7 +44,9 @@ function status_apply(entity_graphic, positions)
         entity_graphic.working_visualisations = {}
     end
 
-    entity_graphic.working_visualisations[#entity_graphic.working_visualisations + 1] = {
+    local working_visualisations = entity_graphic.working_visualisations
+
+    working_visualisations[#working_visualisations + 1] = {
         always_draw = true,
         apply_tint = 'status',
         render_layer = 'light-effect',
@@ -71,9 +75,11 @@ function status(entity)
     local pos = status_number_position(entity)
 
     for _, a in pairs({'graphics_set', 'wet_mining_graphics_set', 'graphics_set_flipped'}) do
-        if entity[a] then
+        local graphic = entity[a]
+
+        if graphic then
             status_apply(
-                entity[a],
+                graphic,
                 pos
             )
         end
@@ -85,8 +91,10 @@ end
 -- MI C 9 SPACE_AGE ENTITY
 if settings.startup['PHI-MI-STATUS'].value and items['status'] and items['status_ignore'] then
     for _, c in pairs({'assembling-machine', 'furnace', 'mining-drill', 'thruster', 'agricultural-tower'}) do
-        if data.raw[c] then
-            for _, v in pairs(data.raw[c]) do
+        local prototypes = data.raw[c]
+
+        if prototypes then
+            for _, v in pairs(prototypes) do
                 status(v)
             end
         end

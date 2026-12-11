@@ -27,9 +27,13 @@ end
 
 --- @param player LuaPlayer
 local function gui_create(player)
+    local gui = player.gui.relative
+
     for _, v in pairs({'phi_cl_inserter'}) do
-        if player.gui.relative[v] then
-            player.gui.relative[v].destroy()
+        local relative = gui[v]
+
+        if relative then
+            relative.destroy()
         end
     end
 
@@ -47,8 +51,10 @@ local function gui_update(player, entity)
     )
 end
 
-if (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
-or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '') then
+local generic_enabled = (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
+or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '')
+
+if generic_enabled then
     script.on_init(function()
         for _, player in pairs(game.players) do
             gui_create(
@@ -147,8 +153,7 @@ script.on_event(
     function(event)
         local player = game.players[event.player_index]
 
-        if (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
-        or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '') then
+        if generic_enabled then
             gui_create(
                 player
             )
@@ -189,9 +194,9 @@ if settings.startup['PHI-CT'].value then
     script.on_event(
         e.on_permission_group_edited,
         function(event)
-            local type = event.type
+            local event_type = event.type
 
-            if type == 'add-player' or type == 'add-player' then
+            if event_type == 'add-player' or event_type == 'add-player' then
                 local other_player_index = event.other_player_index
 
                 if not other_player_index then return end

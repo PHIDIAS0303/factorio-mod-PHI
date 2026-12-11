@@ -35,24 +35,34 @@ data.raw['utility-constants'].default.default_pipeline_extent = math.max(
 )
 
 -- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['inserter']['stack-inserter'] then
-    data.raw['inserter']['stack-inserter'].grab_less_to_match_belt_stack = true
-    data.raw['inserter']['stack-inserter'].enter_drop_mode_if_held_stack_spoiled = true
+if data.raw['inserter'] then
+    local stack_inserter = data.raw['inserter']['stack-inserter']
+
+    if stack_inserter then
+        stack_inserter.grab_less_to_match_belt_stack = true
+        stack_inserter.enter_drop_mode_if_held_stack_spoiled = true
+    end
 end
 
 -- GM-VP C 1 BASE TOOL
-if data.raw.item['space-science-pack'] then
-    data.raw.item['space-science-pack'].rocket_launch_products = {
+local space_science_pack = data.raw.item['space-science-pack']
+
+if space_science_pack then
+    space_science_pack.rocket_launch_products = {
         {type = 'item', name = 'raw-fish', amount = 1}
     }
-    data.raw.item['space-science-pack'].send_to_orbit_mode = 'automated'
+    space_science_pack.send_to_orbit_mode = 'automated'
 end
 
 -- GM-VP C 1 BASE ENTITY
-if data.raw['rocket-silo'] and data.raw['rocket-silo']['rocket-silo'] then
-    data.raw['rocket-silo']['rocket-silo'].launch_to_space_platforms = false
-    data.raw['rocket-silo']['rocket-silo'].to_be_inserted_to_rocket_inventory_size = 1
-    data.raw['rocket-silo']['rocket-silo'].logistic_trash_inventory_size = 0
+if data.raw['rocket-silo'] then
+    local rocket_silo = data.raw['rocket-silo']['rocket-silo']
+
+    if rocket_silo then
+        rocket_silo.launch_to_space_platforms = false
+        rocket_silo.to_be_inserted_to_rocket_inventory_size = 1
+        rocket_silo.logistic_trash_inventory_size = 0
+    end
 end
 
 -- GM-VP A 2 BASE RECIPE
@@ -185,60 +195,72 @@ for _, c in pairs({'space-connection', 'space-location', 'asteroid', 'asteroid-c
 end
 
 -- GM-VP H 18 SPACE_AGE MENU_SIMULATION
-if data.raw['utility-constants'] and data.raw['utility-constants']['default'] and data.raw['utility-constants']['default']['main_menu_simulations'] then
-    for _, v in pairs({'platform_science', 'platform_moving', 'platform_messy_nuclear', 'vulcanus_lava_forge', 'vulcanus_crossing', 'vulcanus_punishmnent', 'vulcanus_sulfur_drop', 'gleba_agri_towers', 'gleba_pentapod_ponds', 'gleba_egg_escape', 'gleba_farm_attack', 'gleba_grotto', 'fulgora_city_crossing', 'fulgora_recycling_hell', 'fulgora_nightfall', 'fulgora_race', 'aquilo_send_help', 'aquilo_starter'}) do
-        if data.raw['utility-constants']['default']['main_menu_simulations'][v] then
-            data.raw['utility-constants']['default']['main_menu_simulations'][v] = nil
+if data.raw['utility-constants'] and data.raw['utility-constants']['default'] then
+    local main_menu_simulations = data.raw['utility-constants']['default']['main_menu_simulations']
+
+    if main_menu_simulations then
+        for _, v in pairs({'platform_science', 'platform_moving', 'platform_messy_nuclear', 'vulcanus_lava_forge', 'vulcanus_crossing', 'vulcanus_punishmnent', 'vulcanus_sulfur_drop', 'gleba_agri_towers', 'gleba_pentapod_ponds', 'gleba_egg_escape', 'gleba_farm_attack', 'gleba_grotto', 'fulgora_city_crossing', 'fulgora_recycling_hell', 'fulgora_nightfall', 'fulgora_race', 'aquilo_send_help', 'aquilo_starter'}) do
+            main_menu_simulations[v] = nil
         end
     end
 end
 
 -- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['agricultural-tower'] and data.raw['agricultural-tower']['agricultural-tower'] then
-    data.raw['agricultural-tower']['agricultural-tower'].energy_source.emissions_per_minute = {pollution = -1}
+if data.raw['agricultural-tower'] then
+    local agricultural_tower = data.raw['agricultural-tower']['agricultural-tower']
+
+    if agricultural_tower then
+        agricultural_tower.energy_source.emissions_per_minute = {pollution = -1}
+    end
 end
 
 -- GM-VP C 3 SPACE_AGE ENTITY
 if data.raw['plant'] then
-    if data.raw['plant']['tree-plant'] then
-        if data.raw['plant']['tree-plant'].autoplace then
-            data.raw['plant']['tree-plant'].autoplace.tile_restriction = nil
+    local tree_plant = data.raw['plant']['tree-plant']
+
+    if tree_plant then
+        if tree_plant.autoplace then
+            tree_plant.autoplace.tile_restriction = nil
         end
 
-        if data.raw['plant']['tree-plant'].minable then
-            data.raw['plant']['tree-plant'].minable.results = {
+        if tree_plant.minable then
+            tree_plant.minable.results = {
                 {type = 'item', name = 'wood', amount = 20}
             }
         end
     end
 
-    if data.raw['plant']['yumako-tree'] then
-        data.raw['plant']['yumako-tree'].harvest_emissions = nil
+    local yumako_tree = data.raw['plant']['yumako-tree']
 
-        if data.raw['plant']['yumako-tree'].autoplace then
-            data.raw['plant']['yumako-tree'].autoplace.tile_restriction = {
+    if yumako_tree then
+        yumako_tree.harvest_emissions = nil
+
+        if yumako_tree.autoplace then
+            yumako_tree.autoplace.tile_restriction = {
                 'artificial-yumako-soil'
             }
         end
 
-        if data.raw['plant']['yumako-tree'].minable then
-            data.raw['plant']['yumako-tree'].minable.results = {
+        if yumako_tree.minable then
+            yumako_tree.minable.results = {
                 {type = 'item', name = 'yumako', amount = 100}
             }
         end
     end
 
-    if data.raw['plant']['jellystem'] then
-        data.raw['plant']['jellystem'].harvest_emissions = nil
+    local jellystem = data.raw['plant']['jellystem']
 
-        if data.raw['plant']['jellystem'].autoplace then
-            data.raw['plant']['jellystem'].autoplace.tile_restriction = {
+    if jellystem then
+        jellystem.harvest_emissions = nil
+
+        if jellystem.autoplace then
+            jellystem.autoplace.tile_restriction = {
                 'artificial-jellynut-soil'
             }
         end
 
-        if data.raw['plant']['jellystem'].minable then
-            data.raw['plant']['jellystem'].minable.results = {
+        if jellystem.minable then
+            jellystem.minable.results = {
                 {type = 'item', name = 'jellynut', amount = 100}
             }
         end
@@ -247,25 +269,30 @@ end
 
 -- GM-VP C 2 SPACE_AGE ITEM
 for _, v in pairs({'artificial-yumako-soil', 'artificial-jellynut-soil'}) do
-    if data.raw.item[v] and data.raw.item[v].place_as_tile then
-        data.raw.item[v].place_as_tile.condition = {
+    local item = data.raw.item[v]
+
+    if item and item.place_as_tile then
+        item.place_as_tile.condition = {
             ['layers'] = {['water_tile'] = true}
         }
-        data.raw.item[v].place_as_tile.tile_condition = nil
+        item.place_as_tile.tile_condition = nil
     end
 end
 
 -- GM-VP C 3 SPACE_AGE ENTITY
 if data.raw['assembling-machine'] then
-    if data.raw['assembling-machine']['electromagnetic-plant'] then
-        data.raw['assembling-machine']['electromagnetic-plant'].effect_receiver = nil
-        data.raw['assembling-machine']['electromagnetic-plant'].crafting_speed = 2.5
-        data.raw['assembling-machine']['electromagnetic-plant'].energy_usage = '872kW'
-        data.raw['assembling-machine']['electromagnetic-plant'].energy_source.emissions_per_minute.pollution = 4
-        local cc = {}
+    local electromagnetic_plant = data.raw['assembling-machine']['electromagnetic-plant']
 
-        if data.raw['assembling-machine']['assembling-machine-3'] and data.raw['assembling-machine']['assembling-machine-3'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['assembling-machine-3'].crafting_categories) do
+    if electromagnetic_plant then
+        electromagnetic_plant.effect_receiver = nil
+        electromagnetic_plant.crafting_speed = 2.5
+        electromagnetic_plant.energy_usage = '872kW'
+        electromagnetic_plant.energy_source.emissions_per_minute.pollution = 4
+        local cc = {}
+        local asm = data.raw['assembling-machine']['assembling-machine-3']
+
+        if asm and asm.crafting_categories then
+            for _, v in pairs(asm.crafting_categories) do
                 table.insert(
                     cc,
                     v
@@ -277,22 +304,28 @@ if data.raw['assembling-machine'] then
             cc,
             'electromagnetics'
         )
-        data.raw['assembling-machine']['electromagnetic-plant'].crafting_categories = cc
+        electromagnetic_plant.crafting_categories = cc
     end
 
-    if data.raw['assembling-machine']['foundry'] then
-        data.raw['assembling-machine']['foundry'].effect_receiver = nil
-        data.raw['assembling-machine']['foundry'].crafting_speed = 6
-        data.raw['assembling-machine']['foundry'].energy_usage = '930kW'
-        data.raw['assembling-machine']['foundry'].energy_source.emissions_per_minute.pollution = 3
+    local foundry = data.raw['assembling-machine']['foundry']
+
+    if foundry then
+        foundry.effect_receiver = nil
+        foundry.crafting_speed = 6
+        foundry.energy_usage = '930kW'
+        foundry.energy_source.emissions_per_minute.pollution = 3
         local cc = {}
 
-        if data.raw['furnace'] and data.raw['furnace']['electric-furnace'] and data.raw['furnace']['electric-furnace'].crafting_categories then
-            for _, v in pairs(data.raw['furnace']['electric-furnace'].crafting_categories) do
-                table.insert(
-                    cc,
-                    v
-                )
+        if data.raw['furnace'] then
+            local electric_furnace = data.raw['furnace']['electric-furnace']
+
+            if electric_furnace and electric_furnace.crafting_categories then
+                for _, v in pairs(electric_furnace.crafting_categories) do
+                    table.insert(
+                        cc,
+                        v
+                    )
+                end
             end
         end
 
@@ -300,18 +333,21 @@ if data.raw['assembling-machine'] then
             cc,
             'metallurgy'
         )
-        data.raw['assembling-machine']['foundry'].crafting_categories = cc
+        foundry.crafting_categories = cc
     end
 
-    if data.raw['assembling-machine']['cryogenic-plant'] then
-        data.raw['assembling-machine']['cryogenic-plant'].crafting_speed = 3
-        data.raw['assembling-machine']['cryogenic-plant'].energy_usage = '1302kW'
-        data.raw['assembling-machine']['cryogenic-plant'].energy_source.emissions_per_minute.pollution = 12
+    local cryogenic_plant = data.raw['assembling-machine']['cryogenic-plant']
+
+    if cryogenic_plant then
+        cryogenic_plant.crafting_speed = 3
+        cryogenic_plant.energy_usage = '1302kW'
+        cryogenic_plant.energy_source.emissions_per_minute.pollution = 12
         local cct = {}
         local cc = {}
+        local oil_refinery = data.raw['assembling-machine']['oil-refinery']
 
-        if data.raw['assembling-machine']['oil-refinery'] and data.raw['assembling-machine']['oil-refinery'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['oil-refinery'].crafting_categories) do
+        if oil_refinery and oil_refinery.crafting_categories then
+            for _, v in pairs(oil_refinery.crafting_categories) do
                 cct[v] = true
                 table.insert(
                     cc,
@@ -320,8 +356,10 @@ if data.raw['assembling-machine'] then
             end
         end
 
-        if data.raw['assembling-machine']['chemical-plant'] and data.raw['assembling-machine']['chemical-plant'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['chemical-plant'].crafting_categories) do
+        local chemical_plant = data.raw['assembling-machine']['chemical-plant']
+
+        if chemical_plant and chemical_plant.crafting_categories then
+            for _, v in pairs(chemical_plant.crafting_categories) do
                 if not cct[v] then
                     cct[v] = true
                     table.insert(
@@ -336,16 +374,20 @@ if data.raw['assembling-machine'] then
             cc,
             'cryogenics'
         )
-        data.raw['assembling-machine']['cryogenic-plant'].crafting_categories = cc
+        cryogenic_plant.crafting_categories = cc
     end
 end
 
 -- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['lab'] and data.raw['lab']['biolab'] then
-    data.raw['lab']['biolab'].science_pack_drain_rate_percent = 100
-    data.raw['lab']['biolab'].researching_speed = 3
-    data.raw['lab']['biolab'].energy_usage = '180kW'
-    data.raw['lab']['biolab'].energy_source.emissions_per_minute = nil
+if data.raw['lab'] then
+    local biolab = data.raw['lab']['biolab']
+
+    if biolab then
+        biolab.science_pack_drain_rate_percent = 100
+        biolab.researching_speed = 3
+        biolab.energy_usage = '180kW'
+        biolab.energy_source.emissions_per_minute = nil
+    end
 end
 
 -- GM-VP C 1 RECYCLER ENTITY
@@ -358,23 +400,33 @@ if data.raw['furnace'] and data.raw['furnace']['recycler'] then
 end
 
 -- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['electric-turret'] and data.raw['electric-turret']['tesla-turret'] then
-    data.raw['electric-turret']['tesla-turret'].energy_source.drain = '250kW'
+if data.raw['electric-turret'] then
+    local tesla_turret = data.raw['electric-turret']['tesla-turret']
+
+    if tesla_turret then
+        tesla_turret.energy_source.drain = '250kW'
+    end
 end
 
 -- GM-VP C 1 SPACE_AGE ENTITY
-if data.raw['chain-active-trigger'] and data.raw['chain-active-trigger']['chain-tesla-turret-chain'] then
-    data.raw['chain-active-trigger']['chain-tesla-turret-chain'].fork_chance = 0.3
+if data.raw['chain-active-trigger'] then
+    local chain_trigger = data.raw['chain-active-trigger']['chain-tesla-turret-chain']
+
+    if chain_trigger then
+        chain_trigger.fork_chance = 0.3
+    end
 end
 
 -- GM-VP C 4 SPACE_AGE MAP_GEN_SETTING
 -- GM-VP H 4 SPACE_AGE PLANET
 if data.raw.planet then
     for _, v in pairs({'vulcanus', 'gleba', 'fulgora', 'aquilo'}) do
-        if data.raw.planet[v] then
-            data.raw.planet[v].map_gen_settings = nil
-            data.raw.planet[v].hidden = true
-            data.raw.planet[v].hidden_in_factoriopedia = true
+        local planet = data.raw.planet[v]
+
+        if planet then
+            planet.map_gen_settings = nil
+            planet.hidden = true
+            planet.hidden_in_factoriopedia = true
         end
     end
 end
@@ -387,23 +439,32 @@ end
 -- GM-VP H 3 SPACE_AGE TILE
 if items['hidden'] then
     for k, v in pairs(items['hidden']) do
-        if data.raw[v] and data.raw[v][k] then
-            data.raw[v][k].hidden = true
-            data.raw[v][k].hidden_in_factoriopedia = true
+        if data.raw[v] then
+            local datum = data.raw[v][k]
+
+            if datum then
+                datum.hidden = true
+                datum.hidden_in_factoriopedia = true
+            end
         end
     end
 end
 
-local nauvis_control = data.raw.planet and data.raw.planet['nauvis'] and data.raw.planet['nauvis'].map_gen_settings and data.raw.planet['nauvis'].map_gen_settings.autoplace_controls
-local nauvis_setting = data.raw.planet and data.raw.planet['nauvis'] and data.raw.planet['nauvis'].map_gen_settings and data.raw.planet['nauvis'].map_gen_settings.autoplace_settings and data.raw.planet['nauvis'].map_gen_settings.autoplace_settings.entity and data.raw.planet['nauvis'].map_gen_settings.autoplace_settings.entity.settings
+local nauvis = data.raw.planet and data.raw.planet['nauvis']
+local nauvis_map_gen = nauvis and nauvis.map_gen_settings
+
+local nauvis_control = nauvis_map_gen and nauvis_map_gen.autoplace_controls
+local nauvis_setting = nauvis_map_gen and nauvis_map_gen.autoplace_settings and nauvis_map_gen.autoplace_settings.entity and nauvis_map_gen.autoplace_settings.entity.settings
 
 -- GM-VP H 12 SPACE_AGE RESOURCE_GENERATION
 if items['hidden_resource'] and data.raw['resource'] then
     for _, v in pairs(items['hidden_resource']) do
-        if data.raw['resource'][v] then
-            data.raw['resource'][v].hidden = true
-            data.raw['resource'][v].hidden_in_factoriopedia = true
-            data.raw['resource'][v].autoplace = nil
+        local resource = data.raw['resource'][v]
+
+        if resource then
+            resource.hidden = true
+            resource.hidden_in_factoriopedia = true
+            resource.autoplace = nil
             nauvis_control[v:gsub('-', '_')] = nil
             nauvis_setting[v] = nil
         end
@@ -413,10 +474,12 @@ end
 -- GM-VP C 4 SPACE_AGE RESOURCE_GENERATION
 if data.raw['resource'] then
     for _, v in pairs({'tungsten-ore', 'scrap'}) do
-        if data.raw['resource'][v] and data.raw['resource'][v].autoplace then
+        local resource = data.raw['resource'][v]
+
+        if resource and resource.autoplace then
             nauvis_control[v:gsub('-', '_')] = {}
             nauvis_setting[v] = {}
-            data.raw['resource'][v].autoplace = resource_autoplace.resource_autoplace_settings{
+            resource.autoplace = resource_autoplace.resource_autoplace_settings{
                 name = v,
                 order = 'b',
                 base_density = 6,
@@ -429,12 +492,14 @@ if data.raw['resource'] then
     end
 
     for _, v in pairs({'lithium-brine', 'fluorine-vent'}) do
-        if data.raw['resource'][v] and data.raw['resource'][v].autoplace then
+        local resource = data.raw['resource'][v]
+
+        if resource and resource.autoplace then
             nauvis_control[v:gsub('-', '_')] = {}
             nauvis_setting[v] = {}
-            data.raw['resource'][v].minable.results[1].amount_min = 10
-            data.raw['resource'][v].minable.results[1].amount_max = 10
-            data.raw['resource'][v].autoplace = resource_autoplace.resource_autoplace_settings{
+            resource.minable.results[1].amount_min = 10
+            resource.minable.results[1].amount_max = 10
+            resource.autoplace = resource_autoplace.resource_autoplace_settings{
                 name = v,
                 order = 'c',
                 base_density = 8.2,
@@ -453,38 +518,50 @@ end
 -- GM-VP H 93 SPACE_AGE TILE
 if data.raw['tile'] then
     for _, v in pairs(data.raw['tile']) do
-        if v.subgroup and (v.subgroup == 'vulcanus-tiles' or v.subgroup == 'gleba-tiles' or v.subgroup == 'gleba-water-tiles' or v.subgroup == 'fulgora-tiles' or v.subgroup == 'aquilo-tiles') then
+        if v.subgroup and (
+            v.subgroup == 'vulcanus-tiles'
+            or v.subgroup == 'gleba-tiles'
+            or v.subgroup == 'gleba-water-tiles'
+            or v.subgroup == 'fulgora-tiles'
+            or v.subgroup == 'aquilo-tiles'
+        ) then
             v.hidden = true
             v.hidden_in_factoriopedia = true
         end
     end
 
     for _, v in pairs({'artificial-yumako-soil', 'artificial-jellynut-soil'}) do
-        if data.raw.tile[v] then
-            data.raw.tile[v].hidden = false
-            data.raw.tile[v].hidden_in_factoriopedia = false
+        local tile = data.raw.tile[v]
+
+        if tile then
+            tile.hidden = false
+            tile.hidden_in_factoriopedia = false
         end
     end
 end
 
 -- GM-VP C 1 SPACE_AGE RECIPE
-if data.raw.recipe['ice-melting'] then
-    data.raw.recipe['ice-melting'].enabled = true
-    data.raw.recipe['ice-melting'].energy_required = 0.5
-    data.raw.recipe['ice-melting'].allow_productivity = false
-    data.raw.recipe['ice-melting'].results = {
+local ice_melting = data.raw.recipe['ice-melting']
+
+if ice_melting then
+    ice_melting.enabled = true
+    ice_melting.energy_required = 0.5
+    ice_melting.allow_productivity = false
+    ice_melting.results = {
         {type = 'fluid', name = 'water', amount = 10}
     }
 end
 
 -- GM-VP A 1 SPACE_AGE RECIPE
-if data.raw.item['ice'] then
+local ice = data.raw.item['ice']
+
+if ice then
     data:extend({{
         type = 'recipe',
         name = 'ice',
         energy_required = 0.5,
         enabled = true,
-        icon = data.raw.item['ice'].icon,
+        icon = ice.icon,
         categories = {
             'chemistry'
         },
@@ -504,12 +581,14 @@ end
 -- GM-VP H 5 QUALITY RESEARCH
 if items['technology'] then
     for t, _ in pairs(items['technology']) do
-        if data.raw.technology[t] then
-            data.raw.technology[t].hidden = true
-            data.raw.technology[t].hidden_in_factoriopedia = true
-            data.raw.technology[t].effects = nil
-            data.raw.technology[t].research_trigger = nil
-            data.raw.technology[t].unit = {
+        local technology = data.raw.technology[t]
+
+        if technology then
+            technology.hidden = true
+            technology.hidden_in_factoriopedia = true
+            technology.effects = nil
+            technology.research_trigger = nil
+            technology.unit = {
                 count = 1000,
                 time = 30,
                 ingredients = {
@@ -524,19 +603,21 @@ end
 -- GM-VP C 39 SPACE_AGE RESEARCH
 if items['technology_reform'] then
     for t, l in pairs(items['technology_reform']) do
-        if data.raw.technology[t] then
+        local technology = data.raw.technology[t]
+
+        if technology then
             for _, c in pairs({'prerequisites', 'effects', 'max_level', 'unit'}) do
                 if l[c] then
-                    data.raw.technology[t][c] = l[c]
+                    technology[c] = l[c]
                 end
             end
 
-            if data.raw.technology[t]['unit'] then
-                data.raw.technology[t].research_trigger = nil
+            if technology['unit'] then
+                technology.research_trigger = nil
 
                 for _, c in pairs({'ingredients', 'count', 'count_formula'}) do
                     if l['unit_' .. c] then
-                        data.raw.technology[t]['unit'][c] = l['unit_' .. c]
+                        technology['unit'][c] = l['unit_' .. c]
                     end
                 end
             end
@@ -549,7 +630,9 @@ end
 if data.raw['lab'] then
     for _, v in pairs(data.raw['lab']) do
         for i = #v.inputs, 1, -1 do
-            if data.raw.item[v.inputs[i]] and data.raw.item[v.inputs[i]].hidden then
+            local item = data.raw.item[v.inputs[i]]
+
+            if item and item.hidden then
                 table.remove(
                     v.inputs,
                     i
@@ -561,10 +644,12 @@ end
 
 for _, v in pairs(data.raw.technology) do
     if v.unit and v.unit.ingredients then
-        for i = #v.unit.ingredients, 1, -1 do
-            if data.raw.item[v.unit.ingredients[i][1]].hidden then
+        local ingredients = v.unit.ingredients
+
+        for i = #ingredients, 1, -1 do
+            if data.raw.item[ingredients[i][1]].hidden then
                 table.remove(
-                    v.unit.ingredients,
+                    ingredients,
                     i
                 )
             end
@@ -572,12 +657,16 @@ for _, v in pairs(data.raw.technology) do
     end
 end
 
-if settings.startup['PHI-MB-MACHINE'].value and settings.startup['PHI-MB-MACHINE'].value > 1 and mbm and data.raw.technology and data.raw.recipe then
-    for i = 2, settings.startup['PHI-MB-MACHINE'].value do
+local machine_count = settings.startup['PHI-MB-MACHINE'].value
+
+if machine_count and machine_count > 1 and mbm and data.raw.technology and data.raw.recipe then
+    for i = 2, machine_count do
         for _, v in pairs({'foundry', 'electromagnetic-plant', 'cryogenic-plant'}) do
-            if mbm[v] and mbm[v].max and mbm[v].max >= i and mbm[v].tech and data.raw.technology[mbm[v].tech] and data.raw.recipe[v .. '-' .. i] then
+            local machine = mbm[v]
+
+            if machine and machine.max and machine.max >= i and machine.tech and data.raw.technology[machine.tech] and data.raw.recipe[v .. '-' .. i] then
                 table.insert(
-                    data.raw.technology[mbm[v].tech].effects,
+                    data.raw.technology[machine.tech].effects,
                     {type = 'unlock-recipe', recipe = v .. '-' .. i}
                 )
             end
@@ -589,9 +678,11 @@ end
 -- GM-VP H 1 QUALITY ITEM
 if items['item'] then
     for i, _ in pairs(items['item']) do
-        if data.raw.item[i] then
-            data.raw.item[i].hidden = true
-            data.raw.item[i].hidden_in_factoriopedia = true
+        local item = data.raw.item[i]
+
+        if item then
+            item.hidden = true
+            item.hidden_in_factoriopedia = true
         end
     end
 end
@@ -600,7 +691,9 @@ end
 -- GM-VP C 63 SPACE_AGE RECIPE
 if items['recipe_reform'] then
     for r, t in pairs(items['recipe_reform']) do
-        if data.raw.recipe[r] then
+        local recipe = data.raw.recipe[r]
+
+        if recipe then
             for k, v in pairs(t) do
                 if k == 'ingredients' or k == 'results' then
                     for _, i in pairs(v) do
@@ -614,7 +707,7 @@ if items['recipe_reform'] then
                     end
                 end
 
-                data.raw.recipe[r][k] = v
+                recipe[k] = v
             end
         end
     end
@@ -624,9 +717,11 @@ end
 -- GM-VP H 1 QUALITY RECIPE
 if items['recipe'] then
     for r, _ in pairs(items['recipe']) do
-        if data.raw.recipe[r] then
-            data.raw.recipe[r].hidden = true
-            data.raw.recipe[r].hidden_in_factoriopedia = true
+        local recipe = data.raw.recipe[r]
+
+        if recipe then
+            recipe.hidden = true
+            recipe.hidden_in_factoriopedia = true
         end
     end
 end
@@ -634,19 +729,23 @@ end
 -- GM-VP C 3 QUALITY MODULE,RECIPE
 for _, v in pairs({'quality-module', 'quality-module-2', 'quality-module-3'}) do
     for _, c in pairs({'module', 'recipe'}) do
-        if data.raw[c][v] then
-            data.raw[c][v].hidden = true
-            data.raw[c][v].hidden_in_factoriopedia = true
+        local datum = data.raw[c][v]
+
+        if datum then
+            datum.hidden = true
+            datum.hidden_in_factoriopedia = true
         end
     end
 end
 
 -- GM-VP H 4 QUALITY QUALITY
 for _, v in pairs({'uncommon', 'rare', 'epic', 'legendary'}) do
-    if data.raw.quality[v] then
-        data.raw.quality[v].next = nil
-        data.raw.quality[v].next_probability = nil
-        data.raw.quality[v].hidden = true
-        data.raw.quality[v].hidden_in_factoriopedia = true
+    local quality = data.raw.quality[v]
+
+    if quality then
+        quality.next = nil
+        quality.next_probability = nil
+        quality.hidden = true
+        quality.hidden_in_factoriopedia = true
     end
 end

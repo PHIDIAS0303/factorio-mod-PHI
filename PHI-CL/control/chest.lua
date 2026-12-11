@@ -3,8 +3,9 @@ local main = {}
 --- @param entity LuaEntity
 function main.build(entity)
     local prototype = entity.prototype
+    local logistic_mode = prototype and prototype.logistic_mode
 
-    if entity.type ~= 'logistic-container' or not prototype or not prototype.logistic_mode or prototype.logistic_mode ~= 'storage' then return end
+    if entity.type ~= 'logistic-container' or logistic_mode ~= 'storage' then return end
 
     local inventory = entity.get_inventory(defines.inventory.chest)
 
@@ -12,12 +13,15 @@ function main.build(entity)
 
     local contents = inventory.get_contents()
 
-    if not contents or #contents ~= 1 or not contents[1].name then return end
+    if not contents or #contents ~= 1 then return end
+
+    local item = contents[1]
+
+    if not item or not item.name then return end
 
     entity.storage_filter = {
-        name = contents[1].name,
-        quality = contents[1].quality
-        or 'normal'
+        name = item.name,
+        quality = item.quality or 'normal'
     }
 end
 

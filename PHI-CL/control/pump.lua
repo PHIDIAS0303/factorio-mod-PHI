@@ -2,14 +2,15 @@ local main = {}
 
 --- @param event EventData.on_player_cheat_mode_enabled
 function main.recipe_hidden(event)
-    local status = game.players[event.player_index].cheat_mode
-    local recipe = game.players[event.player_index].force.recipes
+    local player = game.players[event.player_index]
+    local status = player.cheat_mode
+    local recipes = player.force.recipes
 
     for _, v in pairs(prototypes.fluid) do
         local fn = 'super-pump-' .. v.name
 
-        if recipe[fn] then
-            recipe[fn].enabled = status
+        if recipes[fn] then
+            recipes[fn].enabled = status
         end
     end
 end

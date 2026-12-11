@@ -72,15 +72,13 @@ function main.calc(entity)
         limit = 1
     }[1]
 
-    local pickup_length = sqrt(
-        (pickup_position.x - position.x) ^ 2 +
-        (pickup_position.y - position.y) ^ 2
-    )
+    local pickup_dx = pickup_position.x - position.x
+    local pickup_dy = pickup_position.y - position.y
+    local drop_dx = drop_position.x - position.x
+    local drop_dy = drop_position.y - position.y
 
-    local drop_length = sqrt(
-        (drop_position.x - position.x) ^ 2 +
-        (drop_position.y - position.y) ^ 2
-    )
+    local pickup_length = sqrt(pickup_dx ^ 2 + pickup_dy ^ 2)
+    local drop_length = sqrt(drop_dx ^ 2 + drop_dy ^ 2)
 
     local stack_size = entity.inserter_stack_size_override == 0
     and (
@@ -109,10 +107,8 @@ function main.calc(entity)
                             min(
                                 1,
                                 (
-                                    (pickup_position.x - position.x) *
-                                    (drop_position.x - position.x) +
-                                    (pickup_position.y - position.y) *
-                                    (drop_position.y - position.y)
+                                    pickup_dx * drop_dx +
+                                    pickup_dy * drop_dy
                                 ) /
                                 pickup_length /
                                 drop_length

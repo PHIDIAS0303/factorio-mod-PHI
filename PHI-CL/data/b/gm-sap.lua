@@ -21,40 +21,52 @@ end
 -- GM-SAP C 4 SPACE_AGE ENTITY
 if data.raw['asteroid-chunk'] and data.raw.item then
     for _, chunk in pairs({'carbonic-asteroid-chunk', 'metallic-asteroid-chunk', 'promethium-asteroid-chunk', 'oxide-asteroid-chunk'}) do
-        if data.raw['asteroid-chunk'][chunk] and data.raw['asteroid-chunk'][chunk].minable then
-            data.raw['asteroid-chunk'][chunk].minable.count = (data.raw['asteroid-chunk'][chunk].minable.count or 1) * 4
+        local asteroid_chunk = data.raw['asteroid-chunk'][chunk]
+
+        if asteroid_chunk and asteroid_chunk.minable then
+            asteroid_chunk.minable.count = (asteroid_chunk.minable.count or 1) * 4
         end
 
-        if data.raw.item[chunk] then
-            data.raw.item[chunk].stack_size = data.raw['inserter']['stack-inserter'].max_belt_stack_size
+        local item = data.raw.item[chunk]
+
+        if item then
+            item.stack_size = data.raw['inserter']['stack-inserter'].max_belt_stack_size
         end
     end
 end
 
 -- GM-SAP C 1 SPACE_AGE ENTITY
-if data.raw['space-platform-hub'] and data.raw['space-platform-hub']['space-platform-hub'] then
-    data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier = math.max(
-        2,
-        data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier
-        or 0
-    )
-    data.raw['space-platform-hub']['space-platform-hub'].inventory_size = math.max(
-        119,
-        data.raw['space-platform-hub']['space-platform-hub'].inventory_size
-        or 0
-    )
+if data.raw['space-platform-hub'] then
+    local hub = data.raw['space-platform-hub']['space-platform-hub']
+
+    if hub then
+        hub.platform_repair_speed_modifier = math.max(
+            2,
+            hub.platform_repair_speed_modifier
+            or 0
+        )
+        hub.inventory_size = math.max(
+            119,
+            hub.inventory_size
+            or 0
+        )
+    end
 end
 
 -- GM-SAP C 1 SPACE_AGE TILE
-if data.raw.tile['space-platform-foundation'] then
-    data.raw.tile['space-platform-foundation'].max_health = (data.raw.tile['space-platform-foundation'].max_health or 0) * 2
+local foundation_tile = data.raw.tile['space-platform-foundation']
+
+if foundation_tile then
+    foundation_tile.max_health = (foundation_tile.max_health or 0) * 2
 end
 
 -- GM-SAP C 1 SPACE_AGE ITEM
-if data.raw.item['space-platform-foundation'] then
-    data.raw.item['space-platform-foundation'].stack_size = math.max(
+local foundation_item = data.raw.item['space-platform-foundation']
+
+if foundation_item then
+    foundation_item.stack_size = math.max(
         100,
-        data.raw.item['space-platform-foundation'].stack_size
+        foundation_item.stack_size
         or 0
     )
 end
@@ -102,7 +114,9 @@ data:extend({{
 
 -- GM C 3 SPACE_AGE ENTITY
 if data.raw['assembling-machine'] then
-    if data.raw['assembling-machine']['electromagnetic-plant'] then
+    local electromagnetic_plant = data.raw['assembling-machine']['electromagnetic-plant']
+
+    if electromagnetic_plant then
         local cct = {}
         local cc = {}
 
@@ -124,25 +138,31 @@ if data.raw['assembling-machine'] then
             end
         end
 
-        data.raw['assembling-machine']['electromagnetic-plant'].crafting_categories = cc
+        electromagnetic_plant.crafting_categories = cc
     end
 
-    if data.raw['assembling-machine']['foundry'] then
+    local foundry = data.raw['assembling-machine']['foundry']
+
+    if foundry then
         local cct = {}
         local cc = {}
 
-        if data.raw['furnace'] and data.raw['furnace']['electric-furnace'] and data.raw['furnace']['electric-furnace'].crafting_categories then
-            for _, v in pairs(data.raw['furnace']['electric-furnace'].crafting_categories) do
-                cct[v] = true
-                table.insert(
-                    cc,
-                    v
-                )
+        if data.raw['furnace'] then
+            local electric_furnace = data.raw['furnace']['electric-furnace']
+
+            if electric_furnace and electric_furnace.crafting_categories then
+                for _, v in pairs(electric_furnace.crafting_categories) do
+                    cct[v] = true
+                    table.insert(
+                        cc,
+                        v
+                    )
+                end
             end
         end
 
-        if data.raw['assembling-machine']['foundry'].crafting_categories then
-            for _, v in pairs(data.raw['assembling-machine']['foundry'].crafting_categories) do
+        if foundry.crafting_categories then
+            for _, v in pairs(foundry.crafting_categories) do
                 if not cct[v] then
                     cct[v] = true
                     table.insert(
@@ -153,10 +173,12 @@ if data.raw['assembling-machine'] then
             end
         end
 
-        data.raw['assembling-machine']['foundry'].crafting_categories = cc
+        foundry.crafting_categories = cc
     end
 
-    if data.raw['assembling-machine']['cryogenic-plant'] then
+    local cryogenic_plant = data.raw['assembling-machine']['cryogenic-plant']
+
+    if cryogenic_plant then
         local cct = {}
         local cc = {}
 
@@ -178,6 +200,6 @@ if data.raw['assembling-machine'] then
             end
         end
 
-        data.raw['assembling-machine']['cryogenic-plant'].crafting_categories = cc
+        cryogenic_plant.crafting_categories = cc
     end
 end

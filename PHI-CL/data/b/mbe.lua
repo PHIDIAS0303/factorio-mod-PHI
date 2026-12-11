@@ -12,14 +12,20 @@ local mod_tint = {
 if not settings.startup['PHI-MB'].value then return end
 if settings.startup['PHI-MB-ENERGY'].value <= 1 then return end
 
+local phi_mb_energy = tonumber(settings.startup['PHI-MB-ENERGY'].value)
+
 -- MBE C 1 BASE FLUID
-if data.raw['fluid'] and data.raw['fluid']['steam'] then
-    data.raw['fluid']['steam'].max_temperature = math.max(
-        settings.startup['PHI-MB-ENERGY'].value > 1
-        and 2000
-        or 500,
-        data.raw['fluid']['steam'].max_temperature
-    )
+if data.raw['fluid'] then
+    local steam = data.raw['fluid']['steam']
+
+    if steam then
+        steam.max_temperature = math.max(
+            phi_mb_energy > 1
+            and 2000
+            or 500,
+            steam.max_temperature
+        )
+    end
 end
 
 -- MBE A 7 BASE RESEARCH
@@ -27,7 +33,7 @@ for i = 1, 7 do
     data:extend({{
         type = 'technology',
         name = 'compound-energy-' .. i,
-        enabled = i <= tonumber(settings.startup['PHI-MB-ENERGY'].value),
+        enabled = i <= phi_mb_energy,
         prerequisites = i > 1
         and {'compound-energy-' .. (i - 1)}
         or {'solar-energy', 'advanced-circuit', 'electric-energy-accumulators'},
@@ -83,17 +89,23 @@ function main_entity(source, tier)
     end
 
     if item.energy_source then
+        local energy_source = item.energy_source
+
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
-            if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and item.energy_source[v] then
-                item.energy_source[v] = tonumber(string.match(item.energy_source[v], '[%d%.]+')) *
+            local value = energy_source[v]
+
+            if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and value then
+                energy_source[v] = tonumber(string.match(value, '[%d%.]+')) *
                 (2 ^ (tier - source.min + 1)) ..
-                string.match(item.energy_source[v], '%a+')
+                string.match(value, '%a+')
             end
         end
 
-        if item.energy_source.emissions_per_minute then
-            for k, _ in pairs(item.energy_source.emissions_per_minute) do
-                item.energy_source.emissions_per_minute[k] = item.energy_source.emissions_per_minute[k] *
+        local emissions = energy_source.emissions_per_minute
+
+        if emissions then
+            for k, _ in pairs(emissions) do
+                emissions[k] = emissions[k] *
                 (2 ^ (tier - source.min + 1))
             end
         end
@@ -124,15 +136,23 @@ function main_entity(source, tier)
         end
 
     elseif source.type == 'accumulator' then
+        local energy_source = item.energy_source
+
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
-            item.energy_source[v] = item.energy_source[v]
-            and ((tonumber(string.match(item.energy_source[v], '[%d%.]+')) * (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) .. string.match(item.energy_source[v], '%a+')))
+            local value = energy_source[v]
+
+            energy_source[v] = value
+            and ((tonumber(string.match(value, '[%d%.]+')) * (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) .. string.match(value, '%a+')))
             or nil
         end
 
-        if item['chargable_graphics'] then
-            if item['chargable_graphics']['picture'] and item['chargable_graphics']['picture'].layers then
-                for _, l in pairs(item['chargable_graphics']['picture'].layers) do
+        local chargable_graphics = item['chargable_graphics']
+
+        if chargable_graphics then
+            local picture = chargable_graphics['picture']
+
+            if picture and picture.layers then
+                for _, l in pairs(picture.layers) do
                     if not l.draw_as_glow then
                         l.tint = mod_tint[tier]
                     end
@@ -140,8 +160,10 @@ function main_entity(source, tier)
             end
 
             for _, c in pairs({'charge_animation', 'discharge_animation'}) do
-                if item['chargable_graphics'][c] and item['chargable_graphics'][c].layers then
-                    for _, l in pairs(item['chargable_graphics'][c].layers) do
+                local animation = chargable_graphics[c]
+
+                if animation and animation.layers then
+                    for _, l in pairs(animation.layers) do
                         if l.layers then
                             for _, ll in pairs(l.layers) do
                                 if not ll.draw_as_glow then
@@ -159,19 +181,29 @@ function main_entity(source, tier)
         end
 
     elseif source.type == 'boiler' then
-        item.energy_consumption = tostring(tonumber(string.match(item.energy_consumption, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.energy_consumption, '%a+')
-        item.target_temperature = 15 + (item.target_temperature - 15) * (2 * (tier - source.min + 1))
+        local energy_consumption = item.energy_consumption
+        local multiplier = 2 * (tier - source.min + 1)
+
+        item.energy_consumption = tostring(tonumber(string.match(energy_consumption, '[%d%.]+')) * multiplier) .. string.match(energy_consumption, '%a+')
+        item.target_temperature = 15 + (item.target_temperature - 15) * multiplier
 
         if source.name == 'heat-exchanger' then
-            item.energy_source.min_working_temperature = 15 + (item.energy_source.min_working_temperature - 15) * (2 * (tier - source.min + 1))
-            item.energy_source.max_temperature = item.energy_source.max_temperature * (2 * (tier - source.min + 1))
-            item.energy_source.max_transfer = tostring(tonumber(string.match(item.energy_source.max_transfer, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.energy_source.max_transfer, '%a+')
+            local energy_source = item.energy_source
+            local max_transfer = energy_source.max_transfer
+
+            energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * multiplier
+            energy_source.max_temperature = energy_source.max_temperature * multiplier
+            energy_source.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier) .. string.match(max_transfer, '%a+')
         end
 
-        if item['pictures'] then
+        local pictures = item['pictures']
+
+        if pictures then
             for _, c in pairs({'north', 'east', 'south', 'west'}) do
-                if item['pictures'][c] and item['pictures'][c].structure and item['pictures'][c].structure.layers then
-                    for _, l in pairs(item['pictures'][c].structure.layers) do
+                local structure = pictures[c] and pictures[c].structure
+
+                if structure and structure.layers then
+                    for _, l in pairs(structure.layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
@@ -181,17 +213,25 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'generator') then
-        item.max_power_output = item.max_power_output
-        and ((tonumber(string.match(item.max_power_output, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.max_power_output, '%a+'))
+        local max_power_output = item.max_power_output
+        local maximum_temperature = item.maximum_temperature
+        local multiplier = 2 * (tier - source.min + 1)
+
+        item.max_power_output = max_power_output
+        and ((tonumber(string.match(max_power_output, '[%d%.]+')) * multiplier) .. string.match(max_power_output, '%a+'))
         or nil
-        item.maximum_temperature = item.maximum_temperature
-        and (15 + (item.maximum_temperature - 15) * (2 * (tier - source.min + 1)))
+        item.maximum_temperature = maximum_temperature
+        and (15 + (maximum_temperature - 15) * multiplier)
         or nil
 
-        if item['pictures'] then
+        local pictures = item['pictures']
+
+        if pictures then
             for _, c in pairs({'north', 'east'}) do
-                if item['pictures'][c] and item['pictures'][c].animation and item['pictures'][c].animation.layers then
-                    for _, l in pairs(item['pictures'][c].animation.layers) do
+                local animation = pictures[c] and pictures[c].animation
+
+                if animation and animation.layers then
+                    for _, l in pairs(animation.layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
@@ -201,12 +241,18 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'reactor') then
-        item.consumption = tostring(tonumber(string.match(item.consumption, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.consumption, '%a+')
-        item.heat_buffer.max_temperature = item.heat_buffer.max_temperature * (2 * (tier - source.min + 1))
-        item.heat_buffer.max_transfer = tostring(tonumber(string.match(item.heat_buffer.max_transfer, '[%d%.]+')) * (2 * (tier - source.min + 1)))  .. string.match(item.heat_buffer.max_transfer, '%a+')
+        local consumption = item.consumption
+        local heat_buffer = item.heat_buffer
+        local max_transfer = heat_buffer.max_transfer
+        local multiplier = 2 * (tier - source.min + 1)
+        local picture = item['picture']
 
-        if item['picture'] and item['picture'].layers then
-            for _, l in pairs(item['picture'].layers) do
+        item.consumption = tostring(tonumber(string.match(consumption, '[%d%.]+')) * multiplier) .. string.match(consumption, '%a+')
+        heat_buffer.max_temperature = heat_buffer.max_temperature * multiplier
+        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier)  .. string.match(max_transfer, '%a+')
+
+        if picture and picture.layers then
+            for _, l in pairs(picture.layers) do
                 if not l.draw_as_shadow then
                     l.tint = mod_tint[tier]
                 end
@@ -214,11 +260,15 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'fusion-reactor') then
-        item.power_input = tostring(tonumber(string.match(item.power_input, '[%d%.]+')) * (2 * (tier - source.min + 1))) .. string.match(item.power_input, '%a+')
-        item.max_fluid_usage = item.max_fluid_usage * (2 * (tier - source.min + 1))
+        local power_input = item.power_input
+        local multiplier = 2 * (tier - source.min + 1)
+        local structure = item['graphics_set'] and item['graphics_set']['structure']
 
-        if item['graphics_set'] and item['graphics_set']['structure'] and item['graphics_set']['structure'].layers then
-            for _, l in pairs(item['graphics_set']['structure'].layers) do
+        item.power_input = tostring(tonumber(string.match(power_input, '[%d%.]+')) * multiplier) .. string.match(power_input, '%a+')
+        item.max_fluid_usage = item.max_fluid_usage * multiplier
+
+        if structure and structure.layers then
+            for _, l in pairs(structure.layers) do
                 if not l.draw_as_shadow then
                     l.tint = mod_tint[tier]
                 end
@@ -228,10 +278,14 @@ function main_entity(source, tier)
     elseif (source.type == 'fusion-generator') then
         item.max_fluid_usage = item.max_fluid_usage * (2 * (tier - source.min + 1))
 
-        if item['graphics_set'] then
+        local graphics_set = item['graphics_set']
+
+        if graphics_set then
             for _, c in pairs({'north_graphics_set', 'east_graphics_set', 'south_graphics_set', 'west_graphics_set'}) do
-                if item['graphics_set'][c] and item['graphics_set'][c].animation and item['graphics_set'][c].animation.layers then
-                    for _, l in pairs(item['graphics_set'][c].animation.layers) do
+                local animation = graphics_set[c] and graphics_set[c].animation
+
+                if animation and animation.layers then
+                    for _, l in pairs(animation.layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
@@ -241,18 +295,26 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'heat-pipe') then
-        if item['connection_sprites'] then
+        local connection_sprites = item['connection_sprites']
+
+        if connection_sprites then
             for _, c in pairs({'single', 'straight_vertical', 'straight_horizontal', 'corner_right_up', 'corner_left_up', 'corner_right_down', 'corner_left_down', 't_up', 't_down', 't_right', 't_left', 'cross', 'ending_up', 'ending_down', 'ending_right', 'ending_left'}) do
-                if item['connection_sprites'][c] then
-                    for _, l in pairs(item['connection_sprites'][c]) do
+                local sprites = connection_sprites[c]
+
+                if sprites then
+                    for _, l in pairs(sprites) do
                         l.tint = mod_tint[tier]
                     end
                 end
             end
         end
 
-        item.heat_buffer.max_temperature = item.heat_buffer.max_temperature * (2 * (tier - source.min + 1))
-        item.heat_buffer.max_transfer = tostring(tonumber(string.match(item.heat_buffer.max_transfer, '[%d%.]+')) * (2 * (tier - source.min + 1)))  .. string.match(item.heat_buffer.max_transfer, '%a+')
+        local heat_buffer = item.heat_buffer
+        local max_transfer = heat_buffer.max_transfer
+        local multiplier = 2 * (tier - source.min + 1)
+
+        heat_buffer.max_temperature = heat_buffer.max_temperature * multiplier
+        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier)  .. string.match(max_transfer, '%a+')
     end
 
     if item.icons and item.icons[1] then
@@ -310,16 +372,16 @@ function main_item(source, tier)
     item.name = source.name .. (tier > 1 and ('-' .. tier) or '')
     item['place_result'] = item.name
 
-    if item.icons and item.icons[1] then
-        item.icons[1].tint = mod_tint[tier]
+    local icons = item.icons
+
+    if icons and icons[1] then
+        icons[1].tint = mod_tint[tier]
 
     elseif item.icon then
         item.icons = {
             {
                 icon = item.icon,
-                icon_size = item.icon_size
-                and item.icon_size
-                or nil,
+                icon_size = item.icon_size,
                 tint = mod_tint[tier]
             }
         }
@@ -397,14 +459,16 @@ function main_recipe(source, tier)
         {type = 'item', name = recipe.name, amount = 1}
     }
     recipe.main_product = recipe.name
+    local entity = data.raw[source.type][recipe.name]
+
     recipe.localised_name = {
         '?',
-        data.raw[source.type][recipe.name].localised_name,
+        entity.localised_name,
         ''
     }
     recipe.localised_description = {
         '?',
-        data.raw[source.type][recipe.name].localised_description,
+        entity.localised_description,
         ''
     }
 
@@ -412,18 +476,21 @@ function main_recipe(source, tier)
 end
 
 function main_replace_group(source)
-    if not data.raw[source.type][source.ref_name].fast_replaceable_group then
-        data.raw[source.type][source.ref_name].fast_replaceable_group = source.ref_name
+    local entity = data.raw[source.type]
+    local base = entity[source.ref_name]
+
+    if not base.fast_replaceable_group then
+        base.fast_replaceable_group = source.ref_name
     end
 
     if source.max > 2 then
-        data.raw[source.type][source.name .. '-' .. 2].fast_replaceable_group = data.raw[source.type][source.ref_name].fast_replaceable_group
+        entity[source.name .. '-' .. 2].fast_replaceable_group = base.fast_replaceable_group
     end
 
     if source.max <= source.min then return end
 
     for j=source.min + 1, source.max do
-        data.raw[source.type][source.name .. '-' .. j].fast_replaceable_group = data.raw[source.type][source.name .. '-' .. (j - 1)].fast_replaceable_group
+        entity[source.name .. '-' .. j].fast_replaceable_group = entity[source.name .. '-' .. (j - 1)].fast_replaceable_group
     end
 end
 
@@ -445,7 +512,9 @@ for _, v in pairs(items) do
     v.type = v.type
     or v.name
 
-    if v.mod and mods[v.mod] and v.max >= v.min and data.raw[v.type] and data.raw[v.type][v.ref_name] and not data.raw[v.type][v.ref_name].hidden then
+    local entity = data.raw[v.type] and data.raw[v.type][v.ref_name]
+
+    if v.mod and mods[v.mod] and v.max >= v.min and entity and not entity.hidden then
         v.category = v.category
         or 'item'
         v.tech = v.tech

@@ -13,14 +13,16 @@ if not settings.startup['PHI-CT'].value then return end
 -- CT U 3 BASE ITEM
 -- CT A 3 BASE RECIPE
 for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) do
-    if data.raw['item'][v] then
-        data.raw['item'][v].hidden = false
-        data.raw['item'][v].hidden_in_factoriopedia = false
-        local name = data.raw['item'][v].name
+    local item = data.raw['item'][v]
+
+    if item then
+        item.hidden = false
+        item.hidden_in_factoriopedia = false
+        local item_name = item.name
 
         data:extend({{
             type = 'recipe',
-            name = name,
+            name = item_name,
             energy_required = 2,
             enabled = true,
             categories = {
@@ -30,9 +32,9 @@ for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) d
             hidden_in_factoriopedia = true,
             ingredients = {},
             results = {
-                {type = 'item', name = name, amount = 1}
+                {type = 'item', name = item_name, amount = 1}
             },
-            main_product = name
+            main_product = item_name
         }})
     end
 end
@@ -40,20 +42,24 @@ end
 -- CT C 1 BASE ENTITY,ITEM
 -- CT A 1 BASE RECIPE
 if data.raw['linked-container'] and data.raw['linked-container']['linked-chest'] then
-    data.raw['item']['linked-chest'].subgroup = 'storage'
-    data.raw['item']['linked-chest'].order = 'a[items]-d[linked-chest]'
-    data.raw['item']['linked-chest'].stack_size = 50
+    local item = data.raw['item']['linked-chest']
+    local entity = data.raw['linked-container']['linked-chest']
+    local steel_chest = data.raw['container']['steel-chest']
 
-    data.raw['linked-container']['linked-chest'].circuit_connector = table.deepcopy(data.raw['container']['steel-chest'].circuit_connector)
-    data.raw['linked-container']['linked-chest'].circuit_wire_max_distance = data.raw['container']['steel-chest'].circuit_wire_max_distance
-    data.raw['linked-container']['linked-chest'].inventory_type = 'with_filters_and_bar'
-    data.raw['linked-container']['linked-chest'].inventory_size = data.raw['container']['steel-chest'].inventory_size
-    data.raw['linked-container']['linked-chest'].gui_mode = 'all'
-    data.raw['linked-container']['linked-chest'].surface_conditions = nil
+    item.subgroup = 'storage'
+    item.order = 'a[items]-d[linked-chest]'
+    item.stack_size = 50
+
+    entity.circuit_connector = table.deepcopy(steel_chest.circuit_connector)
+    entity.circuit_wire_max_distance = steel_chest.circuit_wire_max_distance
+    entity.inventory_type = 'with_filters_and_bar'
+    entity.inventory_size = steel_chest.inventory_size
+    entity.gui_mode = 'all'
+    entity.surface_conditions = nil
 
     data:extend({{
         type = 'recipe',
-        name = 'linked-chest',
+        name = entity.name,
         energy_required = 2,
         enabled = true,
         categories = {
@@ -62,12 +68,12 @@ if data.raw['linked-container'] and data.raw['linked-container']['linked-chest']
         hidden = true,
         hidden_in_factoriopedia = true,
         ingredients = {
-            {type = 'item', name = 'steel-chest', amount = 1}
+            {type = 'item', name = steel_chest.name, amount = 1}
         },
         results = {
-            {type = 'item', name = 'linked-chest', amount = 1}
+            {type = 'item', name = entity.name, amount = 1}
         },
-        main_product = 'linked-chest'
+        main_product = entity.name
     }})
 end
 
@@ -150,13 +156,14 @@ if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface
         local entity = table.deepcopy(data.raw['electric-energy-interface']['electric-energy-interface'])
         entity.name = item.name
         entity.minable.result = item.name
-        entity.energy_source.usage_priority = v == 'passive'
+        local ees = entity.energy_source
+        ees.usage_priority = v == 'passive'
         and 'tertiary'
         or 'primary-input'
-        entity.energy_source.emissions_per_minute = {pollution = 0}
-        entity.energy_source.input_flow_limit = '1PW'
-        entity.energy_source.output_flow_limit = '0W'
-        entity.energy_source.buffer_capacity = '1PJ'
+        ees.emissions_per_minute = {pollution = 0}
+        ees.input_flow_limit = '1PW'
+        ees.output_flow_limit = '0W'
+        ees.buffer_capacity = '1PJ'
         entity.energy_production = '0W'
         entity.energy_usage = '1PW'
         entity.gui_mode = 'none'
@@ -187,11 +194,13 @@ end
 
 -- CT C 1 BASE ARMOR_EQUIPMENT
 if data.raw['electric-energy-interface-equipment'] and data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'] then
-    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.usage_priority = 'primary-output'
-    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.input_flow_limit = '0W'
-    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.output_flow_limit = '1PW'
-    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.buffer_capacity = '1PJ'
-    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].gui_mode = 'none'
+    local equipment = data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment']
+    local ees = equipment.energy_source
+    ees.usage_priority = 'primary-output'
+    ees.input_flow_limit = '0W'
+    ees.output_flow_limit = '1PW'
+    ees.buffer_capacity = '1PJ'
+    equipment.gui_mode = 'none'
 end
 
 -- CT A 1 BASE ENTITY,ITEM,RECIPE
@@ -288,8 +297,9 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
 
     if entity.pictures then
         for _, d in pairs({'rotated', 'sloped'}) do
-            if entity.pictures[d] and entity.pictures[d].layers then
-                for _, l in pairs(entity.pictures[d].layers) do
+            local pictures = entity.pictures[d]
+            if pictures and pictures.layers then
+                for _, l in pairs(pictures.layers) do
                     if not l.draw_as_shadow then
                         l.apply_runtime_tint = true
                         l.tint = mod_tint[8]

@@ -19,20 +19,27 @@ for _, force in pairs(game.forces) do
                     local vn = (v.ref_name
                     or v.name) ..
                     '-' .. j
+                    local technology = technologies['compound-energy-' .. j]
+                    local recipe = recipes[vn]
 
-                    if ((not technologies['compound-energy-' .. j]) or technologies['compound-energy-' .. j].researched) and recipes[vn] then
-                        recipes[vn].enabled = true
-                        recipes[vn].reload()
+                    if (not technology or technology.researched) and recipe then
+                        recipe.enabled = true
+                        recipe.reload()
                     end
                 end
 
-            elseif not technologies[v.tech] or technologies[v.tech].researched then
-                for j=v.min, v.max, 1 do
-                    local vn = (v.ref_name or v.name) .. '-' .. j
+            else
+                local technology = technologies[v.tech]
 
-                    if recipes[vn] then
-                        recipes[vn].enabled = true
-                        recipes[vn].reload()
+                if not technology or technology.researched then
+                    for j=v.min, v.max, 1 do
+                        local vn = (v.ref_name or v.name) .. '-' .. j
+                        local recipe = recipes[vn]
+
+                        if recipe then
+                            recipe.enabled = true
+                            recipe.reload()
+                        end
                     end
                 end
             end
@@ -44,15 +51,19 @@ for _, force in pairs(game.forces) do
         or 'base'
 
         if v.mod and mods[v.mod] and v.max >= (v.min or 2) then
-            if not technologies[v.tech] or technologies[v.tech].researched then
+            local technology = technologies[v.tech]
+
+            if not technology or technology.researched then
                 for j=v.min, v.max, 1 do
                     local vn = (v.ref_name
                     or v.name) ..
-                    '-' .. j
+                    '-' ..
+                    j
+                    local recipe = recipes[vn]
 
-                    if recipes[vn] then
-                        recipes[vn].enabled = true
-                        recipes[vn].reload()
+                    if recipe then
+                        recipe.enabled = true
+                        recipe.reload()
                     end
                 end
             end
@@ -65,16 +76,20 @@ for _, force in pairs(game.forces) do
 
         if v.mod and mods[v.mod] and v.max >= (v.min or 2) then
             v.category = 'equipment'
+            local technology = technologies[v.tech]
 
-            if not technologies[v.tech] or technologies[v.tech].researched then
+            if not technology or technology.researched then
                 for j=v.min, v.max, 1 do
                     local vn = (v.ref_name
                     or v.name) ..
-                    '-' .. j .. '-equipment'
+                    '-' ..
+                    j ..
+                    '-equipment'
+                    local recipe = recipes[vn]
 
-                    if recipes[vn] then
-                        recipes[vn].enabled = true
-                        recipes[vn].reload()
+                    if recipe then
+                        recipe.enabled = true
+                        recipe.reload()
                     end
                 end
             end
@@ -82,52 +97,74 @@ for _, force in pairs(game.forces) do
     end
 
     if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value then
-        if technologies['power-armor-mk2'] and technologies['power-armor-mk2'].researched and recipes['power-armor-mk3'] then
-            recipes['power-armor-mk3'].enabled = true
-            recipes['power-armor-mk3'].reload()
+        local power_armor = technologies['power-armor-mk2']
+        local power_armor_recipe = recipes['power-armor-mk3']
+
+        if power_armor and power_armor.researched and power_armor_recipe then
+            power_armor_recipe.enabled = true
+            power_armor_recipe.reload()
         end
 
-        if technologies['mech-armor'] and technologies['mech-armor'].researched and recipes['mech-armor-mk2'] then
-            recipes['mech-armor-mk2'].enabled = true
-            recipes['mech-armor-mk2'].reload()
+        local mech_armor = technologies['mech-armor']
+        local mech_armor_recipe = recipes['mech-armor-mk2']
+
+        if mech_armor and mech_armor.researched and mech_armor_recipe then
+            mech_armor_recipe.enabled = true
+            mech_armor_recipe.reload()
         end
     end
 
     if (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value) or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '') then
-        if technologies['steel-processing'] and technologies['steel-processing'].researched then
-            if recipes['trash-chest'] then
-                recipes['trash-chest'].enabled = true
-                recipes['trash-chest'].reload()
-            end
+        local steel_processing = technologies['steel-processing']
+        local trash_chest = recipes['trash-chest']
+
+        if steel_processing and steel_processing.researched and trash_chest then
+            trash_chest.enabled = true
+            trash_chest.reload()
         end
 
-        if technologies['automation'] and technologies['automation'].researched and recipes['trash-pipe'] then
-            recipes['trash-pipe'].enabled = true
-            recipes['trash-pipe'].reload()
+        local automation = technologies['automation']
+        local trash_pipe = recipes['trash-pipe']
+
+        if automation and automation.researched and trash_pipe then
+            trash_pipe.enabled = true
+            trash_pipe.reload()
         end
 
-        if technologies['heating-tower'] and technologies['heating-tower'].researched and recipes['electric-heating-tower'] then
-            recipes['electric-heating-tower'].enabled = true
-            recipes['electric-heating-tower'].reload()
+        local heating_tower = technologies['heating-tower']
+        local electric_heating_tower = recipes['electric-heating-tower']
+
+        if heating_tower and heating_tower.researched and electric_heating_tower then
+            electric_heating_tower.enabled = true
+            electric_heating_tower.reload()
         end
 
-        if technologies['rocket-silo'] and technologies['rocket-silo'].researched and recipes['proxy-cargo-landing-chest'] then
-            recipes['proxy-cargo-landing-chest'].enabled = true
-            recipes['proxy-cargo-landing-chest'].reload()
+        local rocket_silo = technologies['rocket-silo']
+        local proxy_cargo_landing_chest = recipes['proxy-cargo-landing-chest']
+
+        if rocket_silo and rocket_silo.researched and proxy_cargo_landing_chest then
+            proxy_cargo_landing_chest.enabled = true
+            proxy_cargo_landing_chest.reload()
         end
 
         for _, v in pairs({{'logistics', 'loader'}, {'logistics-2', 'fast-loader'}, {'logistics-3', 'express-loader'}, {'turbo-transport-belt', 'turbo-loader'}}) do
-            if technologies[v[1]] and technologies[v[1]].researched and recipes[v[2]] then
-                recipes[v[2]].enabled = true
-                recipes[v[2]].reload()
+            local technology = technologies[v[1]]
+            local recipe = recipes[v[2]]
+
+            if technology and technology.researched and recipe then
+                recipe.enabled = true
+                recipe.reload()
             end
         end
     end
 
     if settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP' then
-        if technologies['space-science-pack'] and technologies['space-science-pack'].researched and recipes['satellite'] then
-            recipes['satellite'].enabled = true
-            recipes['satellite'].reload()
+        local space_science_pack = technologies['space-science-pack']
+        local satellite = recipes['satellite']
+
+        if space_science_pack and space_science_pack.researched and satellite then
+            satellite.enabled = true
+            satellite.reload()
         end
     end
 end

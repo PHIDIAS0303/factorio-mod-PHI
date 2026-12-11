@@ -1,11 +1,13 @@
 
 if not settings.startup['PHI-MI'].value then return end
 
+local mi_robot_energy = settings.startup['PHI-MI-ROBOT-ENERGY'].value
+
 -- MI C 2 BASE ENTITY
 for _, t in pairs({'construction-robot', 'logistic-robot'}) do
     if data.raw[t] then
         for _, v in pairs(data.raw[t]) do
-            if settings.startup['PHI-MI-ROBOT-ENERGY'].value then
+            if mi_robot_energy then
                 v.energy_per_tick = v.energy_per_tick
                 and '0J'
                 or nil
