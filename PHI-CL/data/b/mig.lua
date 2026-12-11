@@ -9,6 +9,30 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
+local function merge_allowed_list(field, values)
+    if not field or not values then return end
+
+    local merged = {}
+
+    for k, v in pairs(field) do
+        local name = v == true
+        and k
+        or v
+
+        if name then
+            merged[name] = true
+        end
+    end
+
+    for _, value in ipairs(values) do
+        if not merged[value] then
+            merged[value] = true
+        end
+    end
+
+    field = merged
+end
+
 if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
 and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
 
@@ -1164,17 +1188,19 @@ if data.raw['agricultural-tower'] then
             entity.module_slots
             or 0
         )
-        entity.allowed_effects = {
+
+        merge_allowed_list(entity['allowed_effects'], {
             'speed',
             'productivity',
             'consumption',
             'pollution'
-        }
-        entity.allowed_module_categories = {
+        })
+
+        merge_allowed_list(entity['allowed_module_categories'], {
             'speed',
             'productivity',
             'efficiency'
-        }
+        })
     end
 end
 
