@@ -9,6 +9,9 @@ local mod_tint = {
     [8] = {r=233, g=63, b=233}
 }
 
+if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
+and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
+
 local function merge_allowed_list(field, values)
     if not field or not values then return end
 
@@ -32,9 +35,6 @@ local function merge_allowed_list(field, values)
 
     field = merged
 end
-
-if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
-and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
 
 -- MIG C 1 BASE ARMOR_EQUIPMENT
 if data.raw['active-defense-equipment'] then
