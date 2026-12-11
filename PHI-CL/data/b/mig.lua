@@ -974,7 +974,7 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
     item.order = 'qa'
     item.stack_size = 100
     item.localised_name = {'name.empty-train-battery'}
-    item.localised_description = {'description.empty-train-battery'}
+    item.localised_description = {'', ''}
     data:extend({item})
 
     data:extend({{
@@ -998,7 +998,7 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
         },
         main_product = 'empty-train-battery',
         localised_name = {'name.empty-train-battery'},
-        localised_description = {'description.empty-train-battery'}
+        localised_description = {'', ''}
     }})
 
     item = table.deepcopy(data.raw.item['nuclear-fuel'])
@@ -1008,7 +1008,7 @@ if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel']
     item.icon = mod_graphic_location .. 'battery.png'
     item.stack_size = 10
     item.localised_name = {'name.charged-train-battery'}
-    item.localised_description = {'description.charged-train-battery'}
+    item.localised_description = {'', ''}
     data:extend({item})
 
     data:extend({{
