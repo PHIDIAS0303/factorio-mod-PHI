@@ -185,9 +185,11 @@ end
 -- SA C 1 SPACE_AGE CONSTANT
 data.raw['utility-constants'].default.rocket_lift_weight = settings.startup['PHI-SA-ROCKET-CAPACITY'].value * 1000000
 
+-- SA C 3 QUALITY QUALITY
+-- SA C 2 QUALITY TECHNOLOGY
+-- SA H 2 QUALITY QUALITY
+-- SA H 1 QUALITY TECHNOLOGY
 if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
-    -- SA C 3 QUALITY QUALITY
-    -- SA H 2 QUALITY QUALITY
     local quality = data.raw.quality
 
     if quality['normal']
@@ -207,7 +209,6 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         end
     end
 
-    -- SA C 1 QUALITY TECHNOLOGY
     local quality_module = data.raw.technology['quality-module']
 
     if quality_module then
@@ -217,7 +218,6 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         }
     end
 
-    -- SA H 1 QUALITY TECHNOLOGY
     local epic_quality = data.raw.technology['epic-quality']
 
     if epic_quality then
@@ -233,7 +233,6 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         }
     end
 
-    -- SA C 1 QUALITY TECHNOLOGY
     local legendary_quality = data.raw.technology['legendary-quality']
 
     if legendary_quality then
