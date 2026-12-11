@@ -5,6 +5,7 @@ Date: 2026-12-27
   Changes:
     - [CT] Generic Code layout restructure.
     - [GM] Generic Code layout restructure.
+    - [GM] Added infinite research for cargo unloading bay.
     - [MB] Generic Code layout restructure.
     - [MI] Generic Code layout restructure.
     - [SA] Generic Code layout restructure.
