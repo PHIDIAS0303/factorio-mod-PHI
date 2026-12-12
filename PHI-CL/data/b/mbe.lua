@@ -72,24 +72,33 @@ for i = 1, 7 do
 end
 
 function main_entity(source, tier)
-    local item = table.deepcopy(data.raw[source.type][source.ref_name])
-    item.name = source.name .. '-' .. tier
-    item.minable.result = item.name
-    item.max_health = item.max_health * (tier - source.min + 2)
-    item.next_upgrade = tier < source.max
+    local entity = table.deepcopy(data.raw[source.type][source.ref_name])
+    local level = tier - source.min + 1
+    local multiplier = 2 ^ level
+    entity.name = source.name .. '-' .. tier
+    entity.minable.result = entity.name
+    entity.max_health = entity.max_health * (tier - source.min + 2)
+    entity.next_upgrade = tier < source.max
     and (source.name .. '-' .. (tier + 1))
     or nil
 
     for _, v in pairs({'energy_usage'}) do
-        if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and item[v] then
-            item[v] = (tonumber(string.match(item[v], '[%d%.]+')) *
-            (2 ^ (tier - source.min + 1))) ..
-            (string.match(item[v], '%a+') or '')
+        if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and entity[v] then
+            entity[v] = tostring(
+                tonumber(
+                    string.match(
+                        entity[v],
+                        '[%d%.]+'
+                    )
+                ) *
+                multiplier
+            ) ..
+            (string.match(entity[v], '%a+') or '')
         end
     end
 
-    if item.energy_source then
-        local energy_source = item.energy_source
+    if entity.energy_source then
+        local energy_source = entity.energy_source
 
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             local value = energy_source[v]
@@ -112,23 +121,23 @@ function main_entity(source, tier)
     end
 
     if mods['space-age'] and (not (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP')) then
-        if not item.surface_conditions then
-            item.surface_conditions = {}
+        if not entity.surface_conditions then
+            entity.surface_conditions = {}
         end
 
         table.insert(
-            item.surface_conditions,
+            entity.surface_conditions,
             {property = 'gravity', min = 0.01}
         )
     end
 
     if source.type == 'solar-panel' then
-        item.production = tonumber(string.match(item.production, '[%d%.]+')) *
+        entity.production = tonumber(string.match(entity.production, '[%d%.]+')) *
         (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) ..
-        (string.match(item.production, '%a+') or '')
+        (string.match(entity.production, '%a+') or '')
 
-        if item.picture and item.picture.layers then
-            for _, l in pairs(item.picture.layers) do
+        if entity.picture and entity.picture.layers then
+            for _, l in pairs(entity.picture.layers) do
                 if not l.draw_as_shadow then
                     l.tint = mod_tint[tier]
                 end
@@ -136,7 +145,7 @@ function main_entity(source, tier)
         end
 
     elseif source.type == 'accumulator' then
-        local energy_source = item.energy_source
+        local energy_source = entity.energy_source
 
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             local value = energy_source[v]
@@ -146,7 +155,7 @@ function main_entity(source, tier)
             or nil
         end
 
-        local chargable_graphics = item['chargable_graphics']
+        local chargable_graphics = entity['chargable_graphics']
 
         if chargable_graphics then
             local picture = chargable_graphics['picture']
@@ -181,22 +190,20 @@ function main_entity(source, tier)
         end
 
     elseif source.type == 'boiler' then
-        local energy_consumption = item.energy_consumption
-        local multiplier = 2 * (tier - source.min + 1)
-
-        item.energy_consumption = tostring(tonumber(string.match(energy_consumption, '[%d%.]+')) * multiplier) .. string.match(energy_consumption, '%a+')
-        item.target_temperature = 15 + (item.target_temperature - 15) * multiplier
+        local energy_consumption = entity.energy_consumption
+        energy_consumption = tostring(tonumber(string.match(energy_consumption, '[%d%.]+')) * 2 * level) .. string.match(energy_consumption, '%a+')
+        entity.target_temperature = 15 + (entity.target_temperature - 15) * 2 * level
 
         if source.name == 'heat-exchanger' then
-            local energy_source = item.energy_source
+            local energy_source = entity.energy_source
             local max_transfer = energy_source.max_transfer
 
-            energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * multiplier
-            energy_source.max_temperature = energy_source.max_temperature * multiplier
-            energy_source.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier) .. string.match(max_transfer, '%a+')
+            energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * 2 * level
+            energy_source.max_temperature = energy_source.max_temperature * 2 * level
+            energy_source.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level) .. string.match(max_transfer, '%a+')
         end
 
-        local pictures = item['pictures']
+        local pictures = entity['pictures']
 
         if pictures then
             for _, c in pairs({'north', 'east', 'south', 'west'}) do
@@ -213,18 +220,17 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'generator') then
-        local max_power_output = item.max_power_output
-        local maximum_temperature = item.maximum_temperature
-        local multiplier = 2 * (tier - source.min + 1)
+        local max_power_output = entity.max_power_output
+        local maximum_temperature = entity.maximum_temperature
 
-        item.max_power_output = max_power_output
-        and ((tonumber(string.match(max_power_output, '[%d%.]+')) * multiplier) .. string.match(max_power_output, '%a+'))
+        entity.max_power_output = max_power_output
+        and ((tonumber(string.match(max_power_output, '[%d%.]+')) * 2 * level) .. string.match(max_power_output, '%a+'))
         or nil
-        item.maximum_temperature = maximum_temperature
-        and (15 + (maximum_temperature - 15) * multiplier)
+        entity.maximum_temperature = maximum_temperature
+        and (15 + (maximum_temperature - 15) * 2 * level)
         or nil
 
-        local pictures = item['pictures']
+        local pictures = entity['pictures']
 
         if pictures then
             for _, c in pairs({'north', 'east'}) do
@@ -241,15 +247,14 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'reactor') then
-        local consumption = item.consumption
-        local heat_buffer = item.heat_buffer
+        local consumption = entity.consumption
+        local heat_buffer = entity.heat_buffer
         local max_transfer = heat_buffer.max_transfer
-        local multiplier = 2 * (tier - source.min + 1)
-        local picture = item['picture']
+        local picture = entity['picture']
 
-        item.consumption = tostring(tonumber(string.match(consumption, '[%d%.]+')) * multiplier) .. string.match(consumption, '%a+')
-        heat_buffer.max_temperature = heat_buffer.max_temperature * multiplier
-        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier)  .. string.match(max_transfer, '%a+')
+        entity.consumption = tostring(tonumber(string.match(consumption, '[%d%.]+')) * 2 * level) .. string.match(consumption, '%a+')
+        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
+        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level)  .. string.match(max_transfer, '%a+')
 
         if picture and picture.layers then
             for _, l in pairs(picture.layers) do
@@ -260,12 +265,11 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'fusion-reactor') then
-        local power_input = item.power_input
-        local multiplier = 2 * (tier - source.min + 1)
-        local structure = item['graphics_set'] and item['graphics_set']['structure']
+        local power_input = entity.power_input
+        local structure = entity['graphics_set'] and entity['graphics_set']['structure']
 
-        item.power_input = tostring(tonumber(string.match(power_input, '[%d%.]+')) * multiplier) .. string.match(power_input, '%a+')
-        item.max_fluid_usage = item.max_fluid_usage * multiplier
+        entity.power_input = tostring(tonumber(string.match(power_input, '[%d%.]+')) * 2 * level) .. string.match(power_input, '%a+')
+        entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
 
         if structure and structure.layers then
             for _, l in pairs(structure.layers) do
@@ -276,9 +280,9 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'fusion-generator') then
-        item.max_fluid_usage = item.max_fluid_usage * (2 * (tier - source.min + 1))
+        entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
 
-        local graphics_set = item['graphics_set']
+        local graphics_set = entity['graphics_set']
 
         if graphics_set then
             for _, c in pairs({'north_graphics_set', 'east_graphics_set', 'south_graphics_set', 'west_graphics_set'}) do
@@ -295,7 +299,7 @@ function main_entity(source, tier)
         end
 
     elseif (source.type == 'heat-pipe') then
-        local connection_sprites = item['connection_sprites']
+        local connection_sprites = entity['connection_sprites']
 
         if connection_sprites then
             for _, c in pairs({'single', 'straight_vertical', 'straight_horizontal', 'corner_right_up', 'corner_left_up', 'corner_right_down', 'corner_left_down', 't_up', 't_down', 't_right', 't_left', 'cross', 'ending_up', 'ending_down', 'ending_right', 'ending_left'}) do
@@ -309,32 +313,31 @@ function main_entity(source, tier)
             end
         end
 
-        local heat_buffer = item.heat_buffer
+        local heat_buffer = entity.heat_buffer
         local max_transfer = heat_buffer.max_transfer
-        local multiplier = 2 * (tier - source.min + 1)
 
-        heat_buffer.max_temperature = heat_buffer.max_temperature * multiplier
-        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * multiplier)  .. string.match(max_transfer, '%a+')
+        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
+        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level)  .. string.match(max_transfer, '%a+')
     end
 
-    if item.icons and item.icons[1] then
-        item.icons[1].tint = mod_tint[tier]
+    if entity.icons and entity.icons[1] then
+        entity.icons[1].tint = mod_tint[tier]
 
-    elseif item.icon then
-        item.icons = {
+    elseif entity.icon then
+        entity.icons = {
             {
-                icon = item.icon,
-                icon_size = item.icon_size
-                and item.icon_size
+                icon = entity.icon,
+                icon_size = entity.icon_size
+                and entity.icon_size
                 or nil,
                 tint = mod_tint[tier]
             }
         }
-        item.icon = nil
+        entity.icon = nil
     end
 
     table.insert(
-        item.icons,
+        entity.icons,
         {
             icon = '__base__/graphics/icons/signal/signal_' .. tier .. '.png',
             icon_size = 64,
@@ -343,7 +346,7 @@ function main_entity(source, tier)
             shift = {-12, 12}
         }
     )
-    item.localised_name = tier > 1
+    entity.localised_name = tier > 1
     and {
         'phi-cl.combine',
         {
@@ -358,18 +361,22 @@ function main_entity(source, tier)
         {'entity-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
-    item.localised_description = {
+    entity.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
         {'description.' .. source.ref_name}
     }
 
-    data:extend({item})
+    data:extend({entity})
 end
 
 function main_item(source, tier)
     local item = table.deepcopy(data.raw.item[source.ref_name])
-    item.name = source.name .. (tier > 1 and ('-' .. tier) or '')
+    item.name = source.name .. (
+        tier > 1
+        and ('-' .. tier)
+        or ''
+    )
     item['place_result'] = item.name
 
     local icons = item.icons
