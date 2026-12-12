@@ -446,7 +446,7 @@ function main_recipe(source, tier)
     or true
     recipe.categories = {
         'crafting'
-}
+    }
     recipe.ingredients = {
         {
             type = 'item',

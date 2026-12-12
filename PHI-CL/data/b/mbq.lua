@@ -410,15 +410,18 @@ if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['
 
         if equipment then
             equipment.localised_name = {
-                'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
+                'phi-cl.combine',
+                {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
             data.raw['item'][name].localised_name = {
-                'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
+                'phi-cl.combine',
+                {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
             data.raw['recipe'][name].localised_name = {
-                'phi-cl.combine', {'equipment-name.energy-shield-equipment'},
+                'phi-cl.combine',
+                {'equipment-name.energy-shield-equipment'},
                 tostring(i)
             }
         end

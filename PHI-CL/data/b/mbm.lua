@@ -557,9 +557,9 @@ end
 
 if settings.startup['PHI-MB-MACHINE'].value == 0 then return end
 
-if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling-machine-1'] then
-    local machine_count = settings.startup['PHI-MB-MACHINE'].value
+local machine_count = settings.startup['PHI-MB-MACHINE'].value
 
+if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling-machine-1'] then
     for i = 4, machine_count + 2 do
         local name = 'assembling-machine-' .. i
         local prototype = data.raw['assembling-machine'][name]
@@ -585,8 +585,6 @@ if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling
 end
 
 if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] then
-    local machine_count = settings.startup['PHI-MB-MACHINE'].value
-
     for i = 1, 7 do
         local technology = data.raw.technology['physical-projectile-damage-' .. i]
 
@@ -608,8 +606,6 @@ if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] then
 end
 
 if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] then
-    local machine_count = settings.startup['PHI-MB-MACHINE'].value
-
     for i = 1, 7 do
         local technology = data.raw.technology['refined-flammables-' .. i]
 
