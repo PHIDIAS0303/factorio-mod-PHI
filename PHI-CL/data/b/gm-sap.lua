@@ -1,3 +1,4 @@
+local config = require('gm-vp-c')
 
 if settings.startup['PHI-GM'].value ~= 'SAP' then return end
 
@@ -98,92 +99,65 @@ if foundation_item then
 end
 
 -- GM-SAP A 1 BASE RESEARCH
-data:extend({{
-    type = 'technology',
-    name = 'cargo-landing-pad',
-    prerequisites = {
-        'space-science-pack'
-    },
-    effects = {
-        {type = 'cargo-landing-pad-count', modifier = 1}
-    },
-    unit = {
-        count_formula = '1000 * L',
-        time = 60,
-        ingredients = {
-            {'automation-science-pack', 1},
-            {'logistic-science-pack', 1},
-            {'military-science-pack', 1},
-            {'chemical-science-pack', 1},
-            {'production-science-pack', 1},
-            {'utility-science-pack', 1},
-            {'space-science-pack', 1}
-        }
-    },
-    icons = util.technology_icon_constant_productivity('__base__/graphics/technology/rocket-silo.png'),
-    order = 'a-i-a',
-    max_level = 'infinite',
-    upgrade = true,
-    localised_name = {'entity-name.cargo-landing-pad'}
-}})
-
 -- GM-SAP A 1 SPACE_AGE RESEARCH
-data:extend({{
-    type = 'technology',
-    name = 'landing-pad-unloading-bay',
-    prerequisites = {
-        'space-science-pack'
-    },
-    effects = {
-        {type = 'max-cargo-bay-unloading-distance', modifier = 8}
-    },
-    unit = {
-        count_formula = '1000 * L',
-        time = 60,
-        ingredients = {
-            {'automation-science-pack', 1},
-            {'logistic-science-pack', 1},
-            {'military-science-pack', 1},
-            {'chemical-science-pack', 1},
-            {'production-science-pack', 1},
-            {'utility-science-pack', 1},
-            {'space-science-pack', 1}
-        }
-    },
-    icons = util.technology_icon_constant_productivity('__space-age__/graphics/technology/cargo-unloading-bay.png'),
-    order = 'a-i-a',
-    max_level = 'infinite',
-    upgrade = true,
-    localised_name = {'entity-name.landing-pad-unloading-bay'}
-}})
+for k, v in pairs(config['technology']) do
+    data:extend({{
+        type = 'technology',
+        name = k,
+        prerequisites = {
+            'space-science-pack'
+        },
+        effects = v.effects,
+        unit = {
+            count_formula = '1000 * L',
+            time = 60,
+            ingredients = {
+                {'automation-science-pack', 1},
+                {'logistic-science-pack', 1},
+                {'military-science-pack', 1},
+                {'chemical-science-pack', 1},
+                {'production-science-pack', 1},
+                {'utility-science-pack', 1},
+                {'space-science-pack', 1}
+            }
+        },
+        icons = v.icons,
+        order = v.order,
+        max_level = 'infinite',
+        upgrade = true,
+        localised_name = {'entity-name.' .. k}
+    }})
+end
 
 -- GM C 3 SPACE_AGE ENTITY
 if data.raw['assembling-machine'] then
-    local electromagnetic_plant = data.raw['assembling-machine']['electromagnetic-plant']
+    for k, a in pairs(config['assembling-machine']) do
+        local entity = data.raw['assembling-machine'][k]
 
-    if electromagnetic_plant then
-        local cct = {}
-        local cc = {}
+        if entity then
+            local cct = {}
+            local cc = {}
 
-        for _, c in pairs({'assembling-machine-3', 'electromagnetic-plant'}) do
-            local m = data.raw['assembling-machine'][c]
+            for _, c in pairs(a) do
+                local m = data.raw['assembling-machine'][c]
 
-            if m and m.crafting_categories then
-                local mc = m.crafting_categories
+                if m and m.crafting_categories then
+                    local mc = m.crafting_categories
 
-                for _, v in pairs(mc) do
-                    if not cct[v] then
-                        cct[v] = true
-                        table.insert(
-                            cc,
-                            v
-                        )
+                    for _, v in pairs(mc) do
+                        if not cct[v] then
+                            cct[v] = true
+                            table.insert(
+                                cc,
+                                v
+                            )
+                        end
                     end
                 end
             end
-        end
 
-        electromagnetic_plant.crafting_categories = cc
+            entity.crafting_categories = cc
+        end
     end
 
     local foundry = data.raw['assembling-machine']['foundry']
@@ -219,32 +193,5 @@ if data.raw['assembling-machine'] then
         end
 
         foundry.crafting_categories = cc
-    end
-
-    local cryogenic_plant = data.raw['assembling-machine']['cryogenic-plant']
-
-    if cryogenic_plant then
-        local cct = {}
-        local cc = {}
-
-        for _, c in pairs({'oil-refinery', 'chemical-plant', 'cryogenic-plant'}) do
-            local m = data.raw['assembling-machine'][c]
-
-            if m and m.crafting_categories then
-                local mc = m.crafting_categories
-
-                for _, v in pairs(mc) do
-                    if not cct[v] then
-                        cct[v] = true
-                        table.insert(
-                            cc,
-                            v
-                        )
-                    end
-                end
-            end
-        end
-
-        cryogenic_plant.crafting_categories = cc
     end
 end
