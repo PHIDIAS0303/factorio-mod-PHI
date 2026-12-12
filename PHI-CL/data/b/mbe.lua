@@ -77,7 +77,7 @@ function main_entity(source, tier)
     local multiplier = 2 ^ level
     entity.name = source.name .. '-' .. tier
     entity.minable.result = entity.name
-    entity.max_health = entity.max_health * (tier - source.min + 2)
+    entity.max_health = entity.max_health * (level + 1)
     entity.next_upgrade = tier < source.max
     and (source.name .. '-' .. (tier + 1))
     or nil
@@ -86,10 +86,7 @@ function main_entity(source, tier)
         if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and entity[v] then
             entity[v] = tostring(
                 tonumber(
-                    string.match(
-                        entity[v],
-                        '[%d%.]+'
-                    )
+                    string.match(entity[v], '[%d%.]+')
                 ) *
                 multiplier
             ) ..
@@ -104,8 +101,12 @@ function main_entity(source, tier)
             local value = energy_source[v]
 
             if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and value then
-                energy_source[v] = tonumber(string.match(value, '[%d%.]+')) *
-                (2 ^ (tier - source.min + 1)) ..
+                energy_source[v] = tostring(
+                    tonumber(
+                        string.match(value, '[%d%.]+')
+                    ) *
+                    multiplier
+                ) ..
                 string.match(value, '%a+')
             end
         end
@@ -114,8 +115,7 @@ function main_entity(source, tier)
 
         if emissions then
             for k, _ in pairs(emissions) do
-                emissions[k] = emissions[k] *
-                (2 ^ (tier - source.min + 1))
+                emissions[k] = emissions[k] * multiplier
             end
         end
     end
@@ -132,8 +132,12 @@ function main_entity(source, tier)
     end
 
     if source.type == 'solar-panel' then
-        entity.production = tonumber(string.match(entity.production, '[%d%.]+')) *
-        (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) ..
+        entity.production = tostring(
+            tonumber(
+                string.match(entity.production, '[%d%.]+' )
+            ) *
+            (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+        ) ..
         (string.match(entity.production, '%a+') or '')
 
         if entity.picture and entity.picture.layers then
@@ -151,7 +155,15 @@ function main_entity(source, tier)
             local value = energy_source[v]
 
             energy_source[v] = value
-            and ((tonumber(string.match(value, '[%d%.]+')) * (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ (tier - source.min + 1)) .. string.match(value, '%a+')))
+            and (
+                tostring(
+                    tonumber(
+                        string.match(value, '[%d%.]+')
+                    ) *
+                    (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+                ) ..
+                string.match( value, '%a+')
+            )
             or nil
         end
 
@@ -191,7 +203,13 @@ function main_entity(source, tier)
 
     elseif source.type == 'boiler' then
         local energy_consumption = entity.energy_consumption
-        energy_consumption = tostring(tonumber(string.match(energy_consumption, '[%d%.]+')) * 2 * level) .. string.match(energy_consumption, '%a+')
+        energy_consumption = tostring(
+            tonumber(
+                string.match(energy_consumption, '[%d%.]+')
+            ) *
+            2 * level
+        ) ..
+        string.match(energy_consumption, '%a+')
         entity.target_temperature = 15 + (entity.target_temperature - 15) * 2 * level
 
         if source.name == 'heat-exchanger' then
@@ -200,7 +218,13 @@ function main_entity(source, tier)
 
             energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * 2 * level
             energy_source.max_temperature = energy_source.max_temperature * 2 * level
-            energy_source.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level) .. string.match(max_transfer, '%a+')
+            energy_source.max_transfer = tostring(
+                tonumber(
+                    string.match(max_transfer, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(max_transfer, '%a+')
         end
 
         local pictures = entity['pictures']
@@ -224,7 +248,15 @@ function main_entity(source, tier)
         local maximum_temperature = entity.maximum_temperature
 
         entity.max_power_output = max_power_output
-        and ((tonumber(string.match(max_power_output, '[%d%.]+')) * 2 * level) .. string.match(max_power_output, '%a+'))
+        and (
+            tostring(
+                tonumber(
+                    string.match(max_power_output, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(max_power_output, '%a+')
+        )
         or nil
         entity.maximum_temperature = maximum_temperature
         and (15 + (maximum_temperature - 15) * 2 * level)
@@ -252,9 +284,21 @@ function main_entity(source, tier)
         local max_transfer = heat_buffer.max_transfer
         local picture = entity['picture']
 
-        entity.consumption = tostring(tonumber(string.match(consumption, '[%d%.]+')) * 2 * level) .. string.match(consumption, '%a+')
+        entity.consumption = tostring(
+            tonumber(
+                string.match(consumption, '[%d%.]+')
+            ) *
+            2 * level
+        ) ..
+        string.match(consumption, '%a+')
         heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
-        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level)  .. string.match(max_transfer, '%a+')
+        heat_buffer.max_transfer = tostring(
+            tonumber(
+                string.match(max_transfer, '[%d%.]+')
+            ) *
+            2 * level
+        ) ..
+        string.match(max_transfer, '%a+')
 
         if picture and picture.layers then
             for _, l in pairs(picture.layers) do
@@ -268,7 +312,13 @@ function main_entity(source, tier)
         local power_input = entity.power_input
         local structure = entity['graphics_set'] and entity['graphics_set']['structure']
 
-        entity.power_input = tostring(tonumber(string.match(power_input, '[%d%.]+')) * 2 * level) .. string.match(power_input, '%a+')
+        entity.power_input = tostring(
+            tonumber(
+                string.match(power_input, '[%d%.]+')
+            ) *
+            2 * level
+        ) ..
+        string.match(power_input, '%a+')
         entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
 
         if structure and structure.layers then
@@ -317,7 +367,13 @@ function main_entity(source, tier)
         local max_transfer = heat_buffer.max_transfer
 
         heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
-        heat_buffer.max_transfer = tostring(tonumber(string.match(max_transfer, '[%d%.]+')) * 2 * level)  .. string.match(max_transfer, '%a+')
+        heat_buffer.max_transfer = tostring(
+            tonumber(
+                string.match(max_transfer, '[%d%.]+')
+            ) *
+            2 * level
+        ) ..
+        string.match(max_transfer, '%a+')
     end
 
     if entity.icons and entity.icons[1] then
@@ -453,15 +509,18 @@ function main_recipe(source, tier)
             name = tier > source.min
             and (source.name .. '-' .. (tier - 1))
             or source.ref_name,
-            amount = source.tech == 'compound-energy'
+            amount = source.tech == (
+                'compound-energy'
+                and (source.type == 'solar-panel' or source.type == 'accumulator')
+            )
             and (
-                (source.type == 'solar-panel' or source.type == 'accumulator')
-                and tonumber(settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value)
+                tonumber(settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value)
                 or 4
             )
             or 2
         }
     }
+
     recipe.results = {
         {type = 'item', name = recipe.name, amount = 1}
     }
