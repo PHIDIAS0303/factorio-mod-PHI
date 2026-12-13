@@ -109,7 +109,7 @@ function main_entity(source, tier)
                         or multiplier
                     )
                 ) ..
-                string.match(value, '%a+')
+                (string.match(value, '%a+') or '')
             end
         end
 
@@ -123,7 +123,7 @@ function main_entity(source, tier)
                     ) *
                     2 * level
                 ) ..
-                string.match(value, '%a+')
+                (string.match(value, '%a+') or '')
             end
         end
 
