@@ -82,16 +82,14 @@ function main_entity(source, tier)
     and (source.name .. '-' .. (tier + 1))
     or nil
 
-    for _, v in pairs({'energy_usage'}) do
-        if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and entity[v] then
-            entity[v] = tostring(
-                tonumber(
-                    string.match(entity[v], '[%d%.]+')
-                ) *
-                multiplier
-            ) ..
-            (string.match(entity[v], '%a+') or '')
-        end
+    if entity.production then
+        entity.production = tostring(
+            tonumber(
+                string.match(entity.production, '[%d%.]+' )
+            ) *
+            (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+        ) ..
+        (string.match(entity.production, '%a+') or '')
     end
 
     if entity.energy_source then
@@ -100,12 +98,30 @@ function main_entity(source, tier)
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             local value = energy_source[v]
 
-            if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and value then
+            if value then
                 energy_source[v] = tostring(
                     tonumber(
                         string.match(value, '[%d%.]+')
                     ) *
-                    multiplier
+                    (
+                        (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator'))
+                        and (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+                        or multiplier
+                    )
+                ) ..
+                string.match(value, '%a+')
+            end
+        end
+
+        for _, v in pairs({'max_temperature', 'max_transfer'}) do
+            local value = energy_source[v]
+
+            if value then
+                energy_source[v] = tostring(
+                    tonumber(
+                        string.match(value, '[%d%.]+')
+                    ) *
+                    2 * level
                 ) ..
                 string.match(value, '%a+')
             end
@@ -120,6 +136,32 @@ function main_entity(source, tier)
         end
     end
 
+    for _, v in pairs({'energy_usage'}) do
+        if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and entity[v] then
+            entity[v] = tostring(
+                tonumber(
+                    string.match(entity[v], '[%d%.]+')
+                ) *
+                multiplier
+            ) ..
+            (string.match(entity[v], '%a+') or '')
+        end
+    end
+
+    for _, v in pairs({'energy_consumption', 'consumption', 'max_power_output', 'power_input'}) do
+        local value = entity[v]
+
+        if value then
+            value = tostring(
+                tonumber(
+                    string.match(value, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            (string.match(value, '%a+') or '')
+        end
+    end
+
     if mods['space-age'] and (not (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP')) then
         if not entity.surface_conditions then
             entity.surface_conditions = {}
@@ -131,64 +173,141 @@ function main_entity(source, tier)
         )
     end
 
-    if source.type == 'solar-panel' then
-        entity.production = tostring(
-            tonumber(
-                string.match(entity.production, '[%d%.]+' )
-            ) *
-            (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
-        ) ..
-        (string.match(entity.production, '%a+') or '')
+    local picture = entity.picture
 
-        if entity.picture and entity.picture.layers then
-            for _, l in pairs(entity.picture.layers) do
+    if picture then
+        local layers = picture.layers
+
+        if layers then
+            for _, l in pairs(layers) do
                 if not l.draw_as_shadow then
                     l.tint = mod_tint[tier]
                 end
             end
         end
+    end
 
-    elseif source.type == 'accumulator' then
-        local energy_source = entity.energy_source
+    local pictures = entity['pictures']
 
-        for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
-            local value = energy_source[v]
+    if pictures then
+        for _, c in pairs({'north', 'east', 'south', 'west'}) do
+            local pictures_d = pictures[c]
 
-            energy_source[v] = value
-            and (
-                tostring(
-                    tonumber(
-                        string.match(value, '[%d%.]+')
-                    ) *
-                    (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
-                ) ..
-                string.match( value, '%a+')
-            )
-            or nil
+            if pictures_d then
+                local structure = pictures_d.structure
+
+                if structure then
+                    local layers = structure.layers
+
+                    if layers then
+                        for _, l in pairs(layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
+                        end
+                    end
+                end
+
+                local animation = pictures_d.animation
+
+                if animation then
+                    local layers = animation.layers
+
+                    if layers then
+                        for _, l in pairs(layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local graphics_set = entity['graphics_set']
+
+    if graphics_set then
+        local structure = graphics_set['structure']
+
+        if structure then
+            local layers = structure.layers
+
+            if layers then
+                for _, l in pairs(layers) do
+                    if not l.draw_as_shadow then
+                        l.tint = mod_tint[tier]
+                    end
+                end
+            end
         end
 
-        local chargable_graphics = entity['chargable_graphics']
+        for _, c in pairs({'north_graphics_set', 'east_graphics_set', 'south_graphics_set', 'west_graphics_set'}) do
+            local graphics_set_d = graphics_set[c]
 
-        if chargable_graphics then
-            local picture = chargable_graphics['picture']
+            if graphics_set_d then
+                local animation = graphics_set_d.animation
 
-            if picture and picture.layers then
-                for _, l in pairs(picture.layers) do
+                if animation then
+                    local layers = animation.layers
+
+                    if layers then
+                        for _, l in pairs(layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local connection_sprites = entity['connection_sprites']
+
+    if connection_sprites then
+        for _, c in pairs({'single', 'straight_vertical', 'straight_horizontal', 'corner_right_up', 'corner_left_up', 'corner_right_down', 'corner_left_down', 't_up', 't_down', 't_right', 't_left', 'cross', 'ending_up', 'ending_down', 'ending_right', 'ending_left'}) do
+            local sprites = connection_sprites[c]
+
+            if sprites then
+                for _, l in pairs(sprites) do
+                    l.tint = mod_tint[tier]
+                end
+            end
+        end
+    end
+
+    local chargable_graphics = entity['chargable_graphics']
+
+    if chargable_graphics then
+        local c_picture = chargable_graphics['picture']
+
+        if c_picture then
+            local layers = c_picture.layers
+
+            if layers then
+                for _, l in pairs(layers) do
                     if not l.draw_as_glow then
                         l.tint = mod_tint[tier]
                     end
                 end
             end
+        end
 
-            for _, c in pairs({'charge_animation', 'discharge_animation'}) do
-                local animation = chargable_graphics[c]
+        for _, c in pairs({'charge_animation', 'discharge_animation'}) do
+            local animation = chargable_graphics[c]
 
-                if animation and animation.layers then
-                    for _, l in pairs(animation.layers) do
-                        if l.layers then
-                            for _, ll in pairs(l.layers) do
-                                if not ll.draw_as_glow then
-                                    ll.tint = mod_tint[tier]
+            if animation then
+                local layers = animation.layers
+
+                if layers then
+                    for _, l in pairs(layers) do
+                        local ll = l.layers
+
+                        if ll then
+                            for _, l_3 in pairs(ll) do
+                                if not l_3.draw_as_glow then
+                                    l_3.tint = mod_tint[tier]
                                 end
                             end
                         end
@@ -200,169 +319,26 @@ function main_entity(source, tier)
                 end
             end
         end
+    end
 
-    elseif source.type == 'boiler' then
-        local energy_consumption = entity.energy_consumption
-        energy_consumption = tostring(
-            tonumber(
-                string.match(energy_consumption, '[%d%.]+')
-            ) *
-            2 * level
-        ) ..
-        string.match(energy_consumption, '%a+')
+    if source.type == 'boiler' then
+        local energy_source = entity.energy_source
         entity.target_temperature = 15 + (entity.target_temperature - 15) * 2 * level
 
-        if source.name == 'heat-exchanger' then
-            local energy_source = entity.energy_source
-            local max_transfer = energy_source.max_transfer
-
+        if energy_source then
             energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * 2 * level
-            energy_source.max_temperature = energy_source.max_temperature * 2 * level
-            energy_source.max_transfer = tostring(
-                tonumber(
-                    string.match(max_transfer, '[%d%.]+')
-                ) *
-                2 * level
-            ) ..
-            string.match(max_transfer, '%a+')
-        end
-
-        local pictures = entity['pictures']
-
-        if pictures then
-            for _, c in pairs({'north', 'east', 'south', 'west'}) do
-                local structure = pictures[c] and pictures[c].structure
-
-                if structure and structure.layers then
-                    for _, l in pairs(structure.layers) do
-                        if not l.draw_as_shadow then
-                            l.tint = mod_tint[tier]
-                        end
-                    end
-                end
-            end
         end
 
     elseif (source.type == 'generator') then
-        local max_power_output = entity.max_power_output
         local maximum_temperature = entity.maximum_temperature
-
-        entity.max_power_output = max_power_output
-        and (
-            tostring(
-                tonumber(
-                    string.match(max_power_output, '[%d%.]+')
-                ) *
-                2 * level
-            ) ..
-            string.match(max_power_output, '%a+')
-        )
-        or nil
-        entity.maximum_temperature = maximum_temperature
+        maximum_temperature = maximum_temperature
         and (15 + (maximum_temperature - 15) * 2 * level)
         or nil
 
-        local pictures = entity['pictures']
-
-        if pictures then
-            for _, c in pairs({'north', 'east'}) do
-                local animation = pictures[c] and pictures[c].animation
-
-                if animation and animation.layers then
-                    for _, l in pairs(animation.layers) do
-                        if not l.draw_as_shadow then
-                            l.tint = mod_tint[tier]
-                        end
-                    end
-                end
-            end
-        end
-
-    elseif (source.type == 'reactor') then
-        local consumption = entity.consumption
-        local heat_buffer = entity.heat_buffer
-        local max_transfer = heat_buffer.max_transfer
-        local picture = entity['picture']
-
-        entity.consumption = tostring(
-            tonumber(
-                string.match(consumption, '[%d%.]+')
-            ) *
-            2 * level
-        ) ..
-        string.match(consumption, '%a+')
-        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
-        heat_buffer.max_transfer = tostring(
-            tonumber(
-                string.match(max_transfer, '[%d%.]+')
-            ) *
-            2 * level
-        ) ..
-        string.match(max_transfer, '%a+')
-
-        if picture and picture.layers then
-            for _, l in pairs(picture.layers) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
-                end
-            end
-        end
-
-    elseif (source.type == 'fusion-reactor') then
-        local power_input = entity.power_input
-        local structure = entity['graphics_set'] and entity['graphics_set']['structure']
-
-        entity.power_input = tostring(
-            tonumber(
-                string.match(power_input, '[%d%.]+')
-            ) *
-            2 * level
-        ) ..
-        string.match(power_input, '%a+')
+    elseif (source.type == 'fusion-reactor' or source.type == 'fusion-generator') then
         entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
 
-        if structure and structure.layers then
-            for _, l in pairs(structure.layers) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
-                end
-            end
-        end
-
-    elseif (source.type == 'fusion-generator') then
-        entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
-
-        local graphics_set = entity['graphics_set']
-
-        if graphics_set then
-            for _, c in pairs({'north_graphics_set', 'east_graphics_set', 'south_graphics_set', 'west_graphics_set'}) do
-                local animation = graphics_set[c] and graphics_set[c].animation
-
-                if animation and animation.layers then
-                    for _, l in pairs(animation.layers) do
-                        if not l.draw_as_shadow then
-                            l.tint = mod_tint[tier]
-                        end
-                    end
-                end
-            end
-        end
-
-    elseif (source.type == 'heat-pipe') then
-        local connection_sprites = entity['connection_sprites']
-
-        if connection_sprites then
-            for _, c in pairs({'single', 'straight_vertical', 'straight_horizontal', 'corner_right_up', 'corner_left_up', 'corner_right_down', 'corner_left_down', 't_up', 't_down', 't_right', 't_left', 'cross', 'ending_up', 'ending_down', 'ending_right', 'ending_left'}) do
-                local sprites = connection_sprites[c]
-
-                if sprites then
-                    for _, l in pairs(sprites) do
-                        l.tint = mod_tint[tier]
-                    end
-                end
-            end
-        end
-
+    elseif (source.type == 'reactor' or source.type == 'heat-pipe') then
         local heat_buffer = entity.heat_buffer
         local max_transfer = heat_buffer.max_transfer
 
