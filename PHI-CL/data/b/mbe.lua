@@ -92,14 +92,14 @@ function main_entity(source, tier)
         (string.match(entity.production, '%a+') or '')
     end
 
-    if entity.energy_source then
-        local energy_source = entity.energy_source
+    local energy_source = entity.energy_source
 
+    if energy_source then
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             local value = energy_source[v]
 
             if value then
-                energy_source[v] = tostring(
+                value = tostring(
                     tonumber(
                         string.match(value, '[%d%.]+')
                     ) *
@@ -117,7 +117,7 @@ function main_entity(source, tier)
             local value = energy_source[v]
 
             if value then
-                energy_source[v] = tostring(
+                value = tostring(
                     tonumber(
                         string.match(value, '[%d%.]+')
                     ) *
@@ -133,6 +133,12 @@ function main_entity(source, tier)
             for k, _ in pairs(emissions) do
                 emissions[k] = emissions[k] * multiplier
             end
+        end
+
+        local min_working_temperature = energy_source.min_working_temperature
+
+        if min_working_temperature then
+            min_working_temperature = 15 + (min_working_temperature - 15) * 2 * level
         end
     end
 
@@ -321,35 +327,38 @@ function main_entity(source, tier)
         end
     end
 
-    if source.type == 'boiler' then
-        local energy_source = entity.energy_source
-        entity.target_temperature = 15 + (entity.target_temperature - 15) * 2 * level
+    for _, v in pairs({'max_fluid_usage', ''}) do
+        local value = entity[v]
 
-        if energy_source then
-            energy_source.min_working_temperature = 15 + (energy_source.min_working_temperature - 15) * 2 * level
+        if value then
+            value = value * 2 * level
         end
+    end
 
-    elseif (source.type == 'generator') then
-        local maximum_temperature = entity.maximum_temperature
-        maximum_temperature = maximum_temperature
-        and (15 + (maximum_temperature - 15) * 2 * level)
-        or nil
+    for _, v in pairs({'target_temperature', 'maximum_temperature'}) do
+        local value = entity[v]
 
-    elseif (source.type == 'fusion-reactor' or source.type == 'fusion-generator') then
-        entity.max_fluid_usage = entity.max_fluid_usage * 2 * level
+        if value then
+            value = 15 + (value - 15) * 2 * level
+        end
+    end
 
-    elseif (source.type == 'reactor' or source.type == 'heat-pipe') then
-        local heat_buffer = entity.heat_buffer
+    local heat_buffer = entity.heat_buffer
+
+    if heat_buffer then
+        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
+
         local max_transfer = heat_buffer.max_transfer
 
-        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
-        heat_buffer.max_transfer = tostring(
-            tonumber(
-                string.match(max_transfer, '[%d%.]+')
-            ) *
-            2 * level
-        ) ..
-        string.match(max_transfer, '%a+')
+        if max_transfer then
+            max_transfer = tostring(
+                tonumber(
+                    string.match(max_transfer, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(max_transfer, '%a+')
+        end
     end
 
     if entity.icons and entity.icons[1] then
