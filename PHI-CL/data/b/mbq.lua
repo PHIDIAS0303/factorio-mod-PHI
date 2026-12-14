@@ -52,7 +52,7 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value and config.armor then
             armor.localised_name = {
                 'phi-cl.combine-gen',
                 {'item-name.' .. v.technology},
-                v_tier
+                tostring(v_tier)
             }
 
             for _, r in pairs(armor.resistances) do
@@ -81,7 +81,7 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value and config.armor then
                 localised_name = {
                     'phi-cl.combine-gen',
                     {'item-name.' .. v.technology},
-                    v_tier
+                    tostring(v_tier)
                 }
             }})
 
