@@ -1,7 +1,7 @@
 
 if not settings.startup['PHI-SA'].value and settings.startup['PHI-GM'].value == '' then return end
 
-local local function spoil_handle(i)
+local function spoil_handle(i)
     i.spoil_ticks = nil
     i.spoil_result = nil
     i.spoil_to_trigger_result = nil
@@ -9,7 +9,7 @@ end
 
 local phi_sa_spoil_freeze = settings.startup['PHI-SA-SPOIL-FREEZE'].value
 
-local local function spoil_freeze_handle(i)
+local function spoil_freeze_handle(i)
     local item = table.deepcopy(i)
     item.name = 'frozen-' .. i.name
     item.order = item.order .. '-f'
@@ -80,14 +80,12 @@ local local function spoil_freeze_handle(i)
         localised_name = {'item-name.' .. i.name}
     }})
 
-    local cryogenic_plant = data.raw.technology['cryogenic-plant']
-
     table.insert(
-        cryogenic_plant.effects,
+        data.raw.technology['cryogenic-plant'].effects,
         {type = 'unlock-recipe', recipe = item.name}
     )
     table.insert(
-        cryogenic_plant.effects,
+        data.raw.technology['cryogenic-plant'].effects,
         {type = 'unlock-recipe', recipe = 'unfreeze-' .. i.name}
     )
 end
@@ -106,29 +104,25 @@ do
     and settings.startup['PHI-SA-SPOIL-FREEZE'].value > 0
 
     for _, v in pairs({'nutrients', 'captive-biter-spawner', 'biter-egg', 'pentapod-egg', 'agricultural-science-pack'}) do
-        local item = data.raw['item'][v]
-
-        if item then
+        if data.raw['item'][v] then
             if spoil_set then
-                spoil_handle(item)
+                spoil_handle(data.raw['item'][v])
             end
 
             if spoil_freeze_set then
-                spoil_freeze_handle(item)
+                spoil_freeze_handle(data.raw['item'][v])
             end
         end
     end
 
     for _, v in pairs({'raw-fish', 'yumako-mash', 'yumako', 'jelly', 'jellynut', 'bioflux'}) do
-        local item = data.raw['capsule'][v]
-
-        if item then
+        if data.raw['capsule'][v] then
             if spoil_set then
-                spoil_handle(item)
+                spoil_handle(data.raw['capsule'][v])
             end
 
             if spoil_freeze_set then
-                spoil_freeze_handle(item)
+                spoil_freeze_handle(data.raw['capsule'][v])
             end
         end
     end
@@ -167,17 +161,15 @@ if (phi_sa and not phi_sa_spoil) or (phi_gm and phi_gm == 'VP') then
 
     if agriculture and agriculture.effects then
         table.insert(
-            agriculture.effects,
+            data.raw.technology['agriculture'].effects,
             {type = 'unlock-recipe', recipe = 'spoilage-from-nutrients'}
         )
     end
 
     for _, v in pairs({'spoilables', 'spoilables-result', 'spoilables-research'}) do
-        local tips = data.raw['tips-and-tricks-item'][v]
-
-        if tips then
-            tips.hidden = true
-            tips.hidden_in_factoriopedia = true
+        if data.raw['tips-and-tricks-item'][v] then
+            data.raw['tips-and-tricks-item'][v].hidden = true
+            data.raw['tips-and-tricks-item'][v].hidden_in_factoriopedia = true
         end
     end
 end
@@ -201,30 +193,25 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         quality['rare'].next = 'legendary'
 
         for _, q in pairs({'uncommon', 'epic'}) do
-            local quality_q = quality[q]
-            quality_q.next = nil
-            quality_q.next_probability = nil
-            quality_q.hidden = true
-            quality_q.hidden_in_factoriopedia = true
+            quality[q].next = nil
+            quality[q].next_probability = nil
+            quality[q].hidden = true
+            quality[q].hidden_in_factoriopedia = true
         end
     end
 
-    local quality_module = data.raw.technology['quality-module']
-
-    if quality_module then
-        quality_module.effects = {
+    if data.raw.technology['quality-module'] then
+        data.raw.technology['quality-module'].effects = {
             {type = 'unlock-recipe', recipe = 'quality-module'},
             {type = 'unlock-quality', quality = 'rare'}
         }
     end
 
-    local epic_quality = data.raw.technology['epic-quality']
-
-    if epic_quality then
-        epic_quality.hidden = true
-        epic_quality.hidden_in_factoriopedia = true
-        epic_quality.effects = nil
-        epic_quality.unit = {
+    if data.raw.technology['epic-quality'] then
+        data.raw.technology['epic-quality'].hidden = true
+        data.raw.technology['epic-quality'].hidden_in_factoriopedia = true
+        data.raw.technology['epic-quality'].effects = nil
+        data.raw.technology['epic-quality'].unit = {
             count = 1000,
             time = 30,
             ingredients = {
@@ -233,10 +220,8 @@ if mods['quality'] and settings.startup['PHI-SA-QUALITY-TIER'].value then
         }
     end
 
-    local legendary_quality = data.raw.technology['legendary-quality']
-
-    if legendary_quality then
-        legendary_quality.prerequisites = {
+    if data.raw.technology['legendary-quality'] then
+        data.raw.technology['legendary-quality'].prerequisites = {
             'agricultural-science-pack',
             'utility-science-pack',
             'quality-module'

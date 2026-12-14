@@ -134,24 +134,22 @@ local function main_equipment(source, tier)
         for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
             local value = energy_source[v]
 
-            energy_source[v] = value
-            and (
-                tostring(
+            if value then
+                equipment.energy_source[v] = tostring(
                     tonumber(string.match(value, '[%d%.]+')) *
                     multiplier
                 ) ..
                 string.match(value, '%a+')
-            )
-            or nil
+            end
         end
     end
 
     for _, v in pairs({'max_shield_value', 'movement_bonus', 'inventory_size_bonus'}) do
         local value = equipment[v]
 
-        equipment[v] = value
-        and (value * multiplier)
-        or nil
+        if value then
+            equipment[v] = value * multiplier
+        end
     end
 
     if equipment.darkness_to_turn_on and equipment.color_lookup then
@@ -213,6 +211,7 @@ local function main_equipment(source, tier)
         {'equipment-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
+
     equipment.localised_description = {
         '?',
         {'equipment-description.' .. source.ref_name},
@@ -253,7 +252,9 @@ local function main_item(source, tier)
             shift = {-12, 12}
         }
     )
+
     item.order = item.order .. tier
+
     item.localised_name = tier > 1
     and {
         'phi-cl.combine',
@@ -272,6 +273,7 @@ local function main_item(source, tier)
         {'item-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
+
     item.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -307,12 +309,15 @@ local function main_recipe(source, tier)
         {type = 'item', name = recipe.name, amount = 1}
     }
     recipe.main_product = recipe.name
+
     local equipment = data.raw[source.type][recipe.name]
+
     recipe.localised_name = {
         '?',
         equipment.localised_name,
         ''
     }
+
     recipe.localised_description = {
         '?',
         equipment.localised_description,
@@ -328,11 +333,11 @@ local function main_technology(source, tier)
     if not technology then return end
 
     if not technology.effects then
-        technology.effects = {}
+        data.raw.technology[source.tech].effects = {}
     end
 
     table.insert(
-        technology.effects,
+        data.raw.technology[source.tech].effects,
         {type = 'unlock-recipe', recipe = source.name .. '-mk' .. tier .. '-equipment'}
     )
 end
@@ -351,7 +356,11 @@ for _, v in pairs(config.equipment) do
 
     local equipment = data.raw[v.type] and data.raw[v.type][v.ref_name]
 
-    if v.mod and mods[v.mod] and v.max >= v.min and equipment and not equipment.hidden then
+    if v.mod
+    and mods[v.mod]
+    and v.max >= v.min
+    and equipment
+    and not equipment.hidden then
         for j=v.min, v.max, 1 do
             main_equipment(v, j)
             main_item(v, j)
@@ -381,10 +390,9 @@ end
 if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equipment'] then
     for i = 4, equipment_tier + 2 do
         local name = 'battery-mk' .. i .. '-equipment'
-        local equipment = data.raw['battery-equipment'][name]
 
-        if equipment then
-            equipment.localised_name = {
+        if data.raw['battery-equipment'][name] then
+            data.raw['battery-equipment'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.battery-equipment'},
                 tostring(i)
@@ -406,10 +414,9 @@ end
 if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['energy-shield-equipment'] then
     for i = 3, equipment_tier + 1 do
         local name = 'energy-shield-mk' .. i .. '-equipment'
-        local equipment = data.raw['energy-shield-equipment'][name]
 
-        if equipment then
-            equipment.localised_name = {
+        if data.raw['energy-shield-equipment'][name] then
+            data.raw['energy-shield-equipment'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.energy-shield-equipment'},
                 tostring(i)
@@ -431,10 +438,9 @@ end
 if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] then
     for i = 3, equipment_tier + 1 do
         local name = 'personal-roboport-mk' .. i .. '-equipment'
-        local equipment = data.raw['roboport-equipment'][name]
 
-        if equipment then
-            equipment.localised_name = {
+        if data.raw['roboport-equipment'][name] then
+            data.raw['roboport-equipment'][name].localised_name = {
                 'phi-cl.combine',
                 {'equipment-name.personal-roboport-equipment'},
                 tostring(i)

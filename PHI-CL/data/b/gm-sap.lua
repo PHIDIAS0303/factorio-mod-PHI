@@ -24,14 +24,12 @@ if data.raw['asteroid-chunk'] and data.raw.item then
     for _, chunk in pairs({'carbonic-asteroid-chunk', 'metallic-asteroid-chunk', 'promethium-asteroid-chunk', 'oxide-asteroid-chunk'}) do
         local asteroid_chunk = data.raw['asteroid-chunk'][chunk]
 
-        if asteroid_chunk and asteroid_chunk.minable then
-            asteroid_chunk.minable.count = (asteroid_chunk.minable.count or 1) * 4
+        if asteroid_chunk and asteroid_chunk.minable and asteroid_chunk.minable.count then
+            data.raw['asteroid-chunk'][chunk].minable.count = (asteroid_chunk.minable.count or 1) * 4
         end
 
-        local item = data.raw.item[chunk]
-
-        if item then
-            item.stack_size = data.raw['inserter']['stack-inserter'].max_belt_stack_size
+        if data.raw.item[chunk] then
+            data.raw.item[chunk].stack_size = data.raw['inserter']['stack-inserter'].max_belt_stack_size
         end
     end
 end
@@ -41,7 +39,7 @@ if data.raw['rocket-silo'] then
     local rocket_silo = data.raw['rocket-silo']['rocket-silo']
 
     if rocket_silo then
-        rocket_silo.to_be_inserted_to_rocket_inventory_size = math.max(
+        data.raw['rocket-silo']['rocket-silo'].to_be_inserted_to_rocket_inventory_size = math.max(
             40,
             rocket_silo.to_be_inserted_to_rocket_inventory_size
             or 0
@@ -54,7 +52,7 @@ if data.raw['rocket-silo-rocket'] then
     local rocket = data.raw['rocket-silo-rocket']['rocket-silo-rocket']
 
     if rocket then
-        rocket.inventory_size = math.max(
+        data.raw['rocket-silo-rocket']['rocket-silo-rocket'].inventory_size = math.max(
             40,
             rocket.inventory_size
             or 0
@@ -67,12 +65,12 @@ if data.raw['space-platform-hub'] then
     local hub = data.raw['space-platform-hub']['space-platform-hub']
 
     if hub then
-        hub.platform_repair_speed_modifier = math.max(
+        data.raw['space-platform-hub']['space-platform-hub'].platform_repair_speed_modifier = math.max(
             2,
             hub.platform_repair_speed_modifier
             or 0
         )
-        hub.inventory_size = math.max(
+        data.raw['space-platform-hub']['space-platform-hub'].inventory_size = math.max(
             119,
             hub.inventory_size
             or 0
@@ -84,14 +82,14 @@ end
 local foundation_tile = data.raw.tile['space-platform-foundation']
 
 if foundation_tile then
-    foundation_tile.max_health = (foundation_tile.max_health or 0) * 2
+    data.raw.tile['space-platform-foundation'].max_health = (foundation_tile.max_health or 0) * 2
 end
 
 -- GM-SAP C 1 SPACE_AGE ITEM
 local foundation_item = data.raw.item['space-platform-foundation']
 
 if foundation_item then
-    foundation_item.stack_size = math.max(
+    data.raw.item['space-platform-foundation'].stack_size = math.max(
         100,
         foundation_item.stack_size
         or 0
@@ -156,7 +154,7 @@ if data.raw['assembling-machine'] then
                 end
             end
 
-            entity.crafting_categories = cc
+            data.raw['assembling-machine'][k].crafting_categories = cc
         end
     end
 
@@ -192,6 +190,6 @@ if data.raw['assembling-machine'] then
             end
         end
 
-        foundry.crafting_categories = cc
+        data.raw['assembling-machine']['foundry'].crafting_categories = cc
     end
 end

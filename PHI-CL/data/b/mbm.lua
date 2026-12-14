@@ -98,25 +98,19 @@ local function main_entity(source, tier)
     end
 
     for _, v in pairs({'call_for_help_radius', 'max_distance_of_sector_revealed', 'max_distance_of_nearby_sector_revealed', 'prepare_range'}) do
-        local value = entity[v]
-
-        if value then
-            entity[v] = value + (2 * level)
+        if entity[v] then
+            entity[v] = entity[v] + (2 * level)
         end
     end
 
     for _, v in pairs({'min_performance', 'max_performance'}) do
-        local value = entity[v]
-
-        if value and value.fluid_usage then
-            entity[v].fluid_usage = value.fluid_usage * multiplier
+        if entity[v] and entity[v].fluid_usage then
+            entity[v].fluid_usage = entity[v].fluid_usage * multiplier
         end
     end
 
-    local radius = entity.radius
-
-    if radius then
-        entity.radius = radius + level
+    if entity.radius then
+        entity.radius = entity.radius + level
     end
 
     local attack_parameters = entity.attack_parameters
@@ -155,16 +149,10 @@ local function main_entity(source, tier)
         end
     end
 
-    local graphics_set = entity['graphics_set']
-
-    if graphics_set then
-        local animation = graphics_set['animation']
-
-        if animation then
-            local layers = animation.layers
-
-            if layers then
-                for _, l in pairs(layers) do
+    if entity['graphics_set'] then
+        if entity['graphics_set']['animation'] then
+            if entity['graphics_set']['animation'].layers then
+                for _, l in pairs(entity['graphics_set']['animation'].layers) do
                     if not l.draw_as_shadow then
                         l.tint = mod_tint[tier]
                     end
@@ -172,66 +160,49 @@ local function main_entity(source, tier)
             end
 
             for _, d in pairs({'north', 'east', 'south', 'west'}) do
-                if animation[d] then
-                    local a_layers = animation[d].layers
-
-                    if a_layers then
-                        for _, l in pairs(a_layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
+                if entity['graphics_set']['animation'][d]
+                and entity['graphics_set']['animation'][d].layers then
+                    for _, l in pairs(entity['graphics_set']['animation'][d].layers) do
+                        if not l.draw_as_shadow then
+                            l.tint = mod_tint[tier]
                         end
                     end
                 end
             end
 
             if source.type == 'thruster' then
-                animation.tint = mod_tint[tier]
+                entity['graphics_set']['animation'].tint = mod_tint[tier]
             end
         end
 
-        local idle_animation = graphics_set['idle_animation']
-
-        if idle_animation then
-            local layers = idle_animation.layers
-
-            if layers then
-                for _, l in pairs(layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
+        if entity['graphics_set']['idle_animation']
+        and entity['graphics_set']['idle_animation'].layers then
+            for _, l in pairs(entity['graphics_set']['idle_animation'].layers) do
+                if not l.draw_as_shadow then
+                    l.tint = mod_tint[tier]
                 end
             end
         end
 
-        local working_visualisations = graphics_set['working_visualisations']
-
-        if working_visualisations then
-            for _, d in pairs(working_visualisations) do
-                if d.animation then
-                    local layers = d.animation.layers
-
-                    if layers then
-                        for _, l in pairs(layers) do
-                            if not l.draw_as_shadow then
-                                l.tint = mod_tint[tier]
-                            end
+        if entity['graphics_set']['working_visualisations'] then
+            for _, d in pairs(entity['graphics_set']['working_visualisations']) do
+                if d.animation
+                and d.animation.layers then
+                    for _, l in pairs(d.animation.layers) do
+                        if not l.draw_as_shadow then
+                            l.tint = mod_tint[tier]
                         end
                     end
                 end
             end
         end
 
-        local base_visualisation = graphics_set['base_visualisation']
+        local base_visualisation = entity['graphics_set']['base_visualisation']
 
-        if base_visualisation then
-            local base_visualisation_animation = base_visualisation['animation']
-
-            if base_visualisation_animation then
-                local layers = base_visualisation_animation.layers
-
-                if layers then
-                    for _, l in pairs(layers) do
+        if entity['graphics_set']['base_visualisation'] then
+            if entity['graphics_set']['base_visualisation']['animation'] then
+                if entity['graphics_set']['base_visualisation']['animation'].layers then
+                    for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'].layers) do
                         if not l.draw_as_shadow then
                             l.tint = mod_tint[tier]
                         end
@@ -239,14 +210,11 @@ local function main_entity(source, tier)
                 end
 
                 for _, d in pairs({'north', 'north_east', 'east', 'south_east', 'south', 'south_west', 'west', 'north_west'}) do
-                    if base_visualisation_animation[d] then
-                        local a_layers = base_visualisation_animation[d].layers
-
-                        if a_layers then
-                            for _, l in pairs(a_layers) do
-                                if not l.draw_as_shadow then
-                                    l.tint = mod_tint[tier]
-                                end
+                    if entity['graphics_set']['base_visualisation']['animation'][d]
+                    and entity['graphics_set']['base_visualisation']['animation'][d].layers then
+                        for _, l in pairs(entity['graphics_set']['base_visualisation']['animation'][d].layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
                             end
                         end
                     end
@@ -255,16 +223,11 @@ local function main_entity(source, tier)
 
             for _, v in pairs(entity['graphics_set']['base_visualisation']) do
                 if type(v) == 'table' then
-                    local v_animation = v.animation
-
-                    if v_animation then
-                        local animation_layers = v_animation.layers
-
-                        if animation_layers then
-                            for _, l in pairs(animation_layers) do
-                                if not l.draw_as_shadow then
-                                    l.tint = mod_tint[tier]
-                                end
+                    if v.animation
+                    and v.animation.layers then
+                        for _, l in pairs(v.animation.layers) do
+                            if not l.draw_as_shadow then
+                                l.tint = mod_tint[tier]
                             end
                         end
                     end
@@ -272,62 +235,40 @@ local function main_entity(source, tier)
             end
         end
 
-        local integration_patch = graphics_set['integration_patch']
-
-        if integration_patch then
-            integration_patch.tint = mod_tint[tier]
+        if entity['graphics_set']['integration_patch'] then
+            entity['graphics_set']['integration_patch'].tint = mod_tint[tier]
         end
     end
 
-    local wet_mining_graphics_set = entity['wet_mining_graphics_set']
-
-    if wet_mining_graphics_set then
-        local animation = wet_mining_graphics_set['animation']
-
-        if animation then
-            local layers = animation['layers']
-
-            if layers then
-                for _, l in pairs(layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
-                end
+    if entity['wet_mining_graphics_set']
+    and entity['wet_mining_graphics_set']['animation']
+    and entity['wet_mining_graphics_set']['animation']['layers'] then
+        for _, l in pairs(entity['wet_mining_graphics_set']['animation']['layers']) do
+            if not l.draw_as_shadow then
+                l.tint = mod_tint[tier]
             end
         end
     end
 
-    local base_picture = entity['base_picture']
-
-    if base_picture then
-        local sheets = base_picture['sheets']
-
-        if sheets then
-            for _, l in pairs(sheets) do
-                if not l.draw_as_shadow then
-                    l.tint = mod_tint[tier]
-                end
+    if entity['base_picture']
+    and entity['base_picture']['sheets'] then
+        for _, l in pairs(entity['base_picture']['sheets']) do
+            if not l.draw_as_shadow then
+                l.tint = mod_tint[tier]
             end
         end
     end
 
-    local integration_patch = entity['integration_patch']
-
-    if integration_patch then
-        integration_patch.tint = mod_tint[tier]
+    if entity['integration_patch'] then
+        entity['integration_patch'].tint = mod_tint[tier]
     end
 
     for _, c in pairs({'pictures', 'on_animation', 'off_animation'}) do
-        local animation = entity[c]
-
-        if animation then
-            local layers = animation['layers']
-
-            if layers then
-                for _, l in pairs(layers) do
-                    if not l.draw_as_shadow then
-                        l.tint = mod_tint[tier]
-                    end
+        if entity[c]
+        and entity[c]['layers'] then
+            for _, l in pairs(entity[c]['layers']) do
+                if not l.draw_as_shadow then
+                    l.tint = mod_tint[tier]
                 end
             end
         end
@@ -375,6 +316,7 @@ local function main_entity(source, tier)
         {'entity-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
+
     entity.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -393,10 +335,8 @@ local function main_item(source, tier)
     )
     item['place_result'] = item.name
 
-    local icons = item.icons
-
-    if icons and icons[1] then
-        icons[1].tint = mod_tint[tier]
+    if item.icons and item.icons[1] then
+        item.icons[1].tint = mod_tint[tier]
 
     elseif item.icon then
         item.icons = {
@@ -419,7 +359,9 @@ local function main_item(source, tier)
             shift = {-12, 12}
         }
     )
+
     item.order = item.order .. tier
+
     item.localised_name = tier > 1
     and {
         'phi-cl.combine',
@@ -439,6 +381,7 @@ local function main_item(source, tier)
         {'item-name.' .. source.ref_name},
         {'name.' .. source.ref_name}
     }
+
     item.localised_description = {
         '?',
         {'entity-description.' .. source.ref_name},
@@ -481,6 +424,7 @@ local function main_recipe(source, tier)
         entity.localised_name,
         ''
     }
+
     recipe.localised_description = {
         '?',
         entity.localised_description,
@@ -496,31 +440,28 @@ local function main_technology(source, tier)
     if not technology then return end
 
     if not technology.effects then
-        technology.effects = {}
+        data.raw.technology[source.tech].effects = {}
     end
 
     table.insert(
-        technology.effects,
+        data.raw.technology[source.tech].effects,
         {type = 'unlock-recipe', recipe = source.name .. '-' .. tier}
     )
 end
 
 local function main_replace_group(source)
-    local entity = data.raw[source.type]
-    local base = entity[source.ref_name]
-
-    if not base.fast_replaceable_group then
-        base.fast_replaceable_group = source.ref_name
+    if not data.raw[source.type][source.ref_name].fast_replaceable_group then
+        data.raw[source.type][source.ref_name].fast_replaceable_group = source.ref_name
     end
 
     if source.max > 1 then
-        entity[source.name .. '-' .. 2].fast_replaceable_group = base.fast_replaceable_group
+        data.raw[source.type][source.name .. '-' .. 2].fast_replaceable_group = data.raw[source.type][source.ref_name].fast_replaceable_group
     end
 
     if source.max <= source.min then return end
 
     for j=source.min + 1, source.max do
-        entity[source.name .. '-' .. j].fast_replaceable_group = entity[source.name .. '-' .. (j - 1)].fast_replaceable_group
+        data.raw[source.type][source.name .. '-' .. j].fast_replaceable_group = data.raw[source.type][source.name .. '-' .. (j - 1)].fast_replaceable_group
     end
 end
 
@@ -539,7 +480,11 @@ for _, v in pairs(config) do
 
     local entity = data.raw[v.type] and data.raw[v.type][v.ref_name]
 
-    if v.mod and mods[v.mod] and v.max >= v.min and entity and not entity.hidden then
+    if v.mod
+    and mods[v.mod]
+    and v.max >= v.min
+    and entity
+    and not entity.hidden then
         v.category = v.category
         or 'item'
 
@@ -561,10 +506,9 @@ local machine_count = settings.startup['PHI-MB-MACHINE'].value
 if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling-machine-1'] then
     for i = 4, machine_count + 2 do
         local name = 'assembling-machine-' .. i
-        local prototype = data.raw['assembling-machine'][name]
 
-        if prototype then
-            prototype.localised_name = {
+        if data.raw['assembling-machine'][name] then
+            data.raw['assembling-machine'][name].localised_name = {
                 'phi-cl.combine',
                 {'entity-name.assembling-machine-1'},
                 tostring(i)
@@ -593,7 +537,7 @@ if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] then
                     for k = 2, machine_count do
                         if data.raw['ammo-turret']['gun-turret-' .. k] then
                             table.insert(
-                                technology.effects,
+                                data.raw.technology['physical-projectile-damage-' .. i].effects,
                                 {type = 'turret-attack', turret_id = 'gun-turret-' .. k, modifier = j.modifier}
                             )
                         end
@@ -614,7 +558,7 @@ if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] 
                     for k = 2, machine_count do
                         if data.raw['fluid-turret']['flamethrower-turret-' .. k] then
                             table.insert(
-                                technology.effects,
+                                data.raw.technology['refined-flammables-' .. i].effects,
                                 {type = 'turret-attack', turret_id = 'flamethrower-turret-' .. k, modifier = j.modifier}
                             )
                         end

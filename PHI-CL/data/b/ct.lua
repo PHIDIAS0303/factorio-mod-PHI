@@ -16,8 +16,8 @@ for _, v in pairs({'infinity-chest', 'infinity-cargo-wagon', 'infinity-pipe'}) d
     local item = data.raw['item'][v]
 
     if item then
-        item.hidden = false
-        item.hidden_in_factoriopedia = false
+        data.raw['item'][v].hidden = false
+        data.raw['item'][v].hidden_in_factoriopedia = false
         local item_name = item.name
 
         data:extend({{
@@ -41,25 +41,27 @@ end
 
 -- CT C 1 BASE ENTITY,ITEM
 -- CT A 1 BASE RECIPE
-if data.raw['linked-container'] and data.raw['linked-container']['linked-chest'] then
-    local item = data.raw['item']['linked-chest']
-    local entity = data.raw['linked-container']['linked-chest']
-    local steel_chest = data.raw['container']['steel-chest']
+if data.raw['linked-container']
+and data.raw['linked-container']['linked-chest']
+and data.raw['item']['linked-chest']
+and data.raw['container']
+and data.raw['container']['steel-chest'] then
+    local entity_name = data.raw['linked-container']['linked-chest'].name
 
-    item.subgroup = 'storage'
-    item.order = 'a[items]-d[linked-chest]'
-    item.stack_size = 50
+    data.raw['item']['linked-chest'].subgroup = 'storage'
+    data.raw['item']['linked-chest'].order = 'a[items]-d[linked-chest]'
+    data.raw['item']['linked-chest'].stack_size = 50
 
-    entity.circuit_connector = table.deepcopy(steel_chest.circuit_connector)
-    entity.circuit_wire_max_distance = steel_chest.circuit_wire_max_distance
-    entity.inventory_type = 'with_filters_and_bar'
-    entity.inventory_size = steel_chest.inventory_size
-    entity.gui_mode = 'all'
-    entity.surface_conditions = nil
+    data.raw['linked-container']['linked-chest'].circuit_connector = table.deepcopy(data.raw['container']['steel-chest'].circuit_connector)
+    data.raw['linked-container']['linked-chest'].circuit_wire_max_distance = data.raw['container']['steel-chest'].circuit_wire_max_distance
+    data.raw['linked-container']['linked-chest'].inventory_type = 'with_filters_and_bar'
+    data.raw['linked-container']['linked-chest'].inventory_size = data.raw['container']['steel-chest'].inventory_size
+    data.raw['linked-container']['linked-chest'].gui_mode = 'all'
+    data.raw['linked-container']['linked-chest'].surface_conditions = nil
 
     data:extend({{
         type = 'recipe',
-        name = entity.name,
+        name = entity_name,
         energy_required = 2,
         enabled = true,
         categories = {
@@ -68,17 +70,18 @@ if data.raw['linked-container'] and data.raw['linked-container']['linked-chest']
         hidden = true,
         hidden_in_factoriopedia = true,
         ingredients = {
-            {type = 'item', name = steel_chest.name, amount = 1}
+            {type = 'item', name = data.raw['container']['steel-chest'].name, amount = 1}
         },
         results = {
-            {type = 'item', name = entity.name, amount = 1}
+            {type = 'item', name = entity_name, amount = 1}
         },
-        main_product = entity.name
+        main_product = entity_name
     }})
 end
 
 -- CT A 1 BASE ENTITY,ITEM,RECIPE
-if data.raw['radar'] and data.raw['radar']['radar'] then
+if data.raw['radar']
+and data.raw['radar']['radar'] then
     local item = table.deepcopy(data.raw['item']['radar'])
     item.name = 'super-radar'
     item.place_result = item.name
@@ -144,7 +147,8 @@ if data.raw['radar'] and data.raw['radar']['radar'] then
 end
 
 -- CT A 2 BASE ENTITY,ITEM,RECIPE
-if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface']['electric-energy-interface'] then
+if data.raw['electric-energy-interface']
+and data.raw['electric-energy-interface']['electric-energy-interface'] then
     for _, v in pairs({'active', 'passive'}) do
         local item = table.deepcopy(data.raw['item']['electric-energy-interface'])
         item.name = v .. '-energy-void'
@@ -156,14 +160,13 @@ if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface
         local entity = table.deepcopy(data.raw['electric-energy-interface']['electric-energy-interface'])
         entity.name = item.name
         entity.minable.result = item.name
-        local ees = entity.energy_source
-        ees.usage_priority = v == 'passive'
+        entity.energy_source.usage_priority = v == 'passive'
         and 'tertiary'
         or 'primary-input'
-        ees.emissions_per_minute = {pollution = 0}
-        ees.input_flow_limit = '1PW'
-        ees.output_flow_limit = '0W'
-        ees.buffer_capacity = '1PJ'
+        entity.energy_source.emissions_per_minute = {pollution = 0}
+        entity.energy_source.input_flow_limit = '1PW'
+        entity.energy_source.output_flow_limit = '0W'
+        entity.energy_source.buffer_capacity = '1PJ'
         entity.energy_production = '0W'
         entity.energy_usage = '1PW'
         entity.gui_mode = 'none'
@@ -193,18 +196,18 @@ if data.raw['electric-energy-interface'] and data.raw['electric-energy-interface
 end
 
 -- CT C 1 BASE ARMOR_EQUIPMENT
-if data.raw['electric-energy-interface-equipment'] and data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'] then
-    local equipment = data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment']
-    local ees = equipment.energy_source
-    ees.usage_priority = 'primary-output'
-    ees.input_flow_limit = '0W'
-    ees.output_flow_limit = '1PW'
-    ees.buffer_capacity = '1PJ'
-    equipment.gui_mode = 'none'
+if data.raw['electric-energy-interface-equipment']
+and data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'] then
+    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.usage_priority = 'primary-output'
+    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.input_flow_limit = '0W'
+    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.output_flow_limit = '1PW'
+    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].energy_source.buffer_capacity = '1PJ'
+    data.raw['electric-energy-interface-equipment']['electric-energy-interface-equipment'].gui_mode = 'none'
 end
 
 -- CT A 1 BASE ENTITY,ITEM,RECIPE
-if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-chest'] then
+if data.raw['infinity-container']
+and data.raw['infinity-container']['infinity-chest'] then
     local item = table.deepcopy(data.raw['item']['infinity-chest'])
     item.name = 'super-infinity-chest'
     item.place_result = item.name
@@ -266,7 +269,8 @@ if data.raw['infinity-container'] and data.raw['infinity-container']['infinity-c
 end
 
 -- CT A 1 BASE ENTITY,ITEM,RECIPE
-if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infinity-cargo-wagon'] then
+if data.raw['infinity-cargo-wagon']
+and data.raw['infinity-cargo-wagon']['infinity-cargo-wagon'] then
     local item = table.deepcopy(data.raw['item']['infinity-cargo-wagon'])
     item.name = 'super-infinity-cargo-wagon'
     item.place_result = item.name
@@ -340,7 +344,8 @@ if data.raw['infinity-cargo-wagon'] and data.raw['infinity-cargo-wagon']['infini
 end
 
 -- CT A 1 BASE SHORTCUT
-if data.raw['blueprint-book'] and data.raw['blueprint-book']['blueprint-book'] then
+if data.raw['blueprint-book']
+and data.raw['blueprint-book']['blueprint-book'] then
     local book = data.raw['blueprint-book']['blueprint-book']
 
     data:extend({{

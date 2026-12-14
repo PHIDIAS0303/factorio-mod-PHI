@@ -7,7 +7,7 @@ if data.raw['cargo-wagon'] then
     local cargo_wagon = data.raw['cargo-wagon']['cargo-wagon']
 
     if cargo_wagon then
-        cargo_wagon.inventory_size = math.max(
+        data.raw['cargo-wagon']['cargo-wagon'].inventory_size = math.max(
             80,
             cargo_wagon.inventory_size
             or 0
@@ -30,18 +30,18 @@ for _, v in pairs({'lithium-brine', 'fluorine-vent'}) do
     local resource = data.raw.resource[v]
 
     if resource then
-        resource.infinite = true
-        resource.minimum = math.max(
+        data.raw.resource[v].infinite = true
+        data.raw.resource[v].minimum = math.max(
             60000,
             resource.minimum
             or 0
         )
-        resource.normal = math.max(
+        data.raw.resource[v].normal = math.max(
             300000,
             resource.normal
             or 0
         )
-        resource.infinite_depletion_amount = math.min(
+        data.raw.resource[v].infinite_depletion_amount = math.min(
             10,
             resource.infinite_depletion_amount
             or 999
@@ -58,9 +58,7 @@ end
 -- GM C 1 SPACE_AGE RECIPE
 if config['recipe_reform'] then
     for r, t in pairs(config['recipe_reform']) do
-        local recipe = data.raw.recipe[r]
-
-        if recipe then
+        if data.raw.recipe[r] then
             for k, v in pairs(t) do
                 if k == 'ingredients' or k == 'results' then
                     for _, i in pairs(v) do
@@ -74,7 +72,7 @@ if config['recipe_reform'] then
                     end
                 end
 
-                recipe[k] = v
+                data.raw.recipe[r][k] = v
             end
         end
     end
@@ -90,21 +88,19 @@ end
 -- GM C 2 SPACE_AGE RESEARCH
 if config['technology_reform'] then
     for t, l in pairs(config['technology_reform']) do
-        local technology = data.raw.technology[t]
-
-        if technology then
+        if data.raw.technology[t] then
             for _, c in pairs({'prerequisites', 'effects', 'max_level', 'unit'}) do
                 if l[c] then
-                    technology[c] = l[c]
+                    data.raw.technology[t][c] = l[c]
                 end
             end
 
-            if technology['unit'] then
-                technology.research_trigger = nil
+            if data.raw.technology[t]['unit'] then
+                data.raw.technology[t].research_trigger = nil
 
                 for _, c in pairs({'ingredients', 'count', 'count_formula'}) do
                     if l['unit_' .. c] then
-                        technology['unit'][c] = l['unit_' .. c]
+                        data.raw.technology[t]['unit'][c] = l['unit_' .. c]
                     end
                 end
             end
@@ -115,14 +111,12 @@ end
 -- GM H 7 SPACE_AGE RESEARCH
 if config['technology'] then
     for t, _ in pairs(config['technology']) do
-        local technology = data.raw.technology[t]
-
-        if technology then
-            technology.hidden = true
-            technology.hidden_in_factoriopedia = true
-            technology.effects = nil
-            technology.research_trigger = nil
-            technology.unit = {
+        if data.raw.technology[t] then
+            data.raw.technology[t].hidden = true
+            data.raw.technology[t].hidden_in_factoriopedia = true
+            data.raw.technology[t].effects = nil
+            data.raw.technology[t].research_trigger = nil
+            data.raw.technology[t].unit = {
                 count = 1000,
                 time = 30,
                 ingredients = {
@@ -139,15 +133,15 @@ for i=5, 7 do
 
     if technology and technology.effects then
         table.insert(
-            technology.effects,
+            data.raw.technology['laser-weapons-damage-' .. i].effects,
             {type = 'ammo-damage', ammo_category = 'tesla', modifier = 0.7}
         )
         table.insert(
-            technology.effects,
+            data.raw.technology['laser-weapons-damage-' .. i].effects,
             {type = 'ammo-damage', ammo_category = 'electric', modifier = 0.7}
         )
         table.insert(
-            technology.effects,
+            data.raw.technology['laser-weapons-damage-' .. i].effects,
             {type = 'ammo-damage', ammo_category = 'beam', modifier = 0.6}
         )
     end
@@ -159,7 +153,7 @@ for _, v in pairs({{'stronger-explosives-4', 'ammo-damage', 'artillery-shell', 0
 
     if technology and technology.effects then
         table.insert(
-            technology.effects,
+            data.raw.technology[v[1]].effects,
             {type = v[2], ammo_category = v[3], modifier = v[4]}
         )
     end
@@ -171,7 +165,7 @@ for _, v in pairs(data.raw['resource']) do
     local item = data.raw.item[v.name]
 
     if item and item.stack_size then
-        item.stack_size = math.max(
+        data.raw.item[v.name].stack_size = math.max(
             item.stack_size,
             100
         )
