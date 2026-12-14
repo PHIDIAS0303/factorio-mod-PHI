@@ -452,13 +452,13 @@ for _, v in pairs({'tungsten-ore', 'scrap'}) do
             for _, p in pairs(data.raw.planet) do
                 if p.map_gen_settings then
                     if p.map_gen_settings.autoplace_controls then
-                        p.map_gen_settings.autoplace_controls[v:gsub('-', '_')] = nil
+                        p.map_gen_settings.autoplace_controls[v:gsub('-', '_')] = {}
                     end
 
                     if p.map_gen_settings.autoplace_settings
                     and p.map_gen_settings.autoplace_settings.entity
                     and p.map_gen_settings.autoplace_settings.entity.settings then
-                        p.map_gen_settings.autoplace_settings.entity.settings[v] = nil
+                        p.map_gen_settings.autoplace_settings.entity.settings[v] = {}
                     end
                 end
             end
@@ -482,13 +482,13 @@ for _, v in pairs({'lithium-brine', 'fluorine-vent'}) do
             for _, p in pairs(data.raw.planet) do
                 if p.map_gen_settings then
                     if p.map_gen_settings.autoplace_controls then
-                        p.map_gen_settings.autoplace_controls[v:gsub('-', '_')] = nil
+                        p.map_gen_settings.autoplace_controls[v:gsub('-', '_')] = {}
                     end
 
                     if p.map_gen_settings.autoplace_settings
                     and p.map_gen_settings.autoplace_settings.entity
                     and p.map_gen_settings.autoplace_settings.entity.settings then
-                        p.map_gen_settings.autoplace_settings.entity.settings[v] = nil
+                        p.map_gen_settings.autoplace_settings.entity.settings[v] = {}
                     end
                 end
             end
@@ -556,7 +556,7 @@ if data.raw.item['ice'] then
             'chemistry'
         },
         ingredients = {
-            {type = 'fluid', name = 'water', amount = 10, fluidbox_multiplier = 10}
+            {type = 'fluid', name = 'water', amount = 10}
         },
         results = {
             {type = 'item', name = 'ice', amount = 1}

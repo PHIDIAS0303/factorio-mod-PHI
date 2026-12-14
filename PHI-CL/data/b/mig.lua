@@ -12,7 +12,7 @@ local mod_tint = {
 if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
 and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
 
-local local function merge_allowed_list(field, values)
+local function merge_allowed_list(field, values)
     if not values then return field end
 
     if not field then
@@ -228,6 +228,44 @@ if data.raw['offshore-pump'] and data.raw['offshore-pump']['offshore-pump'] then
     }})
 end
 
+-- MIG A 1 BASE RECIPE_CATEGORY
+data:extend({{
+    type='recipe-category',
+    name='super-pump-fluid'
+}})
+
+-- MIG A 8 BASE RECIPE
+-- MIG A 14 SPACE_AGE RECIPE
+for _, v in pairs(data.raw.fluid) do
+    if v.subgroup == 'fluid' then
+        data:extend({{
+            type = 'recipe',
+            name = 'super-pump-' .. v.name,
+            categories = {
+                'super-pump-fluid'
+            },
+            energy_required = 1,
+            enabled = false,
+            ingredients = {
+            },
+            results = {
+                {type = 'fluid', name = v.name, amount = 12000, temperature = v.default_temperature or 15}
+            },
+            main_product = v.name,
+            hide_from_player_crafting = true,
+            hidden = false,
+            hidden_in_factoriopedia = true,
+            allow_productivity = false,
+            localised_name = {'fluid-name.' .. v.name}
+        }})
+    end
+end
+
+if data.raw.fluid['water']
+and data.raw.recipe['super-pump-water'] then
+    data.raw.recipe['super-pump-water'].enabled = true
+end
+
 -- MIG C 1 BASE ENTITY
 -- MIG C 1 SPACE_AGE ENTITY
 if data.raw['mining-drill'] then
@@ -273,44 +311,6 @@ if data.raw.recipe['selector-combinator'] then
         {type = 'item', name = 'advanced-circuit', amount = 5},
         {type = 'item', name = 'decider-combinator', amount = 2}
     }
-end
-
--- MIG A 1 BASE RECIPE_CATEGORY
-data:extend({{
-    type='recipe-category',
-    name='super-pump-fluid'
-}})
-
--- MIG A 8 BASE RECIPE
--- MIG A 14 SPACE_AGE RECIPE
-for _, v in pairs(data.raw.fluid) do
-    if v.subgroup == 'fluid' then
-        data:extend({{
-            type = 'recipe',
-            name = 'super-pump-' .. v.name,
-            categories = {
-                'super-pump-fluid'
-            },
-            energy_required = 1,
-            enabled = false,
-            ingredients = {
-            },
-            results = {
-                {type = 'fluid', name = v.name, amount = 12000, temperature = v.default_temperature or 15}
-            },
-            main_product = v.name,
-            hide_from_player_crafting = true,
-            hidden = false,
-            hidden_in_factoriopedia = true,
-            allow_productivity = false,
-            localised_name = {'fluid-name.' .. v.name}
-        }})
-    end
-end
-
-if data.raw.fluid['water'] 
-and data.raw.recipe['super-pump-water'] then
-    data.raw.recipe['super-pump-water'].enabled = true
 end
 
 -- MIG A 72 BASE VIRTUAL_SIGNAL
@@ -584,7 +584,7 @@ and data.raw['pipe']['pipe'] then
     }
     data:extend({item})
 
-    local entity = table.deepcopy(pipe)
+    local entity = table.deepcopy(data.raw['pipe']['pipe'])
     entity.name = item.name
     entity.minable.result = item.name
     entity.type = 'infinity-pipe'

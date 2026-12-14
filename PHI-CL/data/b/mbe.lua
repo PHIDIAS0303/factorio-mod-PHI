@@ -461,7 +461,7 @@ local function main_replace_group(source)
     end
 
     if source.max > 1 then
-        data.raw[source.type][source.name .. '-' .. 2].fast_replaceable_group = base.fast_replaceable_group
+        data.raw[source.type][source.name .. '-' .. 2].fast_replaceable_group = data.raw[source.type][source.ref_name].fast_replaceable_group
     end
 
     if source.max <= source.min then return end
