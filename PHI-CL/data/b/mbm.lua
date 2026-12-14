@@ -513,7 +513,7 @@ local function main_replace_group(source)
         base.fast_replaceable_group = source.ref_name
     end
 
-    if source.max > 2 then
+    if source.max > 1 then
         entity[source.name .. '-' .. 2].fast_replaceable_group = base.fast_replaceable_group
     end
 

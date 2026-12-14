@@ -196,19 +196,6 @@ local function main_entity(source, tier)
         entity.max_fluid_usage = max_fluid_usage * 2 * level
     end
 
-    if mods['space-age'] and (not (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP')) then
-        local surface_conditions = entity.surface_conditions
-
-        if not surface_conditions then
-            surface_conditions = {}
-        end
-
-        table.insert(
-            surface_conditions,
-            {property = 'gravity', min = 0.01}
-        )
-    end
-
     local picture = entity.picture
 
     if picture then
@@ -490,8 +477,8 @@ local function main_recipe(source, tier)
             name = tier > source.min
             and (source.name .. '-' .. (tier - 1))
             or source.ref_name,
-            amount = source.tech == (
-                'compound-energy'
+            amount = (
+                source.tech == 'compound-energy'
                 and (source.type == 'solar-panel' or source.type == 'accumulator')
             )
             and (
@@ -530,7 +517,7 @@ local function main_replace_group(source)
         base.fast_replaceable_group = source.ref_name
     end
 
-    if source.max > 2 then
+    if source.max > 1 then
         entity[source.name .. '-' .. 2].fast_replaceable_group = base.fast_replaceable_group
     end
 
