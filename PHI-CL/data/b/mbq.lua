@@ -162,13 +162,13 @@ function main_equipment(source, tier)
     if equipment.attack_parameters then
         local attack_parameters = equipment.attack_parameters
 
-        attack_parameters.cooldown = attack_parameters.cooldown
+        equipment.attack_parameters.cooldown = attack_parameters.cooldown
         and (attack_parameters.cooldown * ((25 - level) / 25))
         or nil
-        attack_parameters.damage_modifier = attack_parameters.damage_modifier
+        equipment.attack_parameters.damage_modifier = attack_parameters.damage_modifier
         and (attack_parameters.damage_modifier * multiplier)
         or nil
-        attack_parameters.range = attack_parameters.range
+        equipment.attack_parameters.range = attack_parameters.range
         and (attack_parameters.range + level)
         or nil
 
@@ -177,7 +177,7 @@ function main_equipment(source, tier)
         if ammo_type then
             local energy_consumption = ammo_type.energy_consumption
 
-            ammo_type.energy_consumption = energy_consumption
+            equipment.attack_parameters.ammo_type.energy_consumption = energy_consumption
             and (
                 tostring(
                     tonumber(string.match(energy_consumption, '[%d%.]+')) *
@@ -190,7 +190,7 @@ function main_equipment(source, tier)
             local action_delivery = ammo_type.action_delivery
 
             if action_delivery then
-                action_delivery.max_length = action_delivery.max_length + level
+                equipment.attack_parameters.ammo_type.action_delivery.max_length = action_delivery.max_length + level
             end
         end
     end

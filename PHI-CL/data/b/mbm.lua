@@ -28,7 +28,7 @@ function main_entity(source, tier)
         local value = entity[v]
 
         if value then
-            value = tostring(
+            entity[v] = tostring(
                 tonumber(
                     string.match(
                         value,
@@ -45,7 +45,7 @@ function main_entity(source, tier)
         local value = entity[v]
 
         if value then
-            value = tonumber(
+            entity[v] = tonumber(
                 string.match(value, '[%d%.]+')
             ) *
             multiplier
@@ -76,7 +76,7 @@ function main_entity(source, tier)
 
         if emissions then
             for k, _ in pairs(emissions) do
-                emissions[k] = emissions[k] * multiplier
+                energy_source.emissions_per_minute[k] = emissions[k] * multiplier
             end
         end
     end
@@ -85,16 +85,15 @@ function main_entity(source, tier)
         local attack_parameters = entity.attack_parameters
 
         if attack_parameters.damage_modifier then
-            attack_parameters.damage_modifier = multiplier
+            entity.attack_parameters.damage_modifier = multiplier
         end
 
         if attack_parameters.range then
-            attack_parameters.range = attack_parameters.range + (2 * level)
+            entity.attack_parameters.range = attack_parameters.range + (2 * level)
         end
 
         if attack_parameters.cooldown then
-            attack_parameters.cooldown = attack_parameters.cooldown *
-            ((25 - level) / 25)
+            entity.attack_parameters.cooldown = attack_parameters.cooldown * ((25 - level) / 25)
         end
     end
 
@@ -102,7 +101,7 @@ function main_entity(source, tier)
         local value = entity[v]
 
         if value then
-            value = value + (2 * level)
+            entity[v] = value + (2 * level)
         end
     end
 
@@ -110,14 +109,14 @@ function main_entity(source, tier)
         local value = entity[v]
 
         if value and value.fluid_usage then
-            value.fluid_usage = value.fluid_usage * multiplier
+            entity[v].fluid_usage = value.fluid_usage * multiplier
         end
     end
 
-    local radius = entity['radius']
+    local radius = entity.radius
 
     if radius then
-        radius = radius + level
+        entity.radius = radius + level
     end
 
     local attack_parameters = entity.attack_parameters
@@ -125,7 +124,7 @@ function main_entity(source, tier)
     if attack_parameters then
         local damage_modifier = attack_parameters.damage_modifier
 
-        damage_modifier = damage_modifier
+        entity.attack_parameters.damage_modifier = damage_modifier
         and (damage_modifier * 2)
         or multiplier
 
@@ -137,14 +136,14 @@ function main_entity(source, tier)
                     local max_length = ammo_type.action.action_delivery.max_length
 
                     if max_length then
-                        max_length = max_length + (2 * level)
+                        entity.attack_parameters.ammo_type.action.action_delivery.max_length = max_length + (2 * level)
                     end
                 end
 
                 local energy_consumption = ammo_type.energy_consumption
 
                 if energy_consumption then
-                    energy_consumption = tostring(
+                    entity.attack_parameters.ammo_type.energy_consumption = tostring(
                         tonumber(
                             string.match(energy_consumption, '[%d%.]+')
                         ) *
