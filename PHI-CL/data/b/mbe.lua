@@ -10,9 +10,10 @@ local mod_tint = {
 }
 
 if not settings.startup['PHI-MB'].value then return end
-if settings.startup['PHI-MB-ENERGY'].value <= 1 then return end
 
 local phi_mb_energy = tonumber(settings.startup['PHI-MB-ENERGY'].value)
+
+if phi_mb_energy <= 1 then return end
 
 -- MBE C 1 BASE FLUID
 if data.raw['fluid'] then
@@ -82,51 +83,165 @@ function main_entity(source, tier)
     and (source.name .. '-' .. (tier + 1))
     or nil
 
-    if entity.production then
-        entity.production = tostring(
-            tonumber(
-                string.match(entity.production, '[%d%.]+' )
-            ) *
-            (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
-        ) ..
-        (string.match(entity.production, '%a+') or '')
+    if source.ref_name == 'solar-panel' then
+        local production = entity.production
+
+        if production then
+            production = tostring(
+                tonumber(
+                    string.match(production, '[%d%.]+')
+                ) *
+                (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+            ) ..
+            string.match(production, '%a+')
+        end
+
+    elseif source.ref_name == 'accumulator' then
+        local energy_source = entity.energy_source
+
+        if energy_source then
+            for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
+                local value = energy_source[v]
+
+                if value then
+                    value = tostring(
+                        tonumber(
+                            string.match(value, '[%d%.]+')
+                        ) *
+                        (
+                            (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
+                            or multiplier
+                        )
+                    ) ..
+                    (string.match(value, '%a+') or '')
+                end
+            end
+        end
+
+    elseif source.ref_name == 'boiler' then
+        local energy_consumption = entity.energy_consumption
+
+        if energy_consumption then
+            energy_consumption = tostring(
+                tonumber(
+                    string.match(energy_consumption, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(energy_consumption, '%a+')
+        end
+
+        local target_temperature = entity.target_temperature
+
+        if target_temperature then
+            target_temperature = 15 + (target_temperature - 15) * 2 * level
+        end
+
+        local energy_source = entity.energy_source
+
+        if energy_source then
+            local min_working_temperature = energy_source.min_working_temperature
+
+            if min_working_temperature then
+                min_working_temperature = 15 + (min_working_temperature - 15) * 2 * level
+            end
+
+            local max_temperature = energy_source.max_temperature
+
+            if max_temperature then
+                max_temperature = max_temperature * 2 * level
+            end
+
+            local max_transfer = energy_source.max_transfer
+
+            if max_transfer then
+                max_transfer = tostring(
+                    tonumber(
+                        string.match(max_transfer, '[%d%.]+')
+                    ) *
+                    2 * level
+                ) ..
+                string.match(max_transfer, '%a+')
+            end
+        end
+
+    elseif source.ref_name == 'generator' then
+        local max_power_output = entity.max_power_output
+
+        if max_power_output then
+            max_power_output = tostring(
+                tonumber(
+                    string.match(max_power_output, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(max_power_output, '%a+')
+        end
+
+        local maximum_temperature = entity.maximum_temperature
+
+        if maximum_temperature then
+            maximum_temperature = 15 + (maximum_temperature - 15) * 2 * level
+        end
+
+    elseif source.ref_name == 'reactor' or source.ref_name == 'heat-pipe' then
+        local consumption = entity.consumption
+
+        if consumption then
+            consumption = tostring(
+                tonumber(
+                    string.match(consumption, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(consumption, '%a+')
+        end
+
+        local heat_buffer = entity.heat_buffer
+
+        if heat_buffer then
+            local max_temperature = heat_buffer.max_temperature
+
+            if max_temperature then
+                max_temperature = max_temperature * 2 * level
+            end
+
+            local max_transfer = heat_buffer.max_transfer
+
+            if max_transfer then
+                max_transfer = tostring(
+                    tonumber(
+                        string.match(max_transfer, '[%d%.]+')
+                    ) *
+                    2 * level
+                ) ..
+                string.match(max_transfer, '%a+')
+            end
+        end
+
+    elseif source.ref_name == 'fusion-reactor' or source.ref_name == 'fusion-generator' then
+        local power_input = entity.power_input
+
+        if power_input then
+            power_input = tostring(
+                tonumber(
+                    string.match(power_input, '[%d%.]+')
+                ) *
+                2 * level
+            ) ..
+            string.match(power_input, '%a+')
+        end
+
+        local max_fluid_usage = entity['max_fluid_usage']
+
+        if max_fluid_usage then
+            max_fluid_usage = max_fluid_usage * 2 * level
+        end
     end
 
     local energy_source = entity.energy_source
 
     if energy_source then
-        for _, v in pairs({'buffer_capacity', 'input_flow_limit', 'output_flow_limit'}) do
-            local value = energy_source[v]
-
-            if value then
-                value = tostring(
-                    tonumber(
-                        string.match(value, '[%d%.]+')
-                    ) *
-                    (
-                        (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator'))
-                        and (settings.startup['PHI-MB-ENERGY-SOLAR-RATIO'].value ^ level)
-                        or multiplier
-                    )
-                ) ..
-                (string.match(value, '%a+') or '')
-            end
-        end
-
-        for _, v in pairs({'max_temperature', 'max_transfer'}) do
-            local value = energy_source[v]
-
-            if value then
-                value = tostring(
-                    tonumber(
-                        string.match(value, '[%d%.]+')
-                    ) *
-                    2 * level
-                ) ..
-                (string.match(value, '%a+') or '')
-            end
-        end
-
         local emissions = energy_source.emissions_per_minute
 
         if emissions then
@@ -134,47 +249,17 @@ function main_entity(source, tier)
                 emissions[k] = emissions[k] * multiplier
             end
         end
-
-        local min_working_temperature = energy_source.min_working_temperature
-
-        if min_working_temperature then
-            min_working_temperature = 15 + (min_working_temperature - 15) * 2 * level
-        end
-    end
-
-    for _, v in pairs({'energy_usage'}) do
-        if not (source.tech == 'compound-energy' and (source.type == 'solar-panel' or source.type == 'accumulator')) and entity[v] then
-            entity[v] = tostring(
-                tonumber(
-                    string.match(entity[v], '[%d%.]+')
-                ) *
-                multiplier
-            ) ..
-            (string.match(entity[v], '%a+') or '')
-        end
-    end
-
-    for _, v in pairs({'energy_consumption', 'consumption', 'max_power_output', 'power_input'}) do
-        local value = entity[v]
-
-        if value then
-            value = tostring(
-                tonumber(
-                    string.match(value, '[%d%.]+')
-                ) *
-                2 * level
-            ) ..
-            (string.match(value, '%a+') or '')
-        end
     end
 
     if mods['space-age'] and (not (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP')) then
-        if not entity.surface_conditions then
-            entity.surface_conditions = {}
+        local surface_conditions = entity.surface_conditions
+
+        if not surface_conditions then
+            surface_conditions = {}
         end
 
         table.insert(
-            entity.surface_conditions,
+            surface_conditions,
             {property = 'gravity', min = 0.01}
         )
     end
@@ -324,40 +409,6 @@ function main_entity(source, tier)
                     end
                 end
             end
-        end
-    end
-
-    for _, v in pairs({'max_fluid_usage', ''}) do
-        local value = entity[v]
-
-        if value then
-            value = value * 2 * level
-        end
-    end
-
-    for _, v in pairs({'target_temperature', 'maximum_temperature'}) do
-        local value = entity[v]
-
-        if value then
-            value = 15 + (value - 15) * 2 * level
-        end
-    end
-
-    local heat_buffer = entity.heat_buffer
-
-    if heat_buffer then
-        heat_buffer.max_temperature = heat_buffer.max_temperature * 2 * level
-
-        local max_transfer = heat_buffer.max_transfer
-
-        if max_transfer then
-            max_transfer = tostring(
-                tonumber(
-                    string.match(max_transfer, '[%d%.]+')
-                ) *
-                2 * level
-            ) ..
-            string.match(max_transfer, '%a+')
         end
     end
 
