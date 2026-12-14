@@ -1,4 +1,4 @@
-local items = require('mi-c')
+local config = require('mi-c')
 
 if not settings.startup['PHI-MI'].value then return end
 
@@ -38,15 +38,13 @@ end
 function status_apply(entity_graphic, positions)
     if not positions then return end
 
-    entity_graphic.status_colors = items['status']
+    entity_graphic.status_colors = config.status
 
     if not entity_graphic.working_visualisations then
         entity_graphic.working_visualisations = {}
     end
 
-    local working_visualisations = entity_graphic.working_visualisations
-
-    working_visualisations[#working_visualisations + 1] = {
+    entity_graphic.working_visualisations[#entity_graphic.working_visualisations + 1] = {
         always_draw = true,
         apply_tint = 'status',
         render_layer = 'light-effect',
@@ -70,18 +68,13 @@ function status_apply(entity_graphic, positions)
 end
 
 function status(entity)
-    if entity.bottleneck_ignore or items['status_ignore'][entity.name] then return end
+    if entity.bottleneck_ignore or config.status_ignore[entity.name] then return end
 
     local pos = status_number_position(entity)
 
     for _, a in pairs({'graphics_set', 'wet_mining_graphics_set', 'graphics_set_flipped'}) do
-        local graphic = entity[a]
-
-        if graphic then
-            status_apply(
-                graphic,
-                pos
-            )
+        if entity[a] then
+            status_apply(entity[a], pos)
         end
     end
 end
@@ -89,12 +82,12 @@ end
 -- MI C 10 BASE ENTITY
 -- MI C 1 RECYCLER ENTITY
 -- MI C 9 SPACE_AGE ENTITY
-if settings.startup['PHI-MI-STATUS'].value and items['status'] and items['status_ignore'] then
+if settings.startup['PHI-MI-STATUS'].value
+and config.status
+and config.status_ignore then
     for _, c in pairs({'assembling-machine', 'furnace', 'mining-drill', 'thruster', 'agricultural-tower'}) do
-        local prototypes = data.raw[c]
-
-        if prototypes then
-            for _, v in pairs(prototypes) do
+        if data.raw[c] then
+            for _, v in pairs(data.raw[c]) do
                 status(v)
             end
         end

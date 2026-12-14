@@ -2,10 +2,7 @@ local items = require('ct-c')
 
 if not settings.startup['PHI-CT'].value then return end
 
-local super_infinity_chest = data.raw['infinity-container']['super-infinity-chest']
-local super_infinity_wagon = data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon']
-
-if items['hide'] and (super_infinity_chest or super_infinity_wagon) then
+if items['hide'] then
     local sc = 1
 
     for c, _ in pairs(defines.prototypes.item) do
@@ -18,12 +15,12 @@ if items['hide'] and (super_infinity_chest or super_infinity_wagon) then
         end
     end
 
-    if super_infinity_chest then
-        super_infinity_chest.inventory_size = sc
+    if data.raw['infinity-container']['super-infinity-chest'] then
+        data.raw['infinity-container']['super-infinity-chest'].inventory_size = sc
     end
 
-    if super_infinity_wagon then
-        super_infinity_wagon.inventory_size = sc
+    if data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon'] then
+        data.raw['infinity-cargo-wagon']['super-infinity-cargo-wagon'].inventory_size = sc
     end
 end
 
