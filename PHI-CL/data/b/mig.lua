@@ -1135,7 +1135,11 @@ and data.raw['agricultural-tower']['agricultural-tower'] then
         'pollution'
     })
 
-    data.raw['agricultural-tower']['agricultural-tower'].allowed_module_categories = {}
+    data.raw['agricultural-tower']['agricultural-tower'].allowed_module_categories = merge_allowed_list(data.raw['agricultural-tower']['agricultural-tower'].allowed_module_categories, {
+        'speed',
+        'productivity',
+        'efficiency'
+    })
 end
 
 -- GM-VP C 1 BASE ENTITY
