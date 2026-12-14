@@ -106,7 +106,7 @@ if settings.startup['PHI-MB-EQUIPMENT-ARMOR'].value and config.armor then
     end
 end
 
-function main_equipment(source, tier)
+local function main_equipment(source, tier)
     local equipment = table.deepcopy(data.raw[source.type][source.ref_name])
     local level = tier - source.min + 1
     local multiplier = 2 ^ level
@@ -222,7 +222,7 @@ function main_equipment(source, tier)
     data:extend({equipment})
 end
 
-function main_item(source, tier)
+local function main_item(source, tier)
     local item = table.deepcopy(data.raw.item[source.ref_name])
     item.name = source.name .. '-mk' .. tier .. '-equipment'
     item['place_as_equipment_result'] = item.name
@@ -283,7 +283,7 @@ function main_item(source, tier)
     data:extend({item})
 end
 
-function main_recipe(source, tier)
+local function main_recipe(source, tier)
     local recipe = table.deepcopy(data.raw.recipe[source.ref_name])
     recipe.name = source.name .. '-mk' .. tier .. '-equipment'
     recipe.icons = table.deepcopy(data.raw.item[source.ref_name].icons)
@@ -322,7 +322,7 @@ function main_recipe(source, tier)
     data:extend({recipe})
 end
 
-function main_technology(source, tier)
+local function main_technology(source, tier)
     local technology = data.raw.technology[source.tech]
 
     if not technology then return end

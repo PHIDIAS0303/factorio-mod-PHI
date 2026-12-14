@@ -1,7 +1,7 @@
 
 if not settings.startup['PHI-SA'].value and settings.startup['PHI-GM'].value == '' then return end
 
-local function spoil_handle(i)
+local local function spoil_handle(i)
     i.spoil_ticks = nil
     i.spoil_result = nil
     i.spoil_to_trigger_result = nil
@@ -9,7 +9,7 @@ end
 
 local phi_sa_spoil_freeze = settings.startup['PHI-SA-SPOIL-FREEZE'].value
 
-local function spoil_freeze_handle(i)
+local local function spoil_freeze_handle(i)
     local item = table.deepcopy(i)
     item.name = 'frozen-' .. i.name
     item.order = item.order .. '-f'

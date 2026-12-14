@@ -12,7 +12,7 @@ local mod_tint = {
 if not (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
 and (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == '') then return end
 
-local function merge_allowed_list(field, values)
+local local function merge_allowed_list(field, values)
     if not values then return field end
 
     if not field then

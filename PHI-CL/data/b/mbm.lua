@@ -12,7 +12,7 @@ local mod_tint = {
 if not settings.startup['PHI-MB'].value then return end
 if settings.startup['PHI-MB-MACHINE'].value <= 1 then return end
 
-function main_entity(source, tier)
+local function main_entity(source, tier)
     local entity = table.deepcopy(data.raw[source.type][source.ref_name])
     local level = tier - source.min + 1
     local multiplier = 2 ^ level
@@ -384,7 +384,7 @@ function main_entity(source, tier)
     data:extend({entity})
 end
 
-function main_item(source, tier)
+local function main_item(source, tier)
     local item = table.deepcopy(data.raw.item[source.ref_name])
     item.name = source.name .. (
         tier > 1
@@ -450,7 +450,7 @@ function main_item(source, tier)
     data:extend({item})
 end
 
-function main_recipe(source, tier)
+local function main_recipe(source, tier)
     local recipe = table.deepcopy(data.raw.recipe[source.ref_name])
     recipe.name = source.name .. '-' .. tier
     recipe.icons = table.deepcopy(data.raw.item[source.ref_name].icons)
@@ -490,7 +490,7 @@ function main_recipe(source, tier)
     data:extend({recipe})
 end
 
-function main_technology(source, tier)
+local function main_technology(source, tier)
     local technology = data.raw.technology[source.tech]
 
     if not technology then return end
@@ -505,7 +505,7 @@ function main_technology(source, tier)
     )
 end
 
-function main_replace_group(source)
+local function main_replace_group(source)
     local entity = data.raw[source.type]
     local base = entity[source.ref_name]
 
