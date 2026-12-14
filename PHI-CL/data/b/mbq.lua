@@ -13,7 +13,7 @@ if not settings.startup['PHI-MB'].value then return end
 
 local equipment_tier = settings.startup['PHI-MB-EQUIPMENT'].value
 
-if equipment_tier <= 1 then return end
+if settings.startup['PHI-MB-EQUIPMENT'].value <= 1 then return end
 
 -- MBQ A 1 BASE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
 -- MBQ A 1 SPACE_AGE ARMOR_GRID,ARMOR,RECIPE.RESEARCH_EFFECT
@@ -350,7 +350,7 @@ for _, v in pairs(config.equipment) do
     v.min = v.min
     or 2
     v.max = v.max
-    or equipment_tier
+    or settings.startup['PHI-MB-EQUIPMENT'].value
     v.ref_name = v.ref_name
     or v.name .. '-equipment'
 
@@ -387,74 +387,31 @@ if settings.startup['PHI-MB-EQUIPMENT-SIZE'].value then
     end
 end
 
-if data.raw['battery-equipment'] and data.raw['battery-equipment']['battery-equipment'] then
-    for i = 4, equipment_tier + 2 do
-        local name = 'battery-mk' .. i .. '-equipment'
+for _, v in pairs(config.equipment_locale) do
+    v.name = v.name
+    or v.type
 
-        if data.raw['battery-equipment'][name] then
-            data.raw['battery-equipment'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.battery-equipment'},
-                tostring(i)
-            }
-            data.raw['item'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.battery-equipment'},
-                tostring(i)
-            }
-            data.raw['recipe'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.battery-equipment'},
-                tostring(i)
-            }
-        end
-    end
-end
+    if data.raw[v.type] and data.raw[v.type][v.name] then
+        for i=v.min, v.max do
+            local name = 'battery-mk' .. i .. '-equipment'
 
-if data.raw['energy-shield-equipment'] and data.raw['energy-shield-equipment']['energy-shield-equipment'] then
-    for i = 3, equipment_tier + 1 do
-        local name = 'energy-shield-mk' .. i .. '-equipment'
-
-        if data.raw['energy-shield-equipment'][name] then
-            data.raw['energy-shield-equipment'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.energy-shield-equipment'},
-                tostring(i)
-            }
-            data.raw['item'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.energy-shield-equipment'},
-                tostring(i)
-            }
-            data.raw['recipe'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.energy-shield-equipment'},
-                tostring(i)
-            }
-        end
-    end
-end
-
-if data.raw['roboport-equipment'] and data.raw['roboport-equipment']['personal-roboport-equipment'] then
-    for i = 3, equipment_tier + 1 do
-        local name = 'personal-roboport-mk' .. i .. '-equipment'
-
-        if data.raw['roboport-equipment'][name] then
-            data.raw['roboport-equipment'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.personal-roboport-equipment'},
-                tostring(i)
-            }
-            data.raw['item'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.personal-roboport-equipment'},
-                tostring(i)
-            }
-            data.raw['recipe'][name].localised_name = {
-                'phi-cl.combine',
-                {'equipment-name.personal-roboport-equipment'},
-                tostring(i)
-            }
+            if data.raw[v.type][name] then
+                data.raw[v.type][name].localised_name = {
+                    'phi-cl.combine',
+                    {'equipment-name.battery-equipment'},
+                    tostring(i)
+                }
+                data.raw.item[name].localised_name = {
+                    'phi-cl.combine',
+                    {'equipment-name.battery-equipment'},
+                    tostring(i)
+                }
+                data.raw.recipe[name].localised_name = {
+                    'phi-cl.combine',
+                    {'equipment-name.battery-equipment'},
+                    tostring(i)
+                }
+            end
         end
     end
 end

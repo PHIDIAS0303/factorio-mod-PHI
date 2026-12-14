@@ -1,6 +1,7 @@
 
 if not settings.startup['PHI-SA'].value and settings.startup['PHI-GM'].value == '' then return end
 
+--- @param i ItemPrototype | CapsulePrototype
 local function spoil_handle(i)
     i.spoil_ticks = nil
     i.spoil_result = nil
@@ -9,6 +10,7 @@ end
 
 local phi_sa_spoil_freeze = settings.startup['PHI-SA-SPOIL-FREEZE'].value
 
+--- @param i ItemPrototype | CapsulePrototype
 local function spoil_freeze_handle(i)
     local item = table.deepcopy(i)
     item.name = 'frozen-' .. i.name

@@ -116,5 +116,26 @@ return {
             name = 'toolbelt',
             tech = 'toolbelt-equipment'
         }
+    },
+    ['equipment_locale'] = {
+        {
+            type = 'battery-equipment',
+            name_prefix = 'battery-mk',
+            min = 4,
+            max = settings.startup['PHI-MB-EQUIPMENT'].value + 2
+        },
+        {
+            type = 'energy-shield-equipment',
+            name_prefix = 'energy-shield-mk',
+            min = 3,
+            max = settings.startup['PHI-MB-EQUIPMENT'].value + 1
+        },
+        {
+            type = 'roboport-equipment',
+            name = 'personal-roboport-equipment',
+            name_prefix = 'personal-roboport-mk',
+            min = 3,
+            max = settings.startup['PHI-MB-EQUIPMENT'].value + 1
+        }
     }
 }

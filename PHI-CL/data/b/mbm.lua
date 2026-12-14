@@ -468,7 +468,7 @@ end
 -- MBE A 24 BASE ENTITY,RECIPE,RESEARCH_EFFECT
 -- MBE A 24 SPACE_AGE ENTITY,RECIPE,RESEARCH_EFFECT
 -- MBE A 2 RECYCLER ENTITY,RECIPE,RESEARCH_EFFECT
-for _, v in pairs(config) do
+for _, v in pairs(config.machine) do
     v.mod = v.mod
     or 'base'
     v.min = v.min
@@ -527,40 +527,24 @@ if data.raw['assembling-machine'] and data.raw['assembling-machine']['assembling
     end
 end
 
-if data.raw['ammo-turret'] and data.raw['ammo-turret']['gun-turret'] then
-    for i = 1, 7 do
-        local technology = data.raw.technology['physical-projectile-damage-' .. i]
+for _, v in pairs(config.turret_effect) do
+    if data.raw[v.type] and data.raw[v.type][v.name] then
+        for i=1, 7 do
+            local name = v.tech .. i
+            local technology = data.raw.technology[name]
 
-        if technology and technology.effects then
-            for _, j in pairs(technology.effects) do
-                if j.type and j.turret_id and j.type == 'turret-attack' and j.turret_id == 'gun-turret' then
-                    for k = 2, machine_count do
-                        if data.raw['ammo-turret']['gun-turret-' .. k] then
-                            table.insert(
-                                data.raw.technology['physical-projectile-damage-' .. i].effects,
-                                {type = 'turret-attack', turret_id = 'gun-turret-' .. k, modifier = j.modifier}
-                            )
-                        end
-                    end
-                end
-            end
-        end
-    end
-end
+            if technology and technology.effects then
+                for _, j in pairs(technology.effects) do
+                    if j.type and j.turret_id and j.type == 'turret-attack' and j.turret_id == v.name then
+                        for k = 2, machine_count do
+                            local m_name = v.name .. '-' .. k
 
-if data.raw['fluid-turret'] and data.raw['fluid-turret']['flamethrower-turret'] then
-    for i = 1, 7 do
-        local technology = data.raw.technology['refined-flammables-' .. i]
-
-        if technology and technology.effects then
-            for _, j in pairs(technology.effects) do
-                if j.type and j.turret_id and j.type == 'turret-attack' and j.turret_id == 'flamethrower-turret' then
-                    for k = 2, machine_count do
-                        if data.raw['fluid-turret']['flamethrower-turret-' .. k] then
-                            table.insert(
-                                data.raw.technology['refined-flammables-' .. i].effects,
-                                {type = 'turret-attack', turret_id = 'flamethrower-turret-' .. k, modifier = j.modifier}
-                            )
+                            if data.raw[v.type][m_name] then
+                                table.insert(
+                                    data.raw.technology[name].effects,
+                                    {type = 'turret-attack', turret_id = m_name, modifier = j.modifier}
+                                )
+                            end
                         end
                     end
                 end

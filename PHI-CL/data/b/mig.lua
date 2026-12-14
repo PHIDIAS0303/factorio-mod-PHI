@@ -138,7 +138,8 @@ if data.raw['valve'] then
 end
 
 -- MIG A 1 BASE ENTITY,ITEM,RECIPE
-if data.raw['offshore-pump'] and data.raw['offshore-pump']['offshore-pump'] then
+if data.raw['offshore-pump']
+and data.raw['offshore-pump']['offshore-pump'] then
     local item = table.deepcopy(data.raw['item']['offshore-pump'])
     item.name = 'super-pump'
     item.place_result = item.name
@@ -371,34 +372,27 @@ data:extend({
     localised_description = {'item-group-description.signals'},
     icon = '__PHI-CL__/graphics/signals.png',
     icon_size = 64,
-},
-{
-    type = 'item-subgroup',
-    name = 'virtual-signal-number-2',
-    group = 'signals-2',
-    order = 'b',
-    localised_name = {
-        'phi-cl.combine',
-        {'item-subgroup-name.virtual-signal-number'},
-        '(II)'
-    },
-    localised_description = {'item-subgroup-description.virtual-signal-number'}
-},
-{
-    type = 'item-subgroup',
-    name = 'virtual-signal-letter-2',
-    group = 'signals-2',
-    order = 'c',
-    localised_name = {
-        'phi-cl.combine',
-        {'item-subgroup-name.virtual-signal-letter'},
-        '(II)'
-    },
-    localised_description = {'item-subgroup-description.virtual-signal-letter'}
 }})
 
+for _, v in pairs({'number', 'letter'}) do
+    data:extend({{
+        type = 'item-subgroup',
+        name = 'virtual-signal-' .. v .. '-2',
+        group = 'signals-2',
+        order = v == 'number' and 'b' or 'c',
+        localised_name = {
+            'phi-cl.combine',
+            {'item-subgroup-name.virtual-signal-' .. v},
+            '(II)'
+        },
+        localised_description = {'item-subgroup-description.virtual-signal-' .. v}
+    },})
+end
+
 -- MIG A 1 ELEVATED_RAILS ENTITY
-if mods['elevated-rails'] and data.raw['electric-pole'] and data.raw['electric-pole']['big-electric-pole'] then
+if mods['elevated-rails']
+and data.raw['electric-pole']
+and data.raw['electric-pole']['big-electric-pole'] then
     local entity = table.deepcopy(data.raw['electric-pole']['big-electric-pole'])
     entity.name = 'rail-support-pole-electric'
     entity.hidden = true
@@ -436,7 +430,9 @@ if mods['elevated-rails'] and data.raw['electric-pole'] and data.raw['electric-p
 end
 
 -- MIG A 1 SPACE_AGE ENTITY
-if mods['space-age'] and data.raw['lightning-attractor'] and data.raw['lightning-attractor']['lightning-rod'] then
+if mods['space-age']
+and data.raw['lightning-attractor']
+and data.raw['lightning-attractor']['lightning-rod'] then
     local entity = table.deepcopy(data.raw['lightning-attractor']['lightning-rod'])
     entity.name = 'rail-support-pole-lightning'
     entity.enabled = false
@@ -807,8 +803,8 @@ and data.raw['locomotive']['locomotive'] then
         {'name.electric-entity'},
         {'entity-name.locomotive'}
     }
-
     data:extend({entity})
+
     data:extend({{
         type = 'recipe',
         name = item.name,
@@ -868,7 +864,8 @@ end
 -- MIG A 3 BASE RESEARCH_EFFECT
 -- MIG A 1 SPACE_AGE RESEARCH_EFFECT
 for _, v in pairs({{'logistics', 'loader'}, {'logistics-2', 'fast-loader'}, {'logistics-3', 'express-loader'}, {'turbo-transport-belt', 'turbo-loader'}}) do
-    if data.raw['loader'] and data.raw['loader'][v[2]] then
+    if data.raw['loader']
+    and data.raw['loader'][v[2]] then
         if data.raw.technology[v[1]] then
             table.insert(
                 data.raw.technology[v[1]].effects,
@@ -939,7 +936,8 @@ end
 
 -- MIG A 2 BASE ITEM,RECIPE
 -- MIG C 1 BASE ENTITY
-if data.raw.item['depleted-uranium-fuel-cell'] and data.raw.item['nuclear-fuel'] then
+if data.raw.item['depleted-uranium-fuel-cell']
+and data.raw.item['nuclear-fuel'] then
     local item = table.deepcopy(data.raw.item['depleted-uranium-fuel-cell'])
     item.name = 'empty-train-battery'
     item.icon = mod_graphic_location .. 'battery.png'
@@ -1038,7 +1036,9 @@ and data.raw['proxy-container']['proxy-container'] then
 end
 
 -- MIG A 1 BASE ITEM,ENTITY,RECIPE,RESEARCH_EFFECT
-if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['item']['steel-chest'] then
+if data.raw['container']
+and data.raw['container']['steel-chest']
+and data.raw['item']['steel-chest'] then
     local rocket_silo = data.raw.technology['rocket-silo']
     local item = table.deepcopy(data.raw['item']['steel-chest'])
     item.name = 'proxy-cargo-landing-chest'
@@ -1089,8 +1089,8 @@ if data.raw['container'] and data.raw['container']['steel-chest'] and data.raw['
         name = item.name,
         energy_required = 2,
         enabled = rocket_silo
-            and false
-            or true,
+        and false
+        or true,
         categories = {
             'crafting'
         },
@@ -1114,16 +1114,14 @@ end
 -- GM-VP C 1 SPACE_AGE ENTITY
 if data.raw['agricultural-tower']
 and data.raw['agricultural-tower']['agricultural-tower'] then
-    data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size = math.max(
-        5,
-        data.raw['agricultural-tower']['agricultural-tower'].input_inventory_size
-        or 0
-    )
-    data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size = math.max(
-        5,
-        data.raw['agricultural-tower']['agricultural-tower'].output_inventory_size
-        or 0
-    )
+    for _, v in pairs({'input_inventory_size', 'output_inventory_size'}) do
+        data.raw['agricultural-tower']['agricultural-tower'][v] = math.max(
+            5,
+            data.raw['agricultural-tower']['agricultural-tower'][v]
+            or 0
+        )
+    end
+
     data.raw['agricultural-tower']['agricultural-tower'].module_slots = math.max(
         2,
         data.raw['agricultural-tower']['agricultural-tower'].module_slots
