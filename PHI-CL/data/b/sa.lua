@@ -98,9 +98,7 @@ end
 do
     local spoil_set = (settings.startup['PHI-SA'].value and not settings.startup['PHI-SA-SPOIL'].value)
     or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value == 'VP')
-    local spoil_freeze_set = settings.startup['PHI-SA'].value
-    and settings.startup['PHI-SA-SPOIL'].value
-    and settings.startup['PHI-SA-SPOIL-FREEZE'].value
+    local spoil_freeze_set = settings.startup['PHI-SA-SPOIL-FREEZE'].value
     and settings.startup['PHI-SA-SPOIL-FREEZE'].value > 0
 
     for _, v in pairs({'nutrients', 'captive-biter-spawner', 'biter-egg', 'pentapod-egg', 'agricultural-science-pack'}) do

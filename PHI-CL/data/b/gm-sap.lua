@@ -1,4 +1,4 @@
-local config = require('gm-vp-c')
+local config = require('gm-sap-c')
 
 if settings.startup['PHI-GM'].value ~= 'SAP' then return end
 
