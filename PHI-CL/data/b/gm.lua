@@ -3,16 +3,13 @@ local config = require('gm-c')
 if settings.startup['PHI-GM'].value == '' then return end
 
 -- GM C 1 BASE ENTITY
-if data.raw['cargo-wagon'] then
-    local cargo_wagon = data.raw['cargo-wagon']['cargo-wagon']
-
-    if cargo_wagon then
-        data.raw['cargo-wagon']['cargo-wagon'].inventory_size = math.max(
-            80,
-            cargo_wagon.inventory_size
-            or 0
-        )
-    end
+if data.raw['cargo-wagon']
+and data.raw['cargo-wagon']['cargo-wagon'] then
+    data.raw['cargo-wagon']['cargo-wagon'].inventory_size = math.max(
+        80,
+        data.raw['cargo-wagon']['cargo-wagon'].inventory_size
+        or 0
+    )
 end
 
 -- GM C 18 BASE ENTITY
@@ -27,23 +24,21 @@ end
 
 -- GM C 2 SPACE_AGE RESOURCE
 for _, v in pairs({'lithium-brine', 'fluorine-vent'}) do
-    local resource = data.raw.resource[v]
-
-    if resource then
+    if data.raw.resource[v] then
         data.raw.resource[v].infinite = true
         data.raw.resource[v].minimum = math.max(
             60000,
-            resource.minimum
+            data.raw.resource[v].minimum
             or 0
         )
         data.raw.resource[v].normal = math.max(
             300000,
-            resource.normal
+            data.raw.resource[v].normal
             or 0
         )
         data.raw.resource[v].infinite_depletion_amount = math.min(
             10,
-            resource.infinite_depletion_amount
+            data.raw.resource[v].infinite_depletion_amount
             or 999
         )
     end
@@ -129,19 +124,20 @@ end
 
 -- GM A 9 BASE RESEARCH_EFFECT
 for i=5, 7 do
-    local technology = data.raw.technology['laser-weapons-damage-' .. i]
+    local name = 'laser-weapons-damage-' .. i
+    local technology = data.raw.technology[name]
 
     if technology and technology.effects then
         table.insert(
-            data.raw.technology['laser-weapons-damage-' .. i].effects,
+            data.raw.technology[name].effects,
             {type = 'ammo-damage', ammo_category = 'tesla', modifier = 0.7}
         )
         table.insert(
-            data.raw.technology['laser-weapons-damage-' .. i].effects,
+            data.raw.technology[name].effects,
             {type = 'ammo-damage', ammo_category = 'electric', modifier = 0.7}
         )
         table.insert(
-            data.raw.technology['laser-weapons-damage-' .. i].effects,
+            data.raw.technology[name].effects,
             {type = 'ammo-damage', ammo_category = 'beam', modifier = 0.6}
         )
     end
