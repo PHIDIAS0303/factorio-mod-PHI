@@ -6,6 +6,7 @@ local inserter = require('control/inserter')
 local pump = require('control/pump')
 local rail_support = require('control/rail-support')
 local trash = require('control/trash')
+local valve = require('control/valve')
 
 local e = defines.events
 
@@ -49,6 +50,23 @@ local function gui_update(player, entity)
         player,
         entity
     )
+
+    valve.update(
+        player,
+        entity
+    )
+end
+
+--- @param player LuaPlayer
+--- @param element LuaGuiElement
+local function gui_close(player, element)
+    valve.close(player, element)
+end
+
+--- @param player LuaPlayer
+--- @param element LuaGuiElement
+local function gui_click(player, element)
+    valve.click(player, element)
 end
 
 local generic_enabled = (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
@@ -113,6 +131,30 @@ if generic_enabled then
     )
 
     script.on_event(
+        e.on_gui_closed,
+        --- @param event EventData.on_gui_closed
+        function(event)
+            local player = game.get_player(event.player_index)
+
+            if not player then return end
+
+            gui_close(player, event.element)
+        end
+    )
+
+    script.on_event(
+        e.on_gui_click,
+        --- @param event EventData.on_gui_click
+        function(event)
+            local player = game.get_player(event.player_index)
+
+            if not player then return end
+
+            gui_click(player, event.element)
+        end
+    )
+
+    script.on_event(
         {
             e.on_built_entity,
             e.on_robot_built_entity,
@@ -144,6 +186,15 @@ if generic_enabled then
         --- @param event EventData.on_entity_died
         function(event)
             entity_destroy(event.entity)
+        end
+    )
+
+    script.on_event(
+        'open-valve',
+        function(event)
+            local player = game.get_player(event.player_index)
+            if not player then return end
+            valve.update(player, player.selected)
         end
     )
 end

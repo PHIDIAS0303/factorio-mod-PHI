@@ -1,0 +1,149 @@
+local main = {}
+
+--- @param player LuaPlayer
+--- @param entity LuaEntity
+function main.update(player, entity)
+    if not entity or not entity.valid then return end
+    if entity.type ~= 'valve' then return end
+    if entity.name == 'one-way-valve' then return end
+
+    local frame = player.gui.screen.phi_cl_valve
+
+    if frame then frame.destroy() end
+
+    frame = player.gui.screen.add(
+        {
+            type = 'frame',
+            name = 'phi_cl_valve',
+            direction = 'vertical',
+        }
+    )
+
+    frame.style.minimal_width = 448
+
+    local header = frame.add{
+        type = 'flow',
+        name = 'header',
+    }
+
+    local label = header.add{
+        type = 'label',
+        caption = entity.localised_name,
+        style = 'frame_title'
+    }
+
+    label.style.top_margin = -3
+    label.style.bottom_padding = 3
+
+    local filler = header.add{
+        type = 'empty-widget',
+        style = 'draggable_space_header',
+    }
+
+    filler.drag_target = frame
+
+    local filler_style = filler.style
+    filler_style.horizontally_stretchable = true
+    filler_style.vertically_stretchable = true
+    filler_style.left_margin = 4
+    filler_style.natural_height = 24
+    filler_style.height = 24
+
+    local inner = frame.add{
+        type = 'frame',
+        name = 'inner',
+        style = 'inside_shallow_frame_with_padding',
+        direction = 'vertical',
+    }
+
+    local entity_preview_frame = inner.add{
+        type = 'frame',
+        name = 'entity_preview_frame',
+        style = 'deep_frame_in_shallow_frame',
+    }
+
+    local entity_preview = entity_preview_frame.add{
+        type = 'entity-preview',
+        name = 'entity_preview',
+        style = 'wide_entity_button',
+    }
+
+    entity_preview.entity = entity
+
+    local gui_table = inner.add{
+        type = 'table',
+        name = 'entity_table',
+        column_count = 4,
+    }
+
+    local entity_label = gui_table.add{
+        type = 'label',
+        name = 'entity_label',
+        caption = tostring(
+            entity.valve_threshold_override
+            or entity.prototype.valve_threshold
+            or 0.5
+        ),
+    }
+
+    entity_label.style.font = 'default-semibold'
+    entity_label.style.left_margin = 4
+    entity_label.style.right_margin = 8
+    entity_label.style.minimal_width = 36
+
+    local empty_pusher = gui_table.add{
+        type = 'empty-widget',
+        name = 'empty_pusher',
+    }
+
+    empty_pusher.style.horizontally_stretchable = true
+
+    gui_table.add{
+        type = 'sprite-button',
+        sprite = 'utility/controller_joycon_back',
+        style = 'tool_button_flush_fluid',
+    }
+
+    gui_table.add{
+        type = 'sprite-button',
+        sprite = 'utility/controller_joycon_start',
+        style = 'tool_button_flush_fluid',
+    }
+
+    player.opened = frame
+    frame.force_auto_center()
+    player.play_sound{path = 'entity-open/storage-tank'}
+end
+
+--- @param player LuaPlayer
+--- @param element LuaGuiElement
+function main.close(player, element)
+    if not element or not element.valid then return end
+    if not element.name == 'phi_cl_valve' then return end
+
+    player.gui.screen.phi_cl_valve.destroy()
+end
+
+--- @param player LuaPlayer
+--- @param element LuaGuiElement
+function main.click(player, element)
+    if not element or not element.valid then return end
+    if not element.name == 'phi_cl_valve_down' and not element.name == 'phi_cl_valve_up' then return end
+
+    local entity = player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
+
+    if not entity or not entity.valid then return end
+
+    local valve_threshold = entity.valve_threshold_override
+    or entity.prototype.valve_threshold
+    or 0.5
+
+    valve_threshold = element.name == 'phi_cl_valve_down'
+    and math.max(0.05, valve_threshold - 0.05)
+    or math.min(0.95, valve_threshold + 0.05)
+
+    player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity.valve_threshold_override = valve_threshold
+    player.gui.screen.phi_cl_valve.inner.entity_table.entity_label.caption = tostring(valve_threshold)
+end
+
+return main

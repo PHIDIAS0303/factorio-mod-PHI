@@ -102,7 +102,7 @@ if data.raw['reactor'] then
 end
 
 -- MIG C 3 BASE ENTITY,ITEM
--- MIG A 1 BASE RECIPE
+-- MIG A 1 BASE RECIPE, INPUT
 if data.raw['valve'] then
     for _, v in pairs(data.raw['valve']) do
         data.raw.item[v.name].hidden = false
@@ -135,6 +135,15 @@ if data.raw['valve'] then
             localised_description = {'entity-description.' .. v.name}
         }})
     end
+
+    data:extend({
+    {
+        type = 'custom-input',
+        name = 'open-valve',
+        key_sequence = '',
+        linked_game_control = 'open-gui',
+    }
+    })
 end
 
 -- MIG A 1 BASE ENTITY,ITEM,RECIPE
