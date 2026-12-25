@@ -97,7 +97,7 @@ function main.update(player, entity)
     local gui_table = inner.add{
         type = 'table',
         name = 'entity_table',
-        column_count = 6,
+        column_count = 7,
     }
 
     local entity_label = gui_table.add{
@@ -128,7 +128,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_min',
-        sprite = 'utility/controller_joycon_leftstick',
+        sprite = 'utility/controller_joycon_dpleft',
         style = 'frame_action_button',
     }
 
@@ -136,6 +136,13 @@ function main.update(player, entity)
         type = 'sprite-button',
         name = 'phi_cl_valve_down',
         sprite = 'utility/controller_joycon_back',
+        style = 'frame_action_button',
+    }
+
+    gui_table.add{
+        type = 'sprite-button',
+        name = 'phi_cl_valve_base',
+        sprite = 'utility/controller_joycon_dpup',
         style = 'frame_action_button',
     }
 
@@ -149,7 +156,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_max',
-        sprite = 'utility/controller_joycon_rightstick',
+        sprite = 'utility/controller_joycon_dpright',
         style = 'frame_action_button',
     }
 
@@ -178,7 +185,8 @@ function main.click(player, element)
     if element.name ~= 'phi_cl_valve_down'
     and element.name ~= 'phi_cl_valve_up'
     and element.name ~= 'phi_cl_valve_min'
-    and element.name ~= 'phi_cl_valve_max' then return end
+    and element.name ~= 'phi_cl_valve_max'
+    and element.name ~= 'phi_cl_valve_base' then return end
 
     local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 
@@ -193,6 +201,10 @@ function main.click(player, element)
         valve_threshold = element.name == 'phi_cl_valve_min'
         and 0.05
         or 0.95
+
+    elseif element.name == 'phi_cl_valve_base' then
+        valve_threshold = entity.prototype.valve_threshold
+        or 0.5
 
     else
         valve_threshold = element.name == 'phi_cl_valve_down'
