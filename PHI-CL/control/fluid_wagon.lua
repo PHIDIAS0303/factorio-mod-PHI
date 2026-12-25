@@ -96,7 +96,7 @@ function main.update(player, entity)
     local gui_table = inner.add{
         type = 'table',
         name = 'entity_table',
-        column_count = 3,
+        column_count = 4,
     }
 
     local empty_label = gui_table.add{
@@ -120,6 +120,15 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_fluid_wagon_flush',
+        tooltip = {'gui-fluidbox.flush-this', {'gui-fluidbox.fluid'}, entity.localised_name},
+        sprite = 'utility/trash',
+        style = 'tool_button_flush_fluid',
+    }
+
+    gui_table.add{
+        type = 'sprite-button',
+        name = 'phi_cl_fluid_wagon_flush_all',
+        tooltip = {'gui-fluidbox.flush-all-system'},
         sprite = 'utility/trash',
         style = 'tool_button_flush_fluid',
     }
@@ -154,6 +163,12 @@ function main.click(player, element)
     if not entity or not entity.valid then return end
 
     player.gui.screen.phi_cl_fluid_wagon.inner.entity_preview_frame.entity_preview.entity.clear_fluids()
+
+    if entity.train and entity.train.fluid_wagons then
+        for _, fw in pairs(entity.train.fluid_wagons) do
+            fw.clear_fluids()
+        end
+    end
 end
 
 return main
