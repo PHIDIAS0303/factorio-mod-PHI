@@ -155,7 +155,8 @@ function main.click(player, element)
         return
     end
 
-    if element.name ~= 'phi_cl_fluid_wagon_flush' and element.name ~= 'phi_cl_fluid_wagon_flush_all' then return end
+    if element.name ~= 'phi_cl_fluid_wagon_flush'
+    and element.name ~= 'phi_cl_fluid_wagon_flush_all' then return end
 
     local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 

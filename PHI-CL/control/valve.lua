@@ -97,7 +97,7 @@ function main.update(player, entity)
     local gui_table = inner.add{
         type = 'table',
         name = 'entity_table',
-        column_count = 4,
+        column_count = 6,
     }
 
     local entity_label = gui_table.add{
@@ -127,6 +127,13 @@ function main.update(player, entity)
 
     gui_table.add{
         type = 'sprite-button',
+        name = 'phi_cl_valve_min',
+        sprite = 'utility/controller_joycon_leftstick',
+        style = 'frame_action_button',
+    }
+
+    gui_table.add{
+        type = 'sprite-button',
         name = 'phi_cl_valve_down',
         sprite = 'utility/controller_joycon_back',
         style = 'frame_action_button',
@@ -136,6 +143,13 @@ function main.update(player, entity)
         type = 'sprite-button',
         name = 'phi_cl_valve_up',
         sprite = 'utility/controller_joycon_start',
+        style = 'frame_action_button',
+    }
+
+    gui_table.add{
+        type = 'sprite-button',
+        name = 'phi_cl_valve_max',
+        sprite = 'utility/controller_joycon_rightstick',
         style = 'frame_action_button',
     }
 
@@ -161,7 +175,10 @@ function main.click(player, element)
         return
     end
 
-    if element.name ~= 'phi_cl_valve_down' and element.name ~= 'phi_cl_valve_up' then return end
+    if element.name ~= 'phi_cl_valve_down'
+    and element.name ~= 'phi_cl_valve_up'
+    and element.name ~= 'phi_cl_valve_min'
+    and element.name ~= 'phi_cl_valve_max' then return end
 
     local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 
@@ -171,9 +188,17 @@ function main.click(player, element)
     or entity.prototype.valve_threshold
     or 0.5
 
-    valve_threshold = element.name == 'phi_cl_valve_down'
-    and math.max(0.05, valve_threshold - 0.05)
-    or math.min(0.95, valve_threshold + 0.05)
+    if element.name == 'phi_cl_valve_min'
+    or element.name == 'phi_cl_valve_max' then
+        valve_threshold = element.name == 'phi_cl_valve_min'
+        and 0.05
+        or 0.95
+
+    else
+        valve_threshold = element.name == 'phi_cl_valve_down'
+        and math.max(0.05, valve_threshold - 0.05)
+        or math.min(0.95, valve_threshold + 0.05)
+    end
 
     entity.valve_threshold_override = valve_threshold
     element.parent.entity_label.caption = tostring(
