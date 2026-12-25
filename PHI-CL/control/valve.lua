@@ -79,11 +79,14 @@ function main.update(player, entity)
     local entity_label = gui_table.add{
         type = 'label',
         name = 'entity_label',
-        caption = tostring(
-            entity.valve_threshold_override
-            or entity.prototype.valve_threshold
-            or 0.5
-        ),
+        caption = string.format(
+            '%.0f',
+            (
+                entity.valve_threshold_override
+                or entity.prototype.valve_threshold
+                or 0.5
+            ) * 100
+        ) .. ' %',
     }
 
     entity_label.style.font = 'default-semibold'
@@ -100,12 +103,14 @@ function main.update(player, entity)
 
     gui_table.add{
         type = 'sprite-button',
+        name = 'phi_cl_valve_down',
         sprite = 'utility/controller_joycon_back',
         style = 'tool_button_flush_fluid',
     }
 
     gui_table.add{
         type = 'sprite-button',
+        name = 'phi_cl_valve_up',
         sprite = 'utility/controller_joycon_start',
         style = 'tool_button_flush_fluid',
     }
@@ -119,7 +124,7 @@ end
 --- @param element LuaGuiElement
 function main.close(player, element)
     if not element or not element.valid then return end
-    if not element.name == 'phi_cl_valve' then return end
+    if element.name ~= 'phi_cl_valve' then return end
 
     player.gui.screen.phi_cl_valve.destroy()
 end
@@ -128,7 +133,7 @@ end
 --- @param element LuaGuiElement
 function main.click(player, element)
     if not element or not element.valid then return end
-    if not element.name == 'phi_cl_valve_down' and not element.name == 'phi_cl_valve_up' then return end
+    if element.name ~= 'phi_cl_valve_down' and element.name ~= 'phi_cl_valve_up' then return end
 
     local entity = player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 
@@ -143,7 +148,12 @@ function main.click(player, element)
     or math.min(0.95, valve_threshold + 0.05)
 
     player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity.valve_threshold_override = valve_threshold
-    player.gui.screen.phi_cl_valve.inner.entity_table.entity_label.caption = tostring(valve_threshold)
+    player.gui.screen.phi_cl_valve.inner.entity_table.entity_label.caption = tostring(
+        string.format(
+            '%.0f',
+            valve_threshold * 100
+        )
+    ) .. ' %'
 end
 
 return main
