@@ -23,13 +23,25 @@ function main.create(player)
         }
     }
 
-    frame.add{
+    local inserter_label = frame.add{
+        type = 'label',
+        name = 'inserter_label',
+        caption = {'description.base-speed'}
+    }
+
+    inserter_label.style.font = 'default-semibold'
+    inserter_label.style.top_margin = 5
+    inserter_label.style.bottom_margin = 5
+
+    local inserter_throughput = frame.add{
         type = 'label',
         name = 'inserter_throughput',
-        caption = 0,
-        tooltip = {'description.base-speed'},
-        style = 'heading_2_label'
+        caption = 0
     }
+
+    inserter_throughput.style.font = 'default-semibold'
+    inserter_throughput.style.top_margin = 5
+    inserter_throughput.style.bottom_margin = 5
 end
 
 --- @param player LuaPlayer

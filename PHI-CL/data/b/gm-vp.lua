@@ -733,4 +733,6 @@ for _, v in pairs({'uncommon', 'rare', 'epic', 'legendary'}) do
         data.raw.quality[v].hidden = true
         data.raw.quality[v].hidden_in_factoriopedia = true
     end
+
+    -- data.raw.quality[v].icon = 64x64
 end
