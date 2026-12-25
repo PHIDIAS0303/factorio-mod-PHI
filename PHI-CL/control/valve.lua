@@ -70,6 +70,16 @@ function main.update(player, entity)
 
     entity_preview.entity = entity
 
+    local threshold = inner.add{
+        type = 'label',
+        name = 'threshold',
+        caption = {'', {'description.threshold'}, ':'}
+    }
+
+    threshold.style.font = 'default-semibold'
+    threshold.style.top_margin = 5
+    threshold.style.bottom_margin = 5
+
     local gui_table = inner.add{
         type = 'table',
         name = 'entity_table',
@@ -117,7 +127,6 @@ function main.update(player, entity)
 
     player.opened = frame
     frame.force_auto_center()
-    player.play_sound{path = 'entity-open/storage-tank'}
 end
 
 --- @param player LuaPlayer
