@@ -29,16 +29,6 @@ end
 
 --- @param player LuaPlayer
 local function gui_create(player)
-    local gui = player.gui.relative
-
-    for _, v in pairs({'phi_cl_inserter'}) do
-        local relative = gui[v]
-
-        if relative then
-            relative.destroy()
-        end
-    end
-
     inserter.create(
         player
     )
