@@ -128,6 +128,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_min',
+        tooltip = '5%',
         sprite = 'utility/controller_joycon_dpleft',
         style = 'frame_action_button',
     }
@@ -135,6 +136,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_down',
+        tooltip = '-5%',
         sprite = 'utility/controller_joycon_back',
         style = 'frame_action_button',
     }
@@ -142,6 +144,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_base',
+        tooltip = tostring(entity.prototype.valve_threshold or 0.5),
         sprite = 'utility/controller_joycon_dpup',
         style = 'frame_action_button',
     }
@@ -149,6 +152,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_up',
+        tooltip = '+5%',
         sprite = 'utility/controller_joycon_start',
         style = 'frame_action_button',
     }
@@ -156,6 +160,7 @@ function main.update(player, entity)
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_max',
+        tooltip = '95%',
         sprite = 'utility/controller_joycon_dpright',
         style = 'frame_action_button',
     }
