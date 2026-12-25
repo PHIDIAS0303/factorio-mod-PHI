@@ -43,13 +43,11 @@ function main.update(player, entity)
     }
 
     filler.drag_target = frame
-
-    local filler_style = filler.style
-    filler_style.horizontally_stretchable = true
-    filler_style.vertically_stretchable = true
-    filler_style.left_margin = 4
-    filler_style.natural_height = 24
-    filler_style.height = 24
+    filler.style.horizontally_stretchable = true
+    filler.style.vertically_stretchable = true
+    filler.style.left_margin = 4
+    filler.style.natural_height = 24
+    filler.style.height = 24
 
     local button_flow = header.add{
         type = 'flow',
