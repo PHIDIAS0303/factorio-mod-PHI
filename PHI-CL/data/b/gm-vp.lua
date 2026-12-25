@@ -173,16 +173,25 @@ if data.raw['unit-spawner'] then
     end
 end
 
--- GM-VP H 4 QUALITY QUALITY
 -- GM-VP H 20 SPACE_AGE ENTITY
 -- GM-VP H 9 SPACE_AGE SPACE_CONNECTION
 -- GM-VP H 3 SPACE_AGE SPACE_LOCATION
-for _, c in pairs({'space-connection', 'space-location', 'asteroid', 'asteroid-chunk', 'quality'}) do
+for _, c in pairs({'space-connection', 'space-location', 'asteroid', 'asteroid-chunk'}) do
     if data.raw[c] then
         for _, v in pairs(data.raw[c]) do
             v.hidden = true
             v.hidden_in_factoriopedia = true
         end
+    end
+end
+
+-- GM-VP H 4 QUALITY QUALITY
+if data.raw.quality then
+    for _, v in pairs(data.raw.quality) do
+        v.next = nil
+        v.next_probability = nil
+        v.hidden = true
+        v.hidden_in_factoriopedia = true
     end
 end
 
@@ -402,7 +411,6 @@ if data.raw.planet then
     end
 end
 
--- GM-VP H 1 QUALITY ENTITY
 -- GM-VP H 66 SPACE_AGE ENTITY
 -- GM-VP H 5 SPACE_AGE FLUID
 -- GM-VP H 2 SPACE_AGE ITEM
@@ -704,8 +712,8 @@ if config['recipe_reform'] then
     end
 end
 
+-- GM-VP H 3 QUALITY RECIPE
 -- GM-VP H 52 SPACE_AGE RECIPE
--- GM-VP H 1 QUALITY RECIPE
 if config['recipe'] then
     for r, _ in pairs(config['recipe']) do
         if data.raw.recipe[r] then
@@ -715,24 +723,10 @@ if config['recipe'] then
     end
 end
 
--- GM-VP C 3 QUALITY MODULE,RECIPE
+-- GM-VP H 3 QUALITY MODULE
 for _, v in pairs({'quality-module', 'quality-module-2', 'quality-module-3'}) do
-    for _, c in pairs({'module', 'recipe'}) do
-        if data.raw[c][v] then
-            data.raw[c][v].hidden = true
-            data.raw[c][v].hidden_in_factoriopedia = true
-        end
+    if data.raw.module[v] then
+        data.raw.module[v].hidden = true
+        data.raw.module[v].hidden_in_factoriopedia = true
     end
-end
-
--- GM-VP H 4 QUALITY QUALITY
-for _, v in pairs({'uncommon', 'rare', 'epic', 'legendary'}) do
-    if data.raw.quality[v] then
-        data.raw.quality[v].next = nil
-        data.raw.quality[v].next_probability = nil
-        data.raw.quality[v].hidden = true
-        data.raw.quality[v].hidden_in_factoriopedia = true
-    end
-
-    -- data.raw.quality[v].icon = 64x64
 end

@@ -1,9 +1,10 @@
+
+local main = {}
+
 local rail_support_pole = {
     'rail-support-pole-electric',
     'rail-support-pole-lightning'
 }
-
-local main = {}
 
 --- @param entity LuaEntity
 function main.build(entity)

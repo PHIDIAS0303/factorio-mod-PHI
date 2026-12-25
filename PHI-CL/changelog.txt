@@ -3,6 +3,7 @@ Version: 3.1.28
 Date: 2027-01-03
 
   Changes:
+    - [GM] Generic Code layout restructure.
     - [MI] Generic Code layout restructure.
 
 ---------------------------------------------------------------------------------------------------

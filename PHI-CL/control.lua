@@ -24,6 +24,8 @@ end
 
 --- @param entity LuaEntity
 local function entity_destroy(entity)
+    if not entity or not entity.valid then return end
+
     rail_support.destroy(entity)
 end
 

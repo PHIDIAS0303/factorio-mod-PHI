@@ -47,7 +47,7 @@ end
 --- @param player LuaPlayer
 --- @param entity LuaEntity
 function main.update(player, entity)
-    if not entity.valid or not entity.type then return end
+    if not entity.type then return end
 
     if entity.type == 'inserter'
     or (entity.type == 'entity-ghost' and entity.ghost_type == 'inserter') then

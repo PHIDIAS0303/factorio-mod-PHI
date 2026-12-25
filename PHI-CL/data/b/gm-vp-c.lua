@@ -897,6 +897,10 @@ local items = {
         -- SPACE_AGE 50
         ['oxide-asteroid-crushing'] = true,
         ['advanced-metallic-asteroid-crushing'] = true,
+        -- QUALITY 0
+        ['quality-module'] = true,
+        ['quality-module-2'] = true,
+        ['quality-module-3'] = true
     },
     ['item'] = {
         -- SPACE_AGE 0
