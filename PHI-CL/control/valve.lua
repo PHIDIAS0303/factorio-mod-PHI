@@ -143,13 +143,12 @@ function main.update(player, entity)
     frame.force_auto_center()
 end
 
---- @param player LuaPlayer
 --- @param element LuaGuiElement
-function main.close(player, element)
+function main.close(element)
     if not element or not element.valid then return end
     if element.name ~= 'phi_cl_valve' then return end
 
-    player.gui.screen.phi_cl_valve.destroy()
+    element.destroy()
 end
 
 --- @param player LuaPlayer
@@ -164,7 +163,7 @@ function main.click(player, element)
 
     if element.name ~= 'phi_cl_valve_down' and element.name ~= 'phi_cl_valve_up' then return end
 
-    local entity = player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
+    local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 
     if not entity or not entity.valid then return end
 
@@ -176,8 +175,8 @@ function main.click(player, element)
     and math.max(0.05, valve_threshold - 0.05)
     or math.min(0.95, valve_threshold + 0.05)
 
-    player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity.valve_threshold_override = valve_threshold
-    player.gui.screen.phi_cl_valve.inner.entity_table.entity_label.caption = tostring(
+    entity.valve_threshold_override = valve_threshold
+    element.parent.entity_label.caption = tostring(
         string.format(
             '%.0f',
             valve_threshold * 100

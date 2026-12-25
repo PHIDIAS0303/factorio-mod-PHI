@@ -63,16 +63,13 @@ local function gui_update(player, entity)
     )
 end
 
---- @param player LuaPlayer
 --- @param element LuaGuiElement
-local function gui_close(player, element)
+local function gui_close(element)
     fluid_wagon.close(
-        player,
         element
     )
 
     valve.close(
-        player,
         element
     )
 end
@@ -156,11 +153,7 @@ if generic_enabled then
         e.on_gui_closed,
         --- @param event EventData.on_gui_closed
         function(event)
-            local player = game.get_player(event.player_index)
-
-            if not player then return end
-
-            gui_close(player, event.element)
+            gui_close(event.element)
         end
     )
 

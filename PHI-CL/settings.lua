@@ -162,7 +162,7 @@ data:extend({
   },
   localised_description = {
     '',
-    {'phi-cl.setting-change-color', '[160] A121 C39'}
+    {'phi-cl.setting-change-color', '[162] A123 C39'}
   },
   order = 'B01'
 },

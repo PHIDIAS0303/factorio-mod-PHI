@@ -137,13 +137,12 @@ function main.update(player, entity)
     frame.force_auto_center()
 end
 
---- @param player LuaPlayer
 --- @param element LuaGuiElement
-function main.close(player, element)
+function main.close(element)
     if not element or not element.valid then return end
     if element.name ~= 'phi_cl_fluid_wagon' then return end
 
-    player.gui.screen.phi_cl_fluid_wagon.destroy()
+    element.destroy()
 end
 
 --- @param player LuaPlayer
@@ -156,13 +155,16 @@ function main.click(player, element)
         return
     end
 
-    if element.name ~= 'phi_cl_fluid_wagon_flush' then return end
+    if element.name ~= 'phi_cl_fluid_wagon_flush' and element.name ~= 'phi_cl_fluid_wagon_flush_all' then return end
 
-    local entity = player.gui.screen.phi_cl_fluid_wagon.inner.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
+    local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
 
     if not entity or not entity.valid then return end
 
-    player.gui.screen.phi_cl_fluid_wagon.inner.entity_preview_frame.entity_preview.entity.clear_fluids()
+    if element.name == 'phi_cl_fluid_wagon_flush' then
+        entity.clear_fluids()
+        return
+    end
 
     if entity.train and entity.train.fluid_wagons then
         for _, fw in pairs(entity.train.fluid_wagons) do
