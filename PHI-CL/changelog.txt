@@ -1,9 +1,9 @@
 ---------------------------------------------------------------------------------------------------
 Version: 3.1.27
-Date: 2026-12-27
+Date: 2027-01-03
 
   Changes:
-    - [MI] Added GUI for valve adjustment.
+    - [MI] Added GUI for valve threshold adjustment, flushing train fluid wagon.
 
 ---------------------------------------------------------------------------------------------------
 Version: 3.1.26

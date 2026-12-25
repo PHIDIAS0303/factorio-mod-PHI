@@ -1,6 +1,7 @@
 local cargo_landing = require('control/cargo-landing')
 local chest = require('control/chest')
 local editor = require('control/editor')
+local fluid_wagon = require('control/fluid_wagon')
 local infinity = require('control/infinity')
 local inserter = require('control/inserter')
 local pump = require('control/pump')
@@ -51,6 +52,11 @@ local function gui_update(player, entity)
         entity
     )
 
+    fluid_wagon.update(
+        player,
+        entity
+    )
+
     valve.update(
         player,
         entity
@@ -60,13 +66,29 @@ end
 --- @param player LuaPlayer
 --- @param element LuaGuiElement
 local function gui_close(player, element)
-    valve.close(player, element)
+    fluid_wagon.close(
+        player,
+        element
+    )
+
+    valve.close(
+        player,
+        element
+    )
 end
 
 --- @param player LuaPlayer
 --- @param element LuaGuiElement
 local function gui_click(player, element)
-    valve.click(player, element)
+    fluid_wagon.click(
+        player,
+        element
+    )
+
+    valve.click(
+        player,
+        element
+    )
 end
 
 local generic_enabled = (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
@@ -193,8 +215,21 @@ if generic_enabled then
         'open-valve',
         function(event)
             local player = game.get_player(event.player_index)
+
             if not player then return end
+
             valve.update(player, player.selected)
+        end
+    )
+
+    script.on_event(
+        'open-fluid-wagon',
+        function(event)
+            local player = game.get_player(event.player_index)
+
+            if not player then return end
+
+            fluid_wagon.update(player, player.selected)
         end
     )
 end

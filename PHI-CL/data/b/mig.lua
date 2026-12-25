@@ -137,14 +137,24 @@ if data.raw['valve'] then
     end
 
     data:extend({
+        {
+            type = 'custom-input',
+            name = 'open-valve',
+            key_sequence = '',
+            linked_game_control = 'open-gui',
+        }
+    })
+end
+
+-- MIG A 1 BASE INPUT
+data:extend({
     {
         type = 'custom-input',
-        name = 'open-valve',
+        name = 'open-fluid-wagon',
         key_sequence = '',
         linked_game_control = 'open-gui',
     }
-    })
-end
+})
 
 -- MIG A 1 BASE ENTITY,ITEM,RECIPE
 if data.raw['offshore-pump']
