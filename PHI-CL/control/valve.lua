@@ -28,6 +28,7 @@ function main.update(player, entity)
 
     local label = header.add{
         type = 'label',
+        name = 'header_label',
         caption = entity.localised_name,
         style = 'frame_title'
     }
@@ -37,6 +38,7 @@ function main.update(player, entity)
 
     local filler = header.add{
         type = 'empty-widget',
+        name = 'header_filler',
         style = 'draggable_space_header',
     }
 
@@ -48,6 +50,20 @@ function main.update(player, entity)
     filler_style.left_margin = 4
     filler_style.natural_height = 24
     filler_style.height = 24
+
+    local button_flow = header.add{
+        type = 'flow',
+        name = 'header_flow',
+    }
+
+    button_flow.style.padding = 0
+
+    header.add{
+        type = 'sprite-button',
+        name = 'phi_cl_valve_close',
+        sprite = 'utility/close',
+        style = 'frame_action_button',
+    }
 
     local inner = frame.add{
         type = 'frame',
@@ -115,14 +131,14 @@ function main.update(player, entity)
         type = 'sprite-button',
         name = 'phi_cl_valve_down',
         sprite = 'utility/controller_joycon_back',
-        style = 'tool_button_flush_fluid',
+        style = 'frame_action_button',
     }
 
     gui_table.add{
         type = 'sprite-button',
         name = 'phi_cl_valve_up',
         sprite = 'utility/controller_joycon_start',
-        style = 'tool_button_flush_fluid',
+        style = 'frame_action_button',
     }
 
     player.opened = frame
@@ -142,6 +158,12 @@ end
 --- @param element LuaGuiElement
 function main.click(player, element)
     if not element or not element.valid then return end
+
+    if element.name == 'phi_cl_valve_close' then
+        player.gui.screen.phi_cl_valve.destroy()
+        return
+    end
+
     if element.name ~= 'phi_cl_valve_down' and element.name ~= 'phi_cl_valve_up' then return end
 
     local entity = player.gui.screen.phi_cl_valve.inner.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
