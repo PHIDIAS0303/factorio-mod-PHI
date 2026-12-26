@@ -6,6 +6,7 @@ local infinity = require('control/infinity')
 local inserter = require('control/inserter')
 local pump = require('control/pump')
 local rail_support = require('control/rail-support')
+local world = require('control/world')
 local trash = require('control/trash')
 local valve = require('control/valve')
 
@@ -83,6 +84,20 @@ end
 local generic_enabled = (settings.startup['PHI-MI'].value and settings.startup['PHI-MI-GENERIC'].value)
 or (settings.startup['PHI-GM'].value and settings.startup['PHI-GM'].value ~= '')
 
+script.on_init(function()
+    if generic_enabled then
+        for _, player in pairs(game.players) do
+            gui_create(
+                player
+            )
+        end
+    end
+
+    if settings.startup['PHI-CT'].value then
+        world.create()
+    end
+end)
+
 if generic_enabled then
     script.on_init(function()
         for _, player in pairs(game.players) do
@@ -90,6 +105,8 @@ if generic_enabled then
                 player
             )
         end
+
+        world.create()
     end)
 
     script.on_configuration_changed(function()
