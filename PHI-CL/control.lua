@@ -167,7 +167,7 @@ if generic_enabled then
             e.on_robot_built_entity,
             e.on_space_platform_built_entity,
             e.script_raised_built,
-            e.script_raised_revive
+            e.script_raised_revive,
         },
         --- @param event EventData.on_built_entity
         function(event)
@@ -188,7 +188,8 @@ if generic_enabled then
             e.on_entity_died,
             e.on_player_mined_entity,
             e.on_robot_pre_mined,
-            e.script_raised_destroy
+            e.script_raised_destroy,
+            e.on_space_platform_mined_entity,
         },
         --- @param event EventData.on_entity_died
         function(event)
