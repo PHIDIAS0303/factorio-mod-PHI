@@ -94,7 +94,7 @@ script.on_init(function()
     end
 
     if settings.startup['PHI-CT'].value then
-        world.create()
+        editor.create()
     end
 end)
 

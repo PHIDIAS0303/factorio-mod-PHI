@@ -1,6 +1,17 @@
 local main = {}
 local toggle_shortcut = 'phi-cl-toggle-editor'
 
+function main.create()
+    local preset = prototypes.map_gen_preset['empty-world']
+
+    if not preset then return end
+
+    game.create_surface(
+        'phi_cl',
+        preset.basic_settings
+    )
+end
+
 --- @param event EventData.on_lua_shortcut
 function main.toggle(event)
     if event.prototype_name ~= toggle_shortcut then return end
