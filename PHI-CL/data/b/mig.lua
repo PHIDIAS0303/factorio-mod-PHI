@@ -851,6 +851,12 @@ and data.raw['locomotive']['locomotive'] then
         data.raw.technology['railway'].effects,
         {type = 'unlock-recipe', recipe = item.name}
     )
+
+    if not data.raw['locomotive']['locomotive'].fast_replaceable_group then
+        data.raw['locomotive']['locomotive'].fast_replaceable_group = 'locomotive'
+    end
+
+    data.raw['locomotive'][item.name].fast_replaceable_group = data.raw['locomotive']['locomotive'].fast_replaceable_group
 end
 
 -- MIG C 3 BASE ENTITY,ITEM,RECIPE
