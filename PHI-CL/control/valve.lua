@@ -23,12 +23,12 @@ function main.update(player, entity)
 
     local header = frame.add{
         type = 'flow',
-        name = 'header',
+        name = 'phi_cl_fluid_valve_header',
     }
 
     local label = header.add{
         type = 'label',
-        name = 'header_label',
+        name = 'phi_cl_fluid_valve_header_label',
         caption = entity.localised_name,
         style = 'frame_title'
     }
@@ -38,7 +38,7 @@ function main.update(player, entity)
 
     local filler = header.add{
         type = 'empty-widget',
-        name = 'header_filler',
+        name = 'phi_cl_fluid_valve_header_filler',
         style = 'draggable_space_header',
     }
 
@@ -51,7 +51,7 @@ function main.update(player, entity)
 
     local button_flow = header.add{
         type = 'flow',
-        name = 'header_flow',
+        name = 'phi_cl_fluid_valve_header_flow',
     }
 
     button_flow.style.padding = 0
@@ -65,20 +65,20 @@ function main.update(player, entity)
 
     local inner = frame.add{
         type = 'frame',
-        name = 'inner',
+        name = 'phi_cl_fluid_valve_inner',
         style = 'inside_shallow_frame_with_padding',
         direction = 'vertical',
     }
 
     local entity_preview_frame = inner.add{
         type = 'frame',
-        name = 'entity_preview_frame',
+        name = 'phi_cl_fluid_valve_entity_preview_frame',
         style = 'deep_frame_in_shallow_frame',
     }
 
     local entity_preview = entity_preview_frame.add{
         type = 'entity-preview',
-        name = 'entity_preview',
+        name = 'phi_cl_fluid_valve_entity_preview',
         style = 'wide_entity_button',
     }
 
@@ -86,7 +86,7 @@ function main.update(player, entity)
 
     local threshold = inner.add{
         type = 'label',
-        name = 'threshold',
+        name = 'phi_cl_fluid_valve_threshold',
         caption = {'', {'description.threshold'}, ':'}
     }
 
@@ -96,13 +96,13 @@ function main.update(player, entity)
 
     local gui_table = inner.add{
         type = 'table',
-        name = 'entity_table',
+        name = 'phi_cl_fluid_valve_entity_table',
         column_count = 7,
     }
 
     local entity_label = gui_table.add{
         type = 'label',
-        name = 'entity_label',
+        name = 'phi_cl_fluid_valve_entity_label',
         caption = string.format(
             '%.0f',
             (
@@ -120,7 +120,7 @@ function main.update(player, entity)
 
     local empty_pusher = gui_table.add{
         type = 'empty-widget',
-        name = 'empty_pusher',
+        name = 'phi_cl_fluid_valve_empty_pusher',
     }
 
     empty_pusher.style.horizontally_stretchable = true
@@ -193,7 +193,7 @@ function main.click(player, element)
     and element.name ~= 'phi_cl_valve_max'
     and element.name ~= 'phi_cl_valve_base' then return end
 
-    local entity = element.parent.parent.entity_preview_frame.entity_preview.entity --[[@as LuaEntity]]
+    local entity = element.parent.parent.phi_cl_fluid_valve_entity_preview_frame.phi_cl_fluid_valve_entity_preview.entity --[[@as LuaEntity]]
 
     if not entity or not entity.valid then return end
 
@@ -218,7 +218,7 @@ function main.click(player, element)
     end
 
     entity.valve_threshold_override = valve_threshold
-    element.parent.entity_label.caption = tostring(
+    element.parent.phi_cl_fluid_valve_entity_label.caption = tostring(
         string.format(
             '%.0f',
             valve_threshold * 100

@@ -25,7 +25,7 @@ function main.create(player)
 
     local inserter_label = frame.add{
         type = 'label',
-        name = 'inserter_label',
+        name = 'phi_cl_inserter_label',
         caption = {'description.base-speed'}
     }
 
@@ -35,7 +35,7 @@ function main.create(player)
 
     local inserter_throughput = frame.add{
         type = 'label',
-        name = 'inserter_throughput',
+        name = 'phi_cl_inserter_throughput',
         caption = 0
     }
 
@@ -51,7 +51,7 @@ function main.update(player, entity)
 
     if entity.type == 'inserter'
     or (entity.type == 'entity-ghost' and entity.ghost_type == 'inserter') then
-        player.gui.relative.phi_cl_inserter['inserter_throughput'].caption = string.format(
+        player.gui.relative.phi_cl_inserter['phi_cl_inserter_throughput'].caption = string.format(
             '%.2f',
             main.calc(entity)
         )
